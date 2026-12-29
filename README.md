@@ -103,6 +103,16 @@ vector (135/135) plus deterministic randomized tests.
 | R | `implementations/r/` | `calc.R` |
 | Raku | `implementations/raku/` | `calc.raku` |
 | D | `implementations/d/` | `calc.d` |
+| Wren | `implementations/wren/` | `calc.wren` |
+| Janet | `implementations/janet/` | `calc.janet` |
+| Haxe | `implementations/haxe/` | `src/Main.hx` |
+| Fennel | `implementations/fennel/` | `calc.fnl` |
+| FreeBASIC | `implementations/freebasic/` | `calc.bas` |
+| Tcl | `implementations/tcl/` | `calc.tcl` |
+| AutoIt | `implementations/autoit/` | `calc.au3` |
+| J | `implementations/j/` | `calc.ijs` |
+| JScript | `implementations/jscript/` | `calc.js` |
+| AutoHotkey | `implementations/autohotkey/` | `calc.ahk` |
 
 Progress toward 1,500 languages is tracked in
 [`registry/progress.json`](registry/progress.json) (discovered, implemented,
