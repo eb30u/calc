@@ -21,6 +21,8 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -136,8 +138,16 @@ def pick_command(alternatives, cwd: Path) -> list[str] | None:
     return None
 
 
+# Global concurrency controls (set in main()).
+_PROCESS_SEMAPHORE: threading.BoundedSemaphore | None = None
+_CASE_WORKERS: int = 1
+
+
 def run_process(argv: list[str], cwd: Path, env: dict[str, str],
                 timeout: int = CASE_TIMEOUT_SECONDS):
+    sem = _PROCESS_SEMAPHORE
+    if sem is not None:
+        sem.acquire()
     try:
         return subprocess.run(
             argv,
@@ -151,6 +161,9 @@ def run_process(argv: list[str], cwd: Path, env: dict[str, str],
         )
     except (subprocess.TimeoutExpired, OSError):
         return None
+    finally:
+        if sem is not None:
+            sem.release()
 
 
 def git_commit() -> str | None:
@@ -539,14 +552,38 @@ def test_language(meta: dict, lang_dir: Path, tests: dict[str, list[dict]],
     entry["runnable"] = True
     entry["command"] = " ".join(cmd)
 
+    fail_lines: list[str] = []
+
     def run_category(cat: str, cases: list[dict]) -> None:
         info = entry["categories"][cat]
         if not info["supported"]:
             info["skipped"] = info["total"]
             entry["skipped"] += info["total"]
             return
-        for case in cases:
-            result = run_case(cmd, case, lang_dir, env)
+        workers = max(1, min(_CASE_WORKERS, len(cases)))
+        results: list[tuple[dict, dict]] = []
+        if workers == 1:
+            for case in cases:
+                results.append((case, run_case(cmd, case, lang_dir, env)))
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = {
+                    pool.submit(run_case, cmd, case, lang_dir, env): case
+                    for case in cases
+                }
+                by_case = {}
+                for fut in as_completed(futures):
+                    case = futures[fut]
+                    try:
+                        by_case[id(case)] = fut.result()
+                    except Exception as exc:  # pragma: no cover - defensive
+                        by_case[id(case)] = {
+                            "ok": False, "timeout": False,
+                            "message": f"engine exception: {exc}",
+                            "expected": case.get("expected"), "actual": None,
+                        }
+                results = [(case, by_case[id(case)]) for case in cases]
+        for case, result in results:
             if result["ok"]:
                 entry["passed"] += 1
                 info["passed"] += 1
@@ -563,12 +600,12 @@ def test_language(meta: dict, lang_dir: Path, tests: dict[str, list[dict]],
                     "actual": result["actual"],
                     "message": result["message"],
                 })
-            if entry["_printed"] < MAX_FAILURES_PRINTED:
-                entry["_printed"] += 1
-                print(f"    FAIL {slug}/{case.get('id', '?')} [{cat}]: "
-                      f"{case.get('expr', '')!r} — {result['message']}")
+            if len(fail_lines) < MAX_FAILURES_PRINTED:
+                fail_lines.append(
+                    f"    FAIL {slug}/{case.get('id', '?')} [{cat}]: "
+                    f"{case.get('expr', '')!r} — {result['message']}"
+                )
 
-    entry["_printed"] = 0
     for cat in categories:
         if cat not in supported_set:
             entry["categories"][cat]["skipped"] = entry["categories"][cat]["total"]
@@ -594,7 +631,7 @@ def test_language(meta: dict, lang_dir: Path, tests: dict[str, list[dict]],
         entry["result_status"] = "failed"
         entry["ok"] = False
 
-    del entry["_printed"]
+    entry["_fail_lines"] = fail_lines
     return entry
 
 
@@ -768,6 +805,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="path for structured correctness report JSON")
     parser.add_argument("--no-report", action="store_true",
                         help="do not write the structured report")
+    parser.add_argument("--jobs", type=int,
+                        default=int(os.environ.get("POLYCALC_JOBS", "8") or "8"),
+                        help="maximum concurrent subprocesses / language workers "
+                             "(default 8, env POLYCALC_JOBS)")
+    parser.add_argument("--serial", action="store_true",
+                        help="run tests sequentially (jobs=1)")
     return parser.parse_args(argv)
 
 
@@ -792,7 +835,15 @@ def main(argv: list[str] | None = None) -> int:
     any_failed = False
     discovered_slugs: set[str] = set()
 
+    global _PROCESS_SEMAPHORE, _CASE_WORKERS
+    jobs = 1 if args.serial else max(1, min(int(args.jobs or 1), 64))
+    _PROCESS_SEMAPHORE = threading.BoundedSemaphore(jobs)
+    _CASE_WORKERS = jobs
+    if jobs > 1:
+        print(f"Parallel test execution: jobs={jobs} (max concurrent subprocesses)")
+
     lang_dirs = sorted(p for p in IMPL_DIR.glob("*") if p.is_dir()) if IMPL_DIR.exists() else []
+    tasks: list[tuple[Path, dict | None, str | None]] = []
     for lang_dir in lang_dirs:
         meta_path = lang_dir / "meta.json"
         if not meta_path.exists():
@@ -801,31 +852,65 @@ def main(argv: list[str] | None = None) -> int:
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
             if not isinstance(meta, dict):
                 raise ValueError("meta.json is not an object")
+            meta_obj, err = meta, None
         except (OSError, ValueError) as exc:
-            slug = lang_dir.name
-            discovered_slugs.add(slug)
-            if args.lang and slug not in args.lang:
-                continue
-            print(f"WARNING: invalid manifest for {slug}: {exc}")
-            entry = make_invalid_entry(lang_dir, str(exc), categories, tests, random_count)
-            entries.append(entry)
-            print(f"[SKIP] {entry['language']:<12} {entry['reason']}")
-            continue
-
-        slug = meta.get("slug", lang_dir.name)
-        discovered_slugs.add(slug)
+            meta_obj, err = None, str(exc)
+        slug = (meta_obj or {}).get("slug", lang_dir.name)
         if args.lang and slug not in args.lang:
+            if meta_obj is None:
+                discovered_slugs.add(lang_dir.name)
             continue
-        entry = test_language(meta, lang_dir, tests, categories, random_cases, env)
+        tasks.append((lang_dir, meta_obj, err))
+
+    results_by_slug: dict[str, dict] = {}
+    fail_lines_by_slug: dict[str, list[str]] = {}
+
+    def work(item):
+        lang_dir, meta_obj, err = item
+        if meta_obj is None:
+            entry = make_invalid_entry(lang_dir, err or "invalid manifest", categories, tests, random_count)
+            return entry
+        return test_language(meta_obj, lang_dir, tests, categories, random_cases, env)
+
+    if jobs > 1 and len(tasks) > 1:
+        with ThreadPoolExecutor(max_workers=min(jobs, len(tasks))) as pool:
+            future_map = {pool.submit(work, item): item for item in tasks}
+            for fut in as_completed(future_map):
+                lang_dir, meta_obj, err = future_map[fut]
+                slug = (meta_obj or {}).get("slug", lang_dir.name)
+                try:
+                    entry = fut.result()
+                except Exception as exc:  # pragma: no cover - defensive
+                    entry = make_invalid_entry(lang_dir, f"engine exception: {exc}",
+                                               categories, tests, random_count)
+                results_by_slug[slug] = entry
+    else:
+        for item in tasks:
+            lang_dir, meta_obj, err = item
+            slug = (meta_obj or {}).get("slug", lang_dir.name)
+            results_by_slug[slug] = work(item)
+
+    for lang_dir, meta_obj, err in tasks:
+        slug = (meta_obj or {}).get("slug", lang_dir.name)
+        discovered_slugs.add(slug)
+        entry = results_by_slug[slug]
+        fail_lines = entry.pop("_fail_lines", [])
+        if fail_lines:
+            fail_lines_by_slug[slug] = fail_lines
         entries.append(entry)
 
-        if entry["runnable"]:
+        if err is not None:
+            print(f"WARNING: invalid manifest for {slug}: {err}")
+            print(f"[SKIP] {entry['language']:<12} {entry['reason']}")
+        elif entry["runnable"]:
             any_failed = any_failed or not entry["ok"]
             state = "OK" if entry["ok"] else "FAIL"
             print(
                 f"[{state}] {entry['language']:<12} passed={entry['passed']} "
                 f"failed={entry['failed']} skipped={entry['skipped']}"
             )
+            for line in fail_lines_by_slug.get(slug, []):
+                print(line)
         else:
             print(f"[SKIP] {entry['language']:<12} {entry['reason']}")
 

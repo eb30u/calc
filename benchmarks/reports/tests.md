@@ -4,7 +4,7 @@ Source: `../results/correctness.json`
 
 [Back to overview](../README.md) · [Accuracy report](accuracy.md) · [Latest JSON](../results/latest.json) · [Methodology](../../docs/BENCHMARK_METHODOLOGY.md)
 
-Generated at `2026-12-29T09:13:48Z` · engine `1.0.0` · schema `1.0.0` · git `5a94e303c132` · seed `20261229` · random cases `50`
+Generated at `2026-12-29T10:49:22Z` · engine `1.0.0` · schema `1.0.0` · git `4255de580729` · seed `20261229` · random cases `50`
 
 ## Summary
 
@@ -13,33 +13,53 @@ Generated at `2026-12-29T09:13:48Z` · engine `1.0.0` · schema `1.0.0` · git `
 | [C](languages/c.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [C#](languages/csharp.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [C++](languages/cpp.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Clojure](languages/clojure.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [CoffeeScript](languages/coffeescript.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [D](languages/d.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Dart](languages/dart.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Elixir](languages/elixir.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Erlang](languages/erlang.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [F#](languages/fsharp.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Fortran](languages/fortran.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Gleam](languages/gleam.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [Go](languages/go.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [Groovy](languages/groovy.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [Java](languages/java.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [JavaScript](languages/javascript.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Julia](languages/julia.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Kotlin](languages/kotlin.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [Lua](languages/lua.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Nim](languages/nim.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Odin](languages/odin.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Pascal](languages/pascal.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [Perl](languages/perl.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [PHP](languages/php.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [PowerShell](languages/powershell.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Prolog](languages/prolog.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [Python](languages/python.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [R](languages/r.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Raku](languages/raku.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [Ruby](languages/ruby.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [Rust](languages/rust.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Scala](languages/scala.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [TypeScript](languages/typescript.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [V](languages/v.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [VB.NET](languages/vbnet.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [VBScript](languages/vbscript.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Zig](languages/zig.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 
 ### Overall summary fields
 
 | Field | Value |
 | --- | --- |
-| languages_total | 17 |
-| runnable | 17 |
-| passed_languages | 17 |
+| languages_total | 37 |
+| runnable | 37 |
+| passed_languages | 37 |
 | failed_languages | 0 |
 | unavailable | 0 |
 | not_implemented | 0 |
-| tests_total | 3162 |
-| passed | 3162 |
+| tests_total | 6882 |
+| passed | 6882 |
 | failed | 0 |
 | skipped | 0 |
 | timeouts | 0 |
@@ -103,9 +123,161 @@ No failures recorded.
 
 No failures recorded.
 
+### Clojure (`clojure`)
+
+- Status: `passed` · implementation version `1.0.0` · command `bb calc.clj` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### CoffeeScript (`coffeescript`)
+
+- Status: `passed` · implementation version `1.0.0` · command `node calc.js` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### D (`d`)
+
+- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\d\calc.exe` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### Dart (`dart`)
+
+- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\dart\calc.exe` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### Elixir (`elixir`)
+
+- Status: `passed` · implementation version `1.0.0` · command `py -3 run.py` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### Erlang (`erlang`)
+
+- Status: `passed` · implementation version `1.0.0` · command `escript calc.escript` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
 ### F# (`fsharp`)
 
 - Status: `passed` · implementation version `1.0.0` · command `dotnet out/calc.dll` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### Fortran (`fortran`)
+
+- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\fortran\calc.exe` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### Gleam (`gleam`)
+
+- Status: `passed` · implementation version `1.0.0` · command `node run.mjs` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -198,9 +370,104 @@ No failures recorded.
 
 No failures recorded.
 
+### Julia (`julia`)
+
+- Status: `passed` · implementation version `1.0.0` · command `julia calc.jl` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### Kotlin (`kotlin`)
+
+- Status: `passed` · implementation version `1.0.0` · command `java -jar calc.jar` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
 ### Lua (`lua`)
 
 - Status: `passed` · implementation version `1.0.0` · command `lua calc.lua` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### Nim (`nim`)
+
+- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\nim\calc.exe` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### Odin (`odin`)
+
+- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\odin\calc.exe` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### Pascal (`pascal`)
+
+- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\pascal\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -274,9 +541,66 @@ No failures recorded.
 
 No failures recorded.
 
+### Prolog (`prolog`)
+
+- Status: `passed` · implementation version `1.0.0` · command `swipl -q -s calc.pl --` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
 ### Python (`python`)
 
 - Status: `passed` · implementation version `1.0.0` · command `py -3 calc.py` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### R (`r`)
+
+- Status: `passed` · implementation version `1.0.0` · command `Rscript --vanilla calc.R` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### Raku (`raku`)
+
+- Status: `passed` · implementation version `1.0.0` · command `raku calc.raku` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -331,6 +655,25 @@ No failures recorded.
 
 No failures recorded.
 
+### Scala (`scala`)
+
+- Status: `passed` · implementation version `1.0.0` · command `java -jar calc.jar` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
 ### TypeScript (`typescript`)
 
 - Status: `passed` · implementation version `1.0.0` · command `node calc.ts` · feature coverage `1.0`
@@ -350,9 +693,66 @@ No failures recorded.
 
 No failures recorded.
 
+### V (`v`)
+
+- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\v\calc.exe` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
 ### VB.NET (`vbnet`)
 
 - Status: `passed` · implementation version `1.0.0` · command `dotnet out/calc.dll` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### VBScript (`vbscript`)
+
+- Status: `passed` · implementation version `1.0.0` · command `cscript //nologo //B calc.vbs` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### Zig (`zig`)
+
+- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\zig\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
