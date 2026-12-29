@@ -51,6 +51,18 @@ runs:
         fi
         pwsh --version
 
+    - name: Install apt toolchains (Go, Ruby, Lua, PHP, Groovy)
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends golang-go ruby lua5.4 php-cli groovy perl
+        go version
+        ruby --version
+        lua5.4 -v || lua -v || true
+        php --version | head -n 1
+        groovy --version | head -n 1 || true
+        perl --version | head -n 2
+
     - name: Show toolchain versions
       shell: bash
       run: |
@@ -63,3 +75,9 @@ runs:
         echo "pwsh:    $(pwsh --version 2>&1 || echo missing)"
         echo "gcc:     $(gcc --version 2>&1 | head -n 1 || echo missing)"
         echo "g++:     $(g++ --version 2>&1 | head -n 1 || echo missing)"
+        echo "go:      $(go version 2>&1 || echo missing)"
+        echo "ruby:    $(ruby --version 2>&1 || echo missing)"
+        echo "lua:     $(lua -v 2>&1 || lua5.4 -v 2>&1 || echo missing)"
+        echo "php:     $(php --version 2>&1 | head -n 1 || echo missing)"
+        echo "groovy:  $(groovy --version 2>&1 | head -n 1 || echo missing)"
+        echo "perl:    $(perl --version 2>&1 | sed -n '2p' || echo missing)"

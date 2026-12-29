@@ -2,7 +2,7 @@
 
 > **Development-mode results (indicative only).** This run used dev-mode sample counts and is **not an official record**. Rankings in dev mode are development indicators only. Only official-mode runs on documented, dedicated hardware may be cited as official results.
 
-Run `2026-12-29T07:55:18Z` · mode `dev` · engine `1.0.0` · schema `1.0.0` · workloads `workloads.v1` · git `5732837eae12`
+Run `2026-12-29T09:16:42Z` · mode `dev` · engine `1.0.0` · schema `1.0.0` · workloads `workloads.v1` · git `5a94e303c132`
 
 ## Overview
 
@@ -47,12 +47,12 @@ Every timing is an end-to-end subprocess measurement. Unavailable metrics are sh
 
 | Field | Value |
 | --- | --- |
-| Timestamp (UTC) | 2026-12-29T07:55:18Z |
+| Timestamp (UTC) | 2026-12-29T09:16:42Z |
 | Mode | dev |
 | Engine version | 1.0.0 |
 | Schema version | 1.0.0 |
 | Workload version | workloads.v1 |
-| Git commit | 5732837eae1206304640b3b03669c7f8ed9ca11f |
+| Git commit | 5a94e303c1327aa8a8462597cf97e2ac4a9584eb |
 | Quick mode | False |
 | Warm samples requested | 5 |
 | Per-process timeout (s) | 20.0 |
@@ -74,15 +74,23 @@ Every timing is an end-to-end subprocess measurement. Unavailable metrics are sh
 
 | Language | Status | Cold startup (ms) | Warm e2e p50 (ms) | Batch throughput (expr/s) | Peak RAM (MB) | Source LOC | Tests pass rate | Coverage |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [C](reports/languages/c.md) | `passed` | 101.4 | 4.49 | 111,871.8 | 2.7 | 578 | 100.0% | 100.0% |
-| [C#](reports/languages/csharp.md) | `passed` | 56.23 | 61.04 | 18,532.0 | 18.1 | 629 | 100.0% | 100.0% |
-| [C++](reports/languages/cpp.md) | `passed` | 117.6 | 10.06 | 21,845.8 | 3.6 | 543 | 100.0% | 100.0% |
-| [Java](reports/languages/java.md) | `passed` | 85.94 | 70.13 | 10,285.1 | 45.8 | 511 | 100.0% | 100.0% |
-| [JavaScript](reports/languages/javascript.md) | `passed` | 69.47 | 54.60 | 16,270.5 | 49.0 | 442 | 100.0% | 100.0% |
-| [PowerShell](reports/languages/powershell.md) | `passed` | 309.5 | 266.0 | 793.62 | 176.3 | 549 | 100.0% | 100.0% |
-| [Python](reports/languages/python.md) | `passed` | 50.24 | 55.61 | 15,522.7 | 21.4 | 386 | 100.0% | 100.0% |
-| [Rust](reports/languages/rust.md) | `passed` | 74.42 | 8.27 | 27,654.5 | 3.9 | 598 | 100.0% | 100.0% |
-| [TypeScript](reports/languages/typescript.md) | `passed` | 108.9 | 100.2 | 12,501.1 | 62.3 | 518 | 100.0% | 100.0% |
+| [C](reports/languages/c.md) | `passed` | 63.02 | 4.20 | 109,674.4 | 2.2 | 578 | 100.0% | 100.0% |
+| [C#](reports/languages/csharp.md) | `passed` | 41.88 | 41.64 | 20,049.0 | 20.6 | 629 | 100.0% | 100.0% |
+| [C++](reports/languages/cpp.md) | `passed` | 114.5 | 6.25 | 95,051.6 | 2.2 | 543 | 100.0% | 100.0% |
+| [F#](reports/languages/fsharp.md) | `passed` | 75.41 | 68.93 | 14,802.1 | 22.2 | 443 | 100.0% | 100.0% |
+| [Go](reports/languages/go.md) | `passed` | 22.68 | 7.99 | 39,504.5 | 3.3 | 570 | 100.0% | 100.0% |
+| [Groovy](reports/languages/groovy.md) | `passed` | 1,940.8 | 1,886.0 | 415.29 | 387.8 | 616 | 100.0% | 100.0% |
+| [Java](reports/languages/java.md) | `passed` | 77.91 | 76.60 | 9,364.7 | 45.7 | 511 | 100.0% | 100.0% |
+| [JavaScript](reports/languages/javascript.md) | `passed` | 35.13 | 37.18 | 16,756.2 | 49.4 | 442 | 100.0% | 100.0% |
+| [Lua](reports/languages/lua.md) | `passed` | 15.85 | 14.44 | 32,432.6 | 4.0 | 729 | 100.0% | 100.0% |
+| [Perl](reports/languages/perl.md) | `passed` | 42.80 | 33.34 | 11,871.2 | 11.1 | 442 | 100.0% | 100.0% |
+| [PHP](reports/languages/php.md) | `passed` | 57.60 | 61.15 | 16,246.0 | 14.3 | 560 | 100.0% | 100.0% |
+| [PowerShell](reports/languages/powershell.md) | `passed` | 281.8 | 262.8 | 787.16 | 167.4 | 549 | 100.0% | 100.0% |
+| [Python](reports/languages/python.md) | `passed` | 54.29 | 51.49 | 14,449.9 | 21.6 | 386 | 100.0% | 100.0% |
+| [Ruby](reports/languages/ruby.md) | `passed` | 159.5 | 152.2 | 5,426.8 | 18.8 | 413 | 100.0% | 100.0% |
+| [Rust](reports/languages/rust.md) | `passed` | 82.52 | 8.14 | 42,697.6 | 3.7 | 598 | 100.0% | 100.0% |
+| [TypeScript](reports/languages/typescript.md) | `passed` | 93.43 | 65.04 | 11,442.9 | 64.8 | 518 | 100.0% | 100.0% |
+| [VB.NET](reports/languages/vbnet.md) | `passed` | 61.36 | 57.60 | 14,008.7 | 24.1 | 636 | 100.0% | 100.0% |
 
 `—` means unavailable or not passed; check the per-language report for the status and reason. Tests pass rate prefers `benchmarks/results/correctness.json` and falls back to the benchmark run snapshot. Coverage comes from the manifest `supported` categories (or correctness data as fallback).
 
@@ -102,39 +110,47 @@ Every timing is an end-to-end subprocess measurement. Unavailable metrics are sh
 | [C](reports/languages/c.md) | `passed` | 1.0.0 |  |
 | [C#](reports/languages/csharp.md) | `passed` | 1.0.0 |  |
 | [C++](reports/languages/cpp.md) | `passed` | 1.0.0 |  |
+| [F#](reports/languages/fsharp.md) | `passed` | 1.0.0 |  |
+| [Go](reports/languages/go.md) | `passed` | 1.0.0 |  |
+| [Groovy](reports/languages/groovy.md) | `passed` | 1.0.0 |  |
 | [Java](reports/languages/java.md) | `passed` | 1.0.0 |  |
 | [JavaScript](reports/languages/javascript.md) | `passed` | 1.0.0 |  |
+| [Lua](reports/languages/lua.md) | `passed` | 1.0.0 |  |
+| [Perl](reports/languages/perl.md) | `passed` | 1.0.0 |  |
+| [PHP](reports/languages/php.md) | `passed` | 1.0.0 |  |
 | [PowerShell](reports/languages/powershell.md) | `passed` | 1.0.0 |  |
 | [Python](reports/languages/python.md) | `passed` | 1.0.0 |  |
+| [Ruby](reports/languages/ruby.md) | `passed` | 1.0.0 |  |
 | [Rust](reports/languages/rust.md) | `passed` | 1.0.0 |  |
 | [TypeScript](reports/languages/typescript.md) | `passed` | 1.0.0 |  |
+| [VB.NET](reports/languages/vbnet.md) | `passed` | 1.0.0 |  |
 
 ## Project progress
 
 Source: [../registry/progress.json](../registry/progress.json).
 
-- `schema_version`: 1.0.0 · `generated_at`: 2026-12-29T07:52:54Z · `git_commit`: e89f3fe44fe4465227b412833070bceb7c8fc65d · tracked languages: 110
+- `schema_version`: 1.0.0 · `generated_at`: 2026-12-29T09:14:52Z · `git_commit`: 5a94e303c1327aa8a8462597cf97e2ac4a9584eb · tracked languages: 110
 
 | Field | Value |
 | --- | --- |
 | discovered | 110 |
-| implemented | 9 |
-| executable | 9 |
-| test_verified | 9 |
-| benchmarked | 9 |
-| failed | 0 |
-| awaiting_runtime | 93 |
-| not_implemented | 101 |
-| planned | 8 |
+| implemented | 17 |
+| executable | 17 |
+| test_verified | 17 |
+| benchmarked | 16 |
+| failed | 1 |
+| awaiting_runtime | 87 |
+| not_implemented | 93 |
+| planned | 6 |
 | target_languages | 1500 |
-| coverage_percent | 0.6 |
-| coverage_percent_of_discovered | 8.1818 |
+| coverage_percent | 1.1333 |
+| coverage_percent_of_discovered | 15.4545 |
 
 ## Results files
 
 - [latest.json](results/latest.json) — latest raw result (full raw samples, aggregates, statuses, hardware/environment metadata)
 - [latest.csv](results/latest.csv) — flat rows per language × metric/workload
-- Raw result history: `results/raw/` (4 run file(s), timestamped filenames)
+- Raw result history: `results/raw/` (7 run file(s), timestamped filenames)
 - [correctness.json](results/correctness.json) — shared correctness test results
 - [registry/progress.json](../registry/progress.json) — project progress tracker output
 

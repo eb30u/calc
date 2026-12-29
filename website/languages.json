@@ -312,6 +312,318 @@
     }
   },
   {
+    "language": "F#",
+    "slug": "fsharp",
+    "status": "done",
+    "source": "Calc.fs",
+    "sourceText": "module Polycalc.Calc\n\nopen System\nopen System.Globalization\n\n/// The four error kinds defined by the Polycalc spec.\ntype ErrorKind =\n    | Syntax\n    | DivisionByZero\n    | Domain\n    | Overflow\n\nexception CalcException of ErrorKind\n\nlet errorKindText =\n    function\n    | Syntax -> \"syntax\"\n    | DivisionByZero -> \"division by zero\"\n    | Domain -> \"domain\"\n    | Overflow -> \"overflow\"\n\ntype TokenKind =\n    | Number of float\n    | Ident of string\n    | Plus\n    | Minus\n    | Star\n    | Slash\n    | Caret\n    | Bang\n    | Percent\n    | LParen\n    | RParen\n    | Eof\n\ntype Expr =\n    | Literal of float\n    | Constant of string\n    | Unary of char * Expr\n    | Binary of string * Expr * Expr\n    | Postfix of char * Expr\n    | Call of string * Expr\n\ntype EvalContext =\n    { Deg: bool\n      Ans: float }\n\nlet private constants = set [ \"pi\"; \"e\"; \"tau\"; \"phi\"; \"ans\" ]\n\nlet private functions =\n    set\n        [ \"sqrt\"; \"cbrt\"; \"abs\"; \"ln\"; \"log\"; \"log2\"; \"exp\"\n          \"sin\"; \"cos\"; \"tan\"; \"asin\"; \"acos\"; \"atan\"\n          \"sinh\"; \"cosh\"; \"tanh\"; \"asinh\"; \"acosh\"; \"atanh\"\n          \"floor\"; \"ceil\"; \"round\" ]\n\n// ---------------------------------------------------------------------------\n// Tokenizer\n// ---------------------------------------------------------------------------\n\nlet tokenize (input: string) : TokenKind list =\n    let tokens = ResizeArray<TokenKind>()\n    let n = input.Length\n    let mutable i = 0\n\n    let isDigit c = c >= '0' && c <= '9'\n    let isLetter c = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')\n\n    while i < n do\n        let c = input.[i]\n\n        if Char.IsWhiteSpace c then\n            i <- i + 1\n        elif isDigit c || (c = '.' && i + 1 < n && isDigit input.[i + 1]) then\n            let start = i\n\n            while i < n && isDigit input.[i] do\n                i <- i + 1\n\n            if i < n && input.[i] = '.' then\n                i <- i + 1\n\n                while i < n && isDigit input.[i] do\n                    i <- i + 1\n\n            // `e`/`E` starts an exponent only when followed by an optional\n            // sign and at least one digit; otherwise it is the constant `e`.\n            if i < n && (input.[i] = 'e' || input.[i] = 'E') then\n                let mutable j = i + 1\n\n                if j < n && (input.[j] = '+' || input.[j] = '-') then\n                    j <- j + 1\n\n                if j < n && isDigit input.[j] then\n                    i <- j\n\n                    while i < n && isDigit input.[i] do\n                        i <- i + 1\n\n            let text = input.Substring(start, i - start)\n            let mutable value = 0.0\n\n            if Double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, &value) then\n                tokens.Add(Number value)\n            else\n                raise (CalcException Syntax)\n        elif isLetter c then\n            let start = i\n            i <- i + 1\n\n            while i < n && (isLetter input.[i] || isDigit input.[i]) do\n                i <- i + 1\n\n            tokens.Add(Ident(input.Substring(start, i - start)))\n        else\n            match c with\n            | '+' ->\n                tokens.Add Plus\n                i <- i + 1\n            | '-' ->\n                tokens.Add Minus\n                i <- i + 1\n            | '*' ->\n                tokens.Add Star\n                i <- i + 1\n            | '/' ->\n                tokens.Add Slash\n                i <- i + 1\n            | '^' ->\n                tokens.Add Caret\n                i <- i + 1\n            | '!' ->\n                tokens.Add Bang\n                i <- i + 1\n            | '%' ->\n                tokens.Add Percent\n                i <- i + 1\n            | '(' ->\n                tokens.Add LParen\n                i <- i + 1\n            | ')' ->\n                tokens.Add RParen\n                i <- i + 1\n            | _ -> raise (CalcException Syntax)\n\n    tokens.Add Eof\n    List.ofSeq tokens\n\n// ---------------------------------------------------------------------------\n// Recursive-descent parser\n// ---------------------------------------------------------------------------\n\nlet parse (tokens: TokenKind list) : Expr =\n    let tokens = List.toArray tokens\n    let mutable pos = 0\n\n    let cur () = tokens.[pos]\n    let advance () = pos <- pos + 1\n    let syntax () : 'a = raise (CalcException Syntax)\n\n    let isImplicitStart =\n        function\n        | LParen -> true\n        | Ident name -> Set.contains name constants || Set.contains name functions\n        | _ -> false\n\n    let rec parseExpr () =\n        let left = parseTerm ()\n        parseExprRest left\n\n    and parseExprRest left =\n        match cur () with\n        | Plus ->\n            advance ()\n            parseExprRest (Binary(\"+\", left, parseTerm ()))\n        | Minus ->\n            advance ()\n            parseExprRest (Binary(\"-\", left, parseTerm ()))\n        | _ -> left\n\n    and parseTerm () =\n        let left = parseUnary ()\n        parseTermRest left\n\n    and parseTermRest left =\n        match cur () with\n        | Star ->\n            advance ()\n            parseTermRest (Binary(\"*\", left, parseUnary ()))\n        | Slash ->\n            advance ()\n            parseTermRest (Binary(\"/\", left, parseUnary ()))\n        | Ident \"mod\" ->\n            advance ()\n            parseTermRest (Binary(\"mod\", left, parseUnary ()))\n        | tok when isImplicitStart tok -> parseTermRest (Binary(\"*\", left, parseUnary ()))\n        | _ -> left\n\n    and parseUnary () =\n        match cur () with\n        | Plus ->\n            advance ()\n            Unary('+', parseUnary ())\n        | Minus ->\n            advance ()\n            Unary('-', parseUnary ())\n        | _ -> parsePower ()\n\n    and parsePower () =\n        let left = parsePostfix ()\n\n        match cur () with\n        | Caret ->\n            advance ()\n            Binary(\"^\", left, parseUnary ())\n        | _ -> left\n\n    and parsePostfix () = parsePostfixRest (parsePrimary ())\n\n    and parsePostfixRest node =\n        match cur () with\n        | Bang ->\n            advance ()\n            parsePostfixRest (Postfix('!', node))\n        | Percent ->\n            advance ()\n            parsePostfixRest (Postfix('%', node))\n        | _ -> node\n\n    and parsePrimary () =\n        match cur () with\n        | Number v ->\n            advance ()\n            Literal v\n        | LParen ->\n            advance ()\n            let inner = parseExpr ()\n\n            match cur () with\n            | RParen ->\n                advance ()\n                inner\n            | _ -> syntax ()\n        | Ident name when Set.contains name constants ->\n            advance ()\n            Constant name\n        | Ident name when Set.contains name functions ->\n            advance ()\n\n            match cur () with\n            | LParen ->\n                advance ()\n                let arg = parseExpr ()\n\n                match cur () with\n                | RParen ->\n                    advance ()\n                    Call(name, arg)\n                | _ -> syntax ()\n            | _ -> syntax ()\n        | _ -> syntax ()\n\n    match cur () with\n    | Eof -> syntax ()\n    | _ -> ()\n\n    let expr = parseExpr ()\n\n    match cur () with\n    | Eof -> expr\n    | _ -> syntax ()\n\n// ---------------------------------------------------------------------------\n// Evaluator\n// ---------------------------------------------------------------------------\n\n/// Reject NaN/Infinity as overflow and normalize negative zero to zero.\nlet private check (v: float) : float =\n    if Double.IsNaN v || Double.IsInfinity v then\n        raise (CalcException Overflow)\n    elif v = 0.0 then\n        0.0\n    else\n        v\n\nlet private constantValue (ctx: EvalContext) =\n    function\n    | \"pi\" -> Math.PI\n    | \"e\" -> Math.E\n    | \"tau\" -> Math.Tau\n    | \"phi\" -> (1.0 + Math.Sqrt 5.0) / 2.0\n    | \"ans\" -> ctx.Ans\n    | _ -> raise (CalcException Syntax)\n\nlet private toRadians (ctx: EvalContext) (v: float) =\n    if ctx.Deg then v * Math.PI / 180.0 else v\n\nlet private fromRadians (ctx: EvalContext) (v: float) =\n    if ctx.Deg then v * 180.0 / Math.PI else v\n\nlet private evalBinary (op: string) (a: float) (b: float) : float =\n    match op with\n    | \"+\" -> check (a + b)\n    | \"-\" -> check (a - b)\n    | \"*\" -> check (a * b)\n    | \"/\" ->\n        if b = 0.0 then\n            raise (CalcException DivisionByZero)\n\n        check (a / b)\n    | \"mod\" ->\n        if b = 0.0 then\n            raise (CalcException DivisionByZero)\n\n        // Floating-point remainder with the sign of the dividend (fmod).\n        check (a % b)\n    | \"^\" ->\n        if a = 0.0 && b = 0.0 then\n            1.0\n        elif a = 0.0 && b < 0.0 then\n            raise (CalcException Domain)\n        elif a < 0.0 && Math.Floor b <> b then\n            raise (CalcException Domain)\n        else\n            check (Math.Pow(a, b))\n    | _ -> raise (CalcException Syntax)\n\nlet private evalFactorial (v: float) : float =\n    if v < 0.0 || v <> Math.Floor v then\n        raise (CalcException Domain)\n    elif v > 170.0 then\n        raise (CalcException Overflow)\n    else\n        let n = int v\n        let mutable result = 1.0\n\n        for k in 2 .. n do\n            result <- result * float k\n\n        check result\n\nlet private evalCall (ctx: EvalContext) (name: string) (v: float) : float =\n    match name with\n    | \"sqrt\" ->\n        if v < 0.0 then\n            raise (CalcException Domain)\n\n        check (Math.Sqrt v)\n    | \"cbrt\" -> check (Math.Cbrt v)\n    | \"abs\" -> check (Math.Abs v)\n    | \"ln\" ->\n        if v <= 0.0 then\n            raise (CalcException Domain)\n\n        check (Math.Log v)\n    | \"log\" ->\n        if v <= 0.0 then\n            raise (CalcException Domain)\n\n        check (Math.Log10 v)\n    | \"log2\" ->\n        if v <= 0.0 then\n            raise (CalcException Domain)\n\n        check (Math.Log2 v)\n    | \"exp\" -> check (Math.Exp v)\n    | \"sin\" -> check (Math.Sin(toRadians ctx v))\n    | \"cos\" -> check (Math.Cos(toRadians ctx v))\n    | \"tan\" -> check (Math.Tan(toRadians ctx v))\n    | \"asin\" ->\n        if v < -1.0 || v > 1.0 then\n            raise (CalcException Domain)\n\n        check (fromRadians ctx (Math.Asin v))\n    | \"acos\" ->\n        if v < -1.0 || v > 1.0 then\n            raise (CalcException Domain)\n\n        check (fromRadians ctx (Math.Acos v))\n    | \"atan\" -> check (fromRadians ctx (Math.Atan v))\n    | \"sinh\" -> check (Math.Sinh v)\n    | \"cosh\" -> check (Math.Cosh v)\n    | \"tanh\" -> check (Math.Tanh v)\n    | \"asinh\" -> check (Math.Asinh v)\n    | \"acosh\" ->\n        if v < 1.0 then\n            raise (CalcException Domain)\n\n        check (Math.Acosh v)\n    | \"atanh\" ->\n        if v <= -1.0 || v >= 1.0 then\n            raise (CalcException Domain)\n\n        check (Math.Atanh v)\n    | \"floor\" -> check (Math.Floor v)\n    | \"ceil\" -> check (Math.Ceiling v)\n    | \"round\" -> check (Math.Round(v, MidpointRounding.AwayFromZero))\n    | _ -> raise (CalcException Syntax)\n\nlet rec private eval (ctx: EvalContext) (expr: Expr) : float =\n    match expr with\n    | Literal v -> check v\n    | Constant name -> constantValue ctx name\n    | Unary('-', child) -> check (-(eval ctx child))\n    | Unary(_, child) -> eval ctx child\n    | Binary(op, left, right) ->\n        let a = eval ctx left\n        let b = eval ctx right\n        evalBinary op a b\n    | Postfix('%', child) -> check (eval ctx child / 100.0)\n    | Postfix('!', child) -> evalFactorial (eval ctx child)\n    | Postfix(_, child) -> eval ctx child\n    | Call(name, arg) -> evalCall ctx name (eval ctx arg)\n\nlet evaluate (expr: string) (deg: bool) (ans: float) : float =\n    let ast = expr |> tokenize |> parse\n    let ctx = { Deg = deg; Ans = ans }\n    check (eval ctx ast)\n\n// ---------------------------------------------------------------------------\n// Formatting and CLI\n// ---------------------------------------------------------------------------\n\nlet formatNumber (v: float) : string =\n    if v = 0.0 then\n        \"0\"\n    else\n        v.ToString(\"R\", CultureInfo.InvariantCulture)\n\nlet private tryParseNumber (s: string) : float option =\n    let mutable value = 0.0\n\n    if Double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, &value) then\n        Some value\n    else\n        None\n\nlet private runStdin (initialDeg: bool) (initialAns: float) : int =\n    let mutable deg = initialDeg\n    let mutable ans = initialAns\n\n    let processLine (trimmed: string) =\n        if trimmed.StartsWith(\"#\", StringComparison.Ordinal) then\n            let parts = trimmed.Split((null: char[]), StringSplitOptions.RemoveEmptyEntries)\n\n            if parts.Length > 0 then\n                match parts.[0] with\n                | \"#deg\" -> deg <- true\n                | \"#rad\" -> deg <- false\n                | \"#ans\" when parts.Length >= 2 ->\n                    match tryParseNumber parts.[1] with\n                    | Some v -> ans <- v\n                    | None -> ()\n                | _ -> ()\n        else\n            try\n                let result = evaluate trimmed deg ans\n                Console.WriteLine(formatNumber result)\n                ans <- result\n            with CalcException kind ->\n                Console.WriteLine(\"Error: \" + errorKindText kind)\n\n    let rec loop () =\n        match Console.In.ReadLine() with\n        | null -> ()\n        | line ->\n            let trimmed = line.Trim()\n\n            if trimmed.Length > 0 then\n                processLine trimmed\n                loop ()\n\n    loop ()\n    0\n\n[<EntryPoint>]\nlet main (args: string[]) : int =\n    let mutable deg = false\n    let mutable ans = 0.0\n    let mutable expr = None\n    let mutable showHelp = false\n    let mutable i = 0\n    let mutable badArgs = false\n\n    while i < args.Length && not badArgs do\n        match args.[i] with\n        | \"--deg\" ->\n            deg <- true\n            i <- i + 1\n        | \"--rad\" ->\n            deg <- false\n            i <- i + 1\n        | \"--ans\" ->\n            if i + 1 >= args.Length then\n                badArgs <- true\n            else\n                match tryParseNumber args.[i + 1] with\n                | Some v ->\n                    ans <- v\n                    i <- i + 2\n                | None -> badArgs <- true\n        | \"--help\"\n        | \"-h\" ->\n            showHelp <- true\n            i <- i + 1\n        | arg ->\n            if expr.IsSome then\n                badArgs <- true\n            else\n                expr <- Some arg\n                i <- i + 1\n\n    if badArgs then\n        eprintfn \"Error: syntax\"\n        1\n    elif showHelp && expr.IsNone then\n        printfn \"Usage: calc [--deg] [--rad] [--ans N] [expr]\"\n        0\n    else\n        match expr with\n        | None -> runStdin deg ans\n        | Some e ->\n            try\n                let result = evaluate e deg ans\n                printfn \"%s\" (formatNumber result)\n                0\n            with CalcException kind ->\n                eprintfn \"Error: %s\" (errorKindText kind)\n                1\n",
+    "notes": "",
+    "web": {
+      "browser": null,
+      "piston": null,
+      "tio": "fsharp",
+      "local": "fsharp"
+    },
+    "supported": [
+      "arithmetic",
+      "precedence",
+      "implicit",
+      "postfix",
+      "functions",
+      "trigonometry",
+      "constants",
+      "errors",
+      "ans"
+    ],
+    "runnable": true,
+    "command": "dotnet out/calc.dll",
+    "reason": "",
+    "passed": 186,
+    "failed": 0,
+    "skipped": 0,
+    "ok": true,
+    "categories": {
+      "arithmetic": {
+        "supported": true,
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "precedence": {
+        "supported": true,
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      },
+      "implicit": {
+        "supported": true,
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "postfix": {
+        "supported": true,
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "functions": {
+        "supported": true,
+        "total": 28,
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0
+      },
+      "trigonometry": {
+        "supported": true,
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      },
+      "constants": {
+        "supported": true,
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "errors": {
+        "supported": true,
+        "total": 29,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ans": {
+        "supported": true,
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "randomized": {
+        "supported": true,
+        "total": 50,
+        "passed": 50,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "language": "Go",
+    "slug": "go",
+    "status": "done",
+    "source": "calc.go",
+    "sourceText": "// Command calc is the Polycalc engineering calculator, implemented in Go\n// using only the standard library. It supports single-expression evaluation\n// via command-line arguments and a line-oriented stdin session mode.\npackage main\n\nimport (\n\t\"bufio\"\n\t\"errors\"\n\t\"fmt\"\n\t\"math\"\n\t\"os\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nvar (\n\terrSyntax   = errors.New(\"syntax\")\n\terrDivZero  = errors.New(\"division by zero\")\n\terrDomain   = errors.New(\"domain\")\n\terrOverflow = errors.New(\"overflow\")\n)\n\nconst (\n\tdegToRad = math.Pi / 180\n\tradToDeg = 180 / math.Pi\n)\n\nvar constants = map[string]float64{\n\t\"pi\":  math.Pi,\n\t\"e\":   math.E,\n\t\"tau\": 2 * math.Pi,\n\t\"phi\": (1 + math.Sqrt(5)) / 2,\n}\n\nvar functions = map[string]bool{\n\t\"sqrt\": true, \"cbrt\": true, \"abs\": true,\n\t\"ln\": true, \"log\": true, \"log2\": true, \"exp\": true,\n\t\"sin\": true, \"cos\": true, \"tan\": true,\n\t\"asin\": true, \"acos\": true, \"atan\": true,\n\t\"sinh\": true, \"cosh\": true, \"tanh\": true,\n\t\"asinh\": true, \"acosh\": true, \"atanh\": true,\n\t\"floor\": true, \"ceil\": true, \"round\": true,\n}\n\n// ---------------------------------------------------------------------------\n// Tokenizer\n// ---------------------------------------------------------------------------\n\ntype tokenKind int\n\nconst (\n\ttokNumber tokenKind = iota\n\ttokIdent\n\ttokOp\n\ttokLParen\n\ttokRParen\n\ttokBang\n\ttokPercent\n\ttokEOF\n)\n\ntype token struct {\n\tkind tokenKind\n\ttext string\n}\n\nfunc isDigit(b byte) bool {\n\treturn b >= '0' && b <= '9'\n}\n\nfunc isIdentStart(b byte) bool {\n\treturn b == '_' || (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z')\n}\n\nfunc isIdentPart(b byte) bool {\n\treturn isIdentStart(b) || isDigit(b)\n}\n\nfunc isSpace(b byte) bool {\n\treturn b == ' ' || b == '\\t' || b == '\\r' || b == '\\n' || b == '\\f' || b == '\\v'\n}\n\nfunc tokenize(src string) ([]token, error) {\n\ttokens := make([]token, 0, 16)\n\ti, n := 0, len(src)\n\tfor i < n {\n\t\tch := src[i]\n\t\tswitch {\n\t\tcase isSpace(ch):\n\t\t\ti++\n\t\tcase isDigit(ch) || (ch == '.' && i+1 < n && isDigit(src[i+1])):\n\t\t\tstart := i\n\t\t\tfor i < n && isDigit(src[i]) {\n\t\t\t\ti++\n\t\t\t}\n\t\t\tif i < n && src[i] == '.' {\n\t\t\t\ti++\n\t\t\t\tfor i < n && isDigit(src[i]) {\n\t\t\t\t\ti++\n\t\t\t\t}\n\t\t\t}\n\t\t\t// e/E starts an exponent only when followed by an optional sign\n\t\t\t// and at least one digit. Otherwise the number ends before the\n\t\t\t// e, which is then the constant e via implicit multiplication.\n\t\t\tif i < n && (src[i] == 'e' || src[i] == 'E') {\n\t\t\t\tj := i + 1\n\t\t\t\tif j < n && (src[j] == '+' || src[j] == '-') {\n\t\t\t\t\tj++\n\t\t\t\t}\n\t\t\t\tif j < n && isDigit(src[j]) {\n\t\t\t\t\ti = j + 1\n\t\t\t\t\tfor i < n && isDigit(src[i]) {\n\t\t\t\t\t\ti++\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\ttokens = append(tokens, token{tokNumber, src[start:i]})\n\t\tcase isIdentStart(ch):\n\t\t\tstart := i\n\t\t\tfor i < n && isIdentPart(src[i]) {\n\t\t\t\ti++\n\t\t\t}\n\t\t\ttokens = append(tokens, token{tokIdent, src[start:i]})\n\t\tcase ch == '+' || ch == '-' || ch == '*' || ch == '/' || ch == '^':\n\t\t\ttokens = append(tokens, token{tokOp, string(ch)})\n\t\t\ti++\n\t\tcase ch == '(':\n\t\t\ttokens = append(tokens, token{tokLParen, \"(\"})\n\t\t\ti++\n\t\tcase ch == ')':\n\t\t\ttokens = append(tokens, token{tokRParen, \")\"})\n\t\t\ti++\n\t\tcase ch == '!':\n\t\t\ttokens = append(tokens, token{tokBang, \"!\"})\n\t\t\ti++\n\t\tcase ch == '%':\n\t\t\ttokens = append(tokens, token{tokPercent, \"%\"})\n\t\t\ti++\n\t\tdefault:\n\t\t\treturn nil, errSyntax\n\t\t}\n\t}\n\ttokens = append(tokens, token{tokEOF, \"\"})\n\treturn tokens, nil\n}\n\n// ---------------------------------------------------------------------------\n// Parser / evaluator\n// ---------------------------------------------------------------------------\n\ntype parser struct {\n\ttokens []token\n\tpos    int\n\tans    float64\n\tdeg    bool\n}\n\nfunc (p *parser) peek() token {\n\treturn p.tokens[p.pos]\n}\n\nfunc (p *parser) advance() token {\n\ttok := p.tokens[p.pos]\n\tp.pos++\n\treturn tok\n}\n\n// finite rejects NaN and infinities as overflow and normalizes negative zero.\nfunc finite(v float64) (float64, error) {\n\tif math.IsNaN(v) || math.IsInf(v, 0) {\n\t\treturn 0, errOverflow\n\t}\n\tif v == 0 {\n\t\treturn 0, nil\n\t}\n\treturn v, nil\n}\n\nfunc (p *parser) parse() (float64, error) {\n\tif p.peek().kind == tokEOF {\n\t\treturn 0, errSyntax\n\t}\n\tvalue, err := p.parseAdd()\n\tif err != nil {\n\t\treturn 0, err\n\t}\n\tif p.peek().kind != tokEOF {\n\t\treturn 0, errSyntax\n\t}\n\treturn finite(value)\n}\n\nfunc (p *parser) parseAdd() (float64, error) {\n\tvalue, err := p.parseMul()\n\tif err != nil {\n\t\treturn 0, err\n\t}\n\tfor {\n\t\ttok := p.peek()\n\t\tif tok.kind != tokOp || (tok.text != \"+\" && tok.text != \"-\") {\n\t\t\tbreak\n\t\t}\n\t\tp.advance()\n\t\trhs, err := p.parseMul()\n\t\tif err != nil {\n\t\t\treturn 0, err\n\t\t}\n\t\tif tok.text == \"+\" {\n\t\t\tvalue, err = finite(value + rhs)\n\t\t} else {\n\t\t\tvalue, err = finite(value - rhs)\n\t\t}\n\t\tif err != nil {\n\t\t\treturn 0, err\n\t\t}\n\t}\n\treturn value, nil\n}\n\nfunc (p *parser) parseMul() (float64, error) {\n\tvalue, err := p.parseUnary()\n\tif err != nil {\n\t\treturn 0, err\n\t}\n\tfor {\n\t\ttok := p.peek()\n\t\tswitch {\n\t\tcase tok.kind == tokOp && (tok.text == \"*\" || tok.text == \"/\"):\n\t\t\tp.advance()\n\t\t\trhs, err := p.parseUnary()\n\t\t\tif err != nil {\n\t\t\t\treturn 0, err\n\t\t\t}\n\t\t\tif tok.text == \"*\" {\n\t\t\t\tvalue, err = finite(value * rhs)\n\t\t\t} else {\n\t\t\t\tif rhs == 0 {\n\t\t\t\t\treturn 0, errDivZero\n\t\t\t\t}\n\t\t\t\tvalue, err = finite(value / rhs)\n\t\t\t}\n\t\t\tif err != nil {\n\t\t\t\treturn 0, err\n\t\t\t}\n\t\tcase tok.kind == tokIdent && tok.text == \"mod\":\n\t\t\tp.advance()\n\t\t\trhs, err := p.parseUnary()\n\t\t\tif err != nil {\n\t\t\t\treturn 0, err\n\t\t\t}\n\t\t\tif rhs == 0 {\n\t\t\t\treturn 0, errDivZero\n\t\t\t}\n\t\t\tvalue, err = finite(math.Mod(value, rhs))\n\t\t\tif err != nil {\n\t\t\t\treturn 0, err\n\t\t\t}\n\t\tcase tok.kind == tokLParen || (tok.kind == tokIdent && tok.text != \"mod\"):\n\t\t\t// Implicit multiplication: number/constant/closing paren\n\t\t\t// followed by a constant, function, or opening paren.\n\t\t\trhs, err := p.parseUnary()\n\t\t\tif err != nil {\n\t\t\t\treturn 0, err\n\t\t\t}\n\t\t\tvalue, err = finite(value * rhs)\n\t\t\tif err != nil {\n\t\t\t\treturn 0, err\n\t\t\t}\n\t\tdefault:\n\t\t\treturn value, nil\n\t\t}\n\t}\n}\n\nfunc (p *parser) parseUnary() (float64, error) {\n\ttok := p.peek()\n\tif tok.kind == tokOp && (tok.text == \"+\" || tok.text == \"-\") {\n\t\tp.advance()\n\t\tvalue, err := p.parseUnary()\n\t\tif err != nil {\n\t\t\treturn 0, err\n\t\t}\n\t\tif tok.text == \"-\" {\n\t\t\treturn finite(-value)\n\t\t}\n\t\treturn value, nil\n\t}\n\treturn p.parsePower()\n}\n\nfunc (p *parser) parsePower() (float64, error) {\n\tbase, err := p.parsePostfix()\n\tif err != nil {\n\t\treturn 0, err\n\t}\n\ttok := p.peek()\n\tif tok.kind == tokOp && tok.text == \"^\" {\n\t\tp.advance()\n\t\texponent, err := p.parseUnary()\n\t\tif err != nil {\n\t\t\treturn 0, err\n\t\t}\n\t\treturn power(base, exponent)\n\t}\n\treturn base, nil\n}\n\nfunc (p *parser) parsePostfix() (float64, error) {\n\tvalue, err := p.parsePrimary()\n\tif err != nil {\n\t\treturn 0, err\n\t}\n\tfor {\n\t\ttok := p.peek()\n\t\tswitch tok.kind {\n\t\tcase tokBang:\n\t\t\tp.advance()\n\t\t\tvalue, err = factorial(value)\n\t\t\tif err != nil {\n\t\t\t\treturn 0, err\n\t\t\t}\n\t\tcase tokPercent:\n\t\t\tp.advance()\n\t\t\tvalue, err = finite(value / 100)\n\t\t\tif err != nil {\n\t\t\t\treturn 0, err\n\t\t\t}\n\t\tdefault:\n\t\t\treturn value, nil\n\t\t}\n\t}\n}\n\nfunc (p *parser) parsePrimary() (float64, error) {\n\ttok := p.peek()\n\tswitch tok.kind {\n\tcase tokNumber:\n\t\tp.advance()\n\t\tv, err := strconv.ParseFloat(tok.text, 64)\n\t\tif err != nil {\n\t\t\tif math.IsInf(v, 0) {\n\t\t\t\treturn 0, errOverflow\n\t\t\t}\n\t\t\treturn 0, errSyntax\n\t\t}\n\t\treturn finite(v)\n\tcase tokLParen:\n\t\tp.advance()\n\t\tvalue, err := p.parseAdd()\n\t\tif err != nil {\n\t\t\treturn 0, err\n\t\t}\n\t\tif p.peek().kind != tokRParen {\n\t\t\treturn 0, errSyntax\n\t\t}\n\t\tp.advance()\n\t\treturn value, nil\n\tcase tokIdent:\n\t\tname := tok.text\n\t\tif v, ok := constants[name]; ok {\n\t\t\tp.advance()\n\t\t\treturn v, nil\n\t\t}\n\t\tswitch {\n\t\tcase name == \"ans\":\n\t\t\tp.advance()\n\t\t\treturn finite(p.ans)\n\t\tcase functions[name]:\n\t\t\tp.advance()\n\t\t\tif p.peek().kind != tokLParen {\n\t\t\t\treturn 0, errSyntax\n\t\t\t}\n\t\t\tp.advance()\n\t\t\targ, err := p.parseAdd()\n\t\t\tif err != nil {\n\t\t\t\treturn 0, err\n\t\t\t}\n\t\t\tif p.peek().kind != tokRParen {\n\t\t\t\treturn 0, errSyntax\n\t\t\t}\n\t\t\tp.advance()\n\t\t\treturn p.call(name, arg)\n\t\tdefault:\n\t\t\treturn 0, errSyntax\n\t\t}\n\t}\n\treturn 0, errSyntax\n}\n\nfunc (p *parser) toRadians(x float64) float64 {\n\tif p.deg {\n\t\treturn x * degToRad\n\t}\n\treturn x\n}\n\nfunc (p *parser) fromRadians(x float64) float64 {\n\tif p.deg {\n\t\treturn x * radToDeg\n\t}\n\treturn x\n}\n\nfunc (p *parser) call(name string, x float64) (float64, error) {\n\tswitch name {\n\tcase \"sqrt\":\n\t\tif x < 0 {\n\t\t\treturn 0, errDomain\n\t\t}\n\t\treturn finite(math.Sqrt(x))\n\tcase \"cbrt\":\n\t\treturn finite(math.Cbrt(x))\n\tcase \"abs\":\n\t\treturn finite(math.Abs(x))\n\tcase \"ln\":\n\t\tif x <= 0 {\n\t\t\treturn 0, errDomain\n\t\t}\n\t\treturn finite(math.Log(x))\n\tcase \"log\":\n\t\tif x <= 0 {\n\t\t\treturn 0, errDomain\n\t\t}\n\t\treturn finite(math.Log10(x))\n\tcase \"log2\":\n\t\tif x <= 0 {\n\t\t\treturn 0, errDomain\n\t\t}\n\t\treturn finite(math.Log2(x))\n\tcase \"exp\":\n\t\treturn finite(math.Exp(x))\n\tcase \"sin\":\n\t\treturn finite(math.Sin(p.toRadians(x)))\n\tcase \"cos\":\n\t\treturn finite(math.Cos(p.toRadians(x)))\n\tcase \"tan\":\n\t\treturn finite(math.Tan(p.toRadians(x)))\n\tcase \"asin\":\n\t\tif x < -1 || x > 1 {\n\t\t\treturn 0, errDomain\n\t\t}\n\t\treturn finite(p.fromRadians(math.Asin(x)))\n\tcase \"acos\":\n\t\tif x < -1 || x > 1 {\n\t\t\treturn 0, errDomain\n\t\t}\n\t\treturn finite(p.fromRadians(math.Acos(x)))\n\tcase \"atan\":\n\t\treturn finite(p.fromRadians(math.Atan(x)))\n\tcase \"sinh\":\n\t\treturn finite(math.Sinh(x))\n\tcase \"cosh\":\n\t\treturn finite(math.Cosh(x))\n\tcase \"tanh\":\n\t\treturn finite(math.Tanh(x))\n\tcase \"asinh\":\n\t\treturn finite(math.Asinh(x))\n\tcase \"acosh\":\n\t\tif x < 1 {\n\t\t\treturn 0, errDomain\n\t\t}\n\t\treturn finite(math.Acosh(x))\n\tcase \"atanh\":\n\t\tif x <= -1 || x >= 1 {\n\t\t\treturn 0, errDomain\n\t\t}\n\t\treturn finite(math.Atanh(x))\n\tcase \"floor\":\n\t\treturn finite(math.Floor(x))\n\tcase \"ceil\":\n\t\treturn finite(math.Ceil(x))\n\tcase \"round\":\n\t\treturn finite(math.Round(x))\n\t}\n\treturn 0, errSyntax\n}\n\nfunc power(base, exponent float64) (float64, error) {\n\tif exponent == 0 {\n\t\t// Includes 0^0 = 1 per spec.\n\t\treturn 1, nil\n\t}\n\tif base == 0 {\n\t\tif exponent < 0 {\n\t\t\treturn 0, errDomain\n\t\t}\n\t\treturn 0, nil\n\t}\n\tif base < 0 {\n\t\tif math.Trunc(exponent) != exponent {\n\t\t\treturn 0, errDomain\n\t\t}\n\t\tif math.Mod(exponent, 2) != 0 {\n\t\t\treturn finite(-math.Pow(-base, exponent))\n\t\t}\n\t\treturn finite(math.Pow(-base, exponent))\n\t}\n\treturn finite(math.Pow(base, exponent))\n}\n\nfunc factorial(x float64) (float64, error) {\n\tif math.IsNaN(x) || math.IsInf(x, 0) {\n\t\treturn 0, errOverflow\n\t}\n\tif x < 0 || math.Floor(x) != x {\n\t\treturn 0, errDomain\n\t}\n\tif x > 170 {\n\t\treturn 0, errOverflow\n\t}\n\tresult := 1.0\n\tfor i := 2; i <= int(x); i++ {\n\t\tresult *= float64(i)\n\t}\n\treturn finite(result)\n}\n\nfunc evaluate(expr string, ans float64, deg bool) (float64, error) {\n\ttokens, err := tokenize(expr)\n\tif err != nil {\n\t\treturn 0, err\n\t}\n\tp := &parser{tokens: tokens, ans: ans, deg: deg}\n\treturn p.parse()\n}\n\n// ---------------------------------------------------------------------------\n// Formatting and CLI\n// ---------------------------------------------------------------------------\n\nfunc formatNumber(v float64) string {\n\tif v == 0 {\n\t\treturn \"0\"\n\t}\n\treturn strconv.FormatFloat(v, 'g', -1, 64)\n}\n\nfunc runStdin(deg bool, ans float64) int {\n\tscanner := bufio.NewScanner(os.Stdin)\n\tscanner.Buffer(make([]byte, 0, 64*1024), 1024*1024)\n\tout := bufio.NewWriter(os.Stdout)\n\tdefer out.Flush()\n\n\tfor scanner.Scan() {\n\t\tline := strings.TrimSpace(scanner.Text())\n\t\tif line == \"\" {\n\t\t\tbreak\n\t\t}\n\t\tif strings.HasPrefix(line, \"#\") {\n\t\t\tfields := strings.Fields(line)\n\t\t\tswitch strings.ToLower(fields[0]) {\n\t\t\tcase \"#deg\":\n\t\t\t\tdeg = true\n\t\t\tcase \"#rad\":\n\t\t\t\tdeg = false\n\t\t\tcase \"#ans\":\n\t\t\t\tif len(fields) >= 2 {\n\t\t\t\t\tif v, err := strconv.ParseFloat(fields[1], 64); err == nil {\n\t\t\t\t\t\tans = v\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n\t\tresult, err := evaluate(line, ans, deg)\n\t\tif err != nil {\n\t\t\tfmt.Fprintf(out, \"Error: %s\\n\", err)\n\t\t} else {\n\t\t\tfmt.Fprintln(out, formatNumber(result))\n\t\t\tans = result\n\t\t}\n\t\tout.Flush()\n\t}\n\treturn 0\n}\n\nfunc run(args []string) int {\n\tdeg := false\n\tans := 0.0\n\tvar positional []string\n\n\tfor i := 0; i < len(args); i++ {\n\t\targ := args[i]\n\t\tswitch arg {\n\t\tcase \"--deg\":\n\t\t\tdeg = true\n\t\tcase \"--rad\":\n\t\t\tdeg = false\n\t\tcase \"--ans\":\n\t\t\tif i+1 >= len(args) {\n\t\t\t\tfmt.Fprintln(os.Stderr, \"Error: syntax\")\n\t\t\t\treturn 1\n\t\t\t}\n\t\t\ti++\n\t\t\tv, err := strconv.ParseFloat(args[i], 64)\n\t\t\tif err != nil {\n\t\t\t\tif math.IsInf(v, 0) {\n\t\t\t\t\tfmt.Fprintln(os.Stderr, \"Error: overflow\")\n\t\t\t\t} else {\n\t\t\t\t\tfmt.Fprintln(os.Stderr, \"Error: syntax\")\n\t\t\t\t}\n\t\t\t\treturn 1\n\t\t\t}\n\t\t\tans = v\n\t\tcase \"--help\", \"-h\":\n\t\t\tfmt.Println(\"Usage: calc [--deg|--rad] [--ans N] <expr>\")\n\t\t\treturn 0\n\t\tdefault:\n\t\t\tpositional = append(positional, arg)\n\t\t}\n\t}\n\n\tif len(positional) == 0 {\n\t\treturn runStdin(deg, ans)\n\t}\n\n\tresult, err := evaluate(strings.Join(positional, \" \"), ans, deg)\n\tif err != nil {\n\t\tfmt.Fprintf(os.Stderr, \"Error: %s\\n\", err)\n\t\treturn 1\n\t}\n\tfmt.Println(formatNumber(result))\n\treturn 0\n}\n\nfunc main() {\n\tos.Exit(run(os.Args[1:]))\n}\n",
+    "notes": "",
+    "web": {
+      "browser": null,
+      "piston": "go",
+      "tio": "go",
+      "local": "go"
+    },
+    "supported": [
+      "arithmetic",
+      "precedence",
+      "implicit",
+      "postfix",
+      "functions",
+      "trigonometry",
+      "constants",
+      "errors",
+      "ans"
+    ],
+    "runnable": true,
+    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\go\\calc.exe",
+    "reason": "",
+    "passed": 186,
+    "failed": 0,
+    "skipped": 0,
+    "ok": true,
+    "categories": {
+      "arithmetic": {
+        "supported": true,
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "precedence": {
+        "supported": true,
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      },
+      "implicit": {
+        "supported": true,
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "postfix": {
+        "supported": true,
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "functions": {
+        "supported": true,
+        "total": 28,
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0
+      },
+      "trigonometry": {
+        "supported": true,
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      },
+      "constants": {
+        "supported": true,
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "errors": {
+        "supported": true,
+        "total": 29,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ans": {
+        "supported": true,
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "randomized": {
+        "supported": true,
+        "total": 50,
+        "passed": 50,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "language": "Groovy",
+    "slug": "groovy",
+    "status": "done",
+    "source": "calc.groovy",
+    "sourceText": "import java.io.BufferedReader\nimport java.io.IOException\nimport java.io.InputStreamReader\n\n/**\n * Polycalc engineering calculator - stdlib-only Groovy implementation.\n *\n * Features a hand-written tokenizer, recursive-descent parser, and evaluator\n * covering the full Polycalc v1 specification.\n */\nclass Calc {\n\n    static class CalcError extends RuntimeException {\n        final String kind\n\n        CalcError(String kind) {\n            super(kind)\n            this.kind = kind\n        }\n    }\n\n    static void fail(String kind) {\n        throw new CalcError(kind)\n    }\n\n    static double finite(double x) {\n        if (!Double.isFinite(x)) {\n            fail('overflow')\n        }\n        // Normalize negative zero to positive zero.\n        if (x == 0.0d) {\n            return 0.0d\n        }\n        return x\n    }\n\n    // -----------------------------------------------------------------------\n    // Tokenizer\n    // -----------------------------------------------------------------------\n\n    enum Kind {\n        NUMBER, IDENT, OP, LPAREN, RPAREN, BANG, PERCENT, EOF\n    }\n\n    static class Token {\n        final Kind kind\n        final String value\n\n        Token(Kind kind, String value) {\n            this.kind = kind\n            this.value = value\n        }\n    }\n\n    static boolean isDigit(String ch) {\n        return ch >= '0' && ch <= '9'\n    }\n\n    static boolean isIdentStart(String ch) {\n        return Character.isLetter(ch.charAt(0)) || ch == '_'\n    }\n\n    static boolean isIdentPart(String ch) {\n        return Character.isLetterOrDigit(ch.charAt(0)) || ch == '_'\n    }\n\n    static List<Token> tokenize(String src) {\n        List<Token> tokens = new ArrayList<>()\n        int i = 0\n        int n = src.length()\n        while (i < n) {\n            String ch = src[i]\n            if (ch == ' ' || ch == '\\t' || ch == '\\r' || ch == '\\n' || ch == '\\f' || ch == '\\u000B') {\n                i++\n                continue\n            }\n            if (isDigit(ch) || (ch == '.' && i + 1 < n && isDigit(src[i + 1]))) {\n                int start = i\n                while (i < n && isDigit(src[i])) {\n                    i++\n                }\n                if (i < n && src[i] == '.') {\n                    i++\n                    while (i < n && isDigit(src[i])) {\n                        i++\n                    }\n                }\n                // An exponent starts only when e/E is followed by an optional\n                // sign and at least one digit. Otherwise `e` remains a constant.\n                if (i < n && (src[i] == 'e' || src[i] == 'E')) {\n                    int j = i + 1\n                    if (j < n && (src[j] == '+' || src[j] == '-')) {\n                        j++\n                    }\n                    if (j < n && isDigit(src[j])) {\n                        i = j + 1\n                        while (i < n && isDigit(src[i])) {\n                            i++\n                        }\n                    }\n                }\n                tokens.add(new Token(Kind.NUMBER, src.substring(start, i)))\n                continue\n            }\n            if (isIdentStart(ch)) {\n                int start = i\n                while (i < n && isIdentPart(src[i])) {\n                    i++\n                }\n                tokens.add(new Token(Kind.IDENT, src.substring(start, i)))\n                continue\n            }\n            if (ch == '+' || ch == '-' || ch == '*' || ch == '/' || ch == '^') {\n                tokens.add(new Token(Kind.OP, ch))\n                i++\n                continue\n            }\n            if (ch == '(') {\n                tokens.add(new Token(Kind.LPAREN, '('))\n                i++\n                continue\n            }\n            if (ch == ')') {\n                tokens.add(new Token(Kind.RPAREN, ')'))\n                i++\n                continue\n            }\n            if (ch == '!') {\n                tokens.add(new Token(Kind.BANG, '!'))\n                i++\n                continue\n            }\n            if (ch == '%') {\n                tokens.add(new Token(Kind.PERCENT, '%'))\n                i++\n                continue\n            }\n            fail('syntax')\n        }\n        tokens.add(new Token(Kind.EOF, ''))\n        return tokens\n    }\n\n    // -----------------------------------------------------------------------\n    // Constants, functions, and numeric helpers\n    // -----------------------------------------------------------------------\n\n    static boolean isConstant(String name) {\n        return name == 'pi' || name == 'e' || name == 'tau' || name == 'phi'\n    }\n\n    static double constantValue(String name) {\n        switch (name) {\n            case 'pi':\n                return Math.PI\n            case 'e':\n                return Math.E\n            case 'tau':\n                return Math.PI * 2.0d\n            case 'phi':\n                return (1.0d + Math.sqrt(5.0d)) / 2.0d\n            default:\n                fail('syntax')\n                return 0.0d\n        }\n    }\n\n    static boolean isFunction(String name) {\n        switch (name) {\n            case 'sqrt':\n            case 'cbrt':\n            case 'abs':\n            case 'ln':\n            case 'log':\n            case 'log2':\n            case 'exp':\n            case 'sin':\n            case 'cos':\n            case 'tan':\n            case 'asin':\n            case 'acos':\n            case 'atan':\n            case 'sinh':\n            case 'cosh':\n            case 'tanh':\n            case 'asinh':\n            case 'acosh':\n            case 'atanh':\n            case 'floor':\n            case 'ceil':\n            case 'round':\n                return true\n            default:\n                return false\n        }\n    }\n\n    static double factorial(double x) {\n        if (!Double.isFinite(x)) {\n            fail('overflow')\n        }\n        if (x < 0.0d || x != Math.floor(x)) {\n            fail('domain')\n        }\n        if (x > 170.0d) {\n            fail('overflow')\n        }\n        double result = 1.0d\n        int n = (int) x\n        for (int k = 2; k <= n; k++) {\n            result *= k\n        }\n        return finite(result)\n    }\n\n    static double power(double base, double exponent) {\n        if (base == 0.0d && exponent < 0.0d) {\n            fail('domain')\n        }\n        if (base < 0.0d && exponent != Math.floor(exponent)) {\n            fail('domain')\n        }\n        double result = Math.pow(base, exponent)\n        if (Double.isNaN(result)) {\n            fail('domain')\n        }\n        return finite(result)\n    }\n\n    // -----------------------------------------------------------------------\n    // Parser / evaluator\n    // -----------------------------------------------------------------------\n\n    static class Parser {\n        final List<Token> tokens\n        int pos = 0\n        final double ans\n        final boolean deg\n\n        Parser(List<Token> tokens, double ans, boolean deg) {\n            this.tokens = tokens\n            this.ans = ans\n            this.deg = deg\n        }\n\n        Token peek() {\n            return tokens.get(pos)\n        }\n\n        Token advance() {\n            Token tok = tokens.get(pos)\n            pos++\n            return tok\n        }\n\n        boolean peekOp(String op) {\n            Token tok = peek()\n            return tok.kind == Kind.OP && tok.value == op\n        }\n\n        double parse() {\n            if (peek().kind == Kind.EOF) {\n                Calc.fail('syntax')\n            }\n            double value = parseAdd()\n            if (peek().kind != Kind.EOF) {\n                Calc.fail('syntax')\n            }\n            return Calc.finite(value)\n        }\n\n        double parseAdd() {\n            double value = parseMul()\n            while (peekOp('+') || peekOp('-')) {\n                String op = advance().value\n                double rhs = parseMul()\n                if (op == '+') {\n                    value = Calc.finite(value + rhs)\n                } else {\n                    value = Calc.finite(value - rhs)\n                }\n            }\n            return value\n        }\n\n        double parseMul() {\n            double value = parseUnary()\n            while (true) {\n                Token tok = peek()\n                if (tok.kind == Kind.OP && (tok.value == '*' || tok.value == '/')) {\n                    String op = advance().value\n                    double rhs = parseUnary()\n                    if (op == '*') {\n                        value = Calc.finite(value * rhs)\n                    } else {\n                        if (rhs == 0.0d) {\n                            Calc.fail('division by zero')\n                        }\n                        value = Calc.finite(value / rhs)\n                    }\n                } else if (tok.kind == Kind.IDENT && tok.value == 'mod') {\n                    advance()\n                    double rhs = parseUnary()\n                    if (rhs == 0.0d) {\n                        Calc.fail('division by zero')\n                    }\n                    value = Calc.finite(value % rhs)\n                } else if (tok.kind == Kind.LPAREN\n                        || (tok.kind == Kind.IDENT && tok.value != 'mod')) {\n                    // Implicit multiplication.\n                    double rhs = parseUnary()\n                    value = Calc.finite(value * rhs)\n                } else {\n                    break\n                }\n            }\n            return value\n        }\n\n        double parseUnary() {\n            Token tok = peek()\n            if (tok.kind == Kind.OP && (tok.value == '+' || tok.value == '-')) {\n                advance()\n                double value = parseUnary()\n                return tok.value == '-' ? Calc.finite(-value) : value\n            }\n            return parsePower()\n        }\n\n        double parsePower() {\n            double base = parsePostfix()\n            if (peekOp('^')) {\n                advance()\n                double exponent = parseUnary()\n                return Calc.power(base, exponent)\n            }\n            return base\n        }\n\n        double parsePostfix() {\n            double value = parsePrimary()\n            while (true) {\n                Token tok = peek()\n                if (tok.kind == Kind.BANG) {\n                    advance()\n                    value = Calc.factorial(value)\n                } else if (tok.kind == Kind.PERCENT) {\n                    advance()\n                    value = Calc.finite(value / 100.0d)\n                } else {\n                    break\n                }\n            }\n            return value\n        }\n\n        double parsePrimary() {\n            Token tok = peek()\n            if (tok.kind == Kind.NUMBER) {\n                advance()\n                try {\n                    return Calc.finite(Double.parseDouble(tok.value))\n                } catch (NumberFormatException e) {\n                    Calc.fail('syntax')\n                }\n            }\n            if (tok.kind == Kind.LPAREN) {\n                advance()\n                double value = parseAdd()\n                if (peek().kind != Kind.RPAREN) {\n                    Calc.fail('syntax')\n                }\n                advance()\n                return value\n            }\n            if (tok.kind == Kind.IDENT) {\n                String name = tok.value\n                if (name == 'ans') {\n                    advance()\n                    return Calc.finite(ans)\n                }\n                if (Calc.isConstant(name)) {\n                    advance()\n                    return Calc.constantValue(name)\n                }\n                if (Calc.isFunction(name)) {\n                    advance()\n                    if (peek().kind != Kind.LPAREN) {\n                        Calc.fail('syntax')\n                    }\n                    advance()\n                    double arg = parseAdd()\n                    if (peek().kind != Kind.RPAREN) {\n                        Calc.fail('syntax')\n                    }\n                    advance()\n                    return call(name, arg)\n                }\n                Calc.fail('syntax')\n            }\n            Calc.fail('syntax')\n            return 0.0d\n        }\n\n        double call(String name, double x) {\n            switch (name) {\n                case 'sqrt':\n                    if (x < 0.0d) {\n                        Calc.fail('domain')\n                    }\n                    return Calc.finite(Math.sqrt(x))\n                case 'cbrt':\n                    return Calc.finite(Math.cbrt(x))\n                case 'abs':\n                    return Calc.finite(Math.abs(x))\n                case 'ln':\n                    if (x <= 0.0d) {\n                        Calc.fail('domain')\n                    }\n                    return Calc.finite(Math.log(x))\n                case 'log':\n                    if (x <= 0.0d) {\n                        Calc.fail('domain')\n                    }\n                    return Calc.finite(Math.log10(x))\n                case 'log2':\n                    if (x <= 0.0d) {\n                        Calc.fail('domain')\n                    }\n                    return Calc.finite(Math.log(x) / Math.log(2.0d))\n                case 'exp':\n                    return Calc.finite(Math.exp(x))\n                case 'sin':\n                    return Calc.finite(Math.sin(deg ? Math.toRadians(x) : x))\n                case 'cos':\n                    return Calc.finite(Math.cos(deg ? Math.toRadians(x) : x))\n                case 'tan':\n                    return Calc.finite(Math.tan(deg ? Math.toRadians(x) : x))\n                case 'asin':\n                    if (x < -1.0d || x > 1.0d) {\n                        Calc.fail('domain')\n                    }\n                    return Calc.finite(deg ? Math.toDegrees(Math.asin(x)) : Math.asin(x))\n                case 'acos':\n                    if (x < -1.0d || x > 1.0d) {\n                        Calc.fail('domain')\n                    }\n                    return Calc.finite(deg ? Math.toDegrees(Math.acos(x)) : Math.acos(x))\n                case 'atan':\n                    return Calc.finite(deg ? Math.toDegrees(Math.atan(x)) : Math.atan(x))\n                case 'sinh':\n                    return Calc.finite(Math.sinh(x))\n                case 'cosh':\n                    return Calc.finite(Math.cosh(x))\n                case 'tanh':\n                    return Calc.finite(Math.tanh(x))\n                case 'asinh':\n                    double ax = Math.abs(x)\n                    double asinhValue\n                    if (ax > 1e154d) {\n                        asinhValue = Math.log(ax) + Math.log(2.0d)\n                    } else if (ax < 1e-154d) {\n                        asinhValue = ax\n                    } else {\n                        asinhValue = Math.log(ax + Math.sqrt(ax * ax + 1.0d))\n                    }\n                    return Calc.finite(Math.copySign(asinhValue, x))\n                case 'acosh':\n                    if (x < 1.0d) {\n                        Calc.fail('domain')\n                    }\n                    double acoshValue\n                    if (x > 1e154d) {\n                        acoshValue = Math.log(x) + Math.log(2.0d)\n                    } else {\n                        acoshValue = Math.log(x + Math.sqrt(x * x - 1.0d))\n                    }\n                    return Calc.finite(acoshValue)\n                case 'atanh':\n                    if (x <= -1.0d || x >= 1.0d) {\n                        Calc.fail('domain')\n                    }\n                    return Calc.finite(0.5d * Math.log((1.0d + x) / (1.0d - x)))\n                case 'floor':\n                    return Calc.finite(Math.floor(x))\n                case 'ceil':\n                    return Calc.finite(Math.ceil(x))\n                case 'round':\n                    if (x >= 0.0d) {\n                        return Calc.finite(Math.floor(x + 0.5d))\n                    }\n                    return Calc.finite(Math.ceil(x - 0.5d))\n                default:\n                    Calc.fail('syntax')\n                    return 0.0d\n            }\n        }\n    }\n\n    static double evaluate(String expr, double ans, boolean deg) {\n        List<Token> tokens = tokenize(expr)\n        return new Parser(tokens, ans, deg).parse()\n    }\n\n    static String formatNumber(double value) {\n        if (value == 0.0d) {\n            return '0'\n        }\n        return Double.toString(value)\n    }\n\n    // -----------------------------------------------------------------------\n    // CLI\n    // -----------------------------------------------------------------------\n\n    static int runStdin(boolean deg, double ans) {\n        try {\n            BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))\n            String raw\n            while ((raw = reader.readLine()) != null) {\n                String line = raw.trim()\n                if (line.isEmpty()) {\n                    break\n                }\n                if (line.startsWith('#')) {\n                    String[] parts = line.split('\\\\s+')\n                    String directive = parts[0].toLowerCase()\n                    if (directive == '#deg') {\n                        deg = true\n                    } else if (directive == '#rad') {\n                        deg = false\n                    } else if (directive == '#ans' && parts.length >= 2) {\n                        try {\n                            ans = Double.parseDouble(parts[1])\n                        } catch (NumberFormatException e) {\n                            // Ignore a malformed directive value.\n                        }\n                    }\n                    continue\n                }\n                try {\n                    double result = evaluate(line, ans, deg)\n                    System.out.println(formatNumber(result))\n                    ans = result\n                } catch (CalcError exc) {\n                    System.out.println('Error: ' + exc.kind)\n                }\n                System.out.flush()\n            }\n        } catch (IOException e) {\n            // Treat a read failure as EOF.\n        }\n        return 0\n    }\n\n    static int runMain(String[] argv) {\n        boolean deg = false\n        double ans = 0.0d\n        List<String> positional = new ArrayList<>()\n        int i = 0\n        try {\n            while (i < argv.length) {\n                String arg = argv[i]\n                if (arg == '--deg') {\n                    deg = true\n                } else if (arg == '--rad') {\n                    deg = false\n                } else if (arg == '--ans') {\n                    if (i + 1 >= argv.length) {\n                        fail('syntax')\n                    }\n                    i++\n                    try {\n                        ans = Double.parseDouble(argv[i])\n                    } catch (NumberFormatException e) {\n                        fail('syntax')\n                    }\n                } else if (arg == '--help' || arg == '-h') {\n                    System.out.println('Usage: groovy calc.groovy [--deg] [--rad] [--ans N] <expr>')\n                    return 0\n                } else {\n                    positional.add(arg)\n                }\n                i++\n            }\n        } catch (CalcError exc) {\n            System.err.println('Error: ' + exc.kind)\n            return 1\n        }\n\n        if (positional.isEmpty()) {\n            return runStdin(deg, ans)\n        }\n\n        String expr = positional.join(' ')\n        try {\n            double result = evaluate(expr, ans, deg)\n            System.out.println(formatNumber(result))\n        } catch (CalcError exc) {\n            System.err.println('Error: ' + exc.kind)\n            return 1\n        }\n        return 0\n    }\n\n    static void main(String[] argv) {\n        System.exit(runMain(argv))\n    }\n}\n\nCalc.main(args)\n",
+    "notes": "",
+    "web": {
+      "browser": null,
+      "piston": null,
+      "tio": "groovy",
+      "local": "groovy"
+    },
+    "supported": [
+      "arithmetic",
+      "precedence",
+      "implicit",
+      "postfix",
+      "functions",
+      "trigonometry",
+      "constants",
+      "errors",
+      "ans"
+    ],
+    "runnable": true,
+    "command": "py -3 run.py",
+    "reason": "",
+    "passed": 186,
+    "failed": 0,
+    "skipped": 0,
+    "ok": true,
+    "categories": {
+      "arithmetic": {
+        "supported": true,
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "precedence": {
+        "supported": true,
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      },
+      "implicit": {
+        "supported": true,
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "postfix": {
+        "supported": true,
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "functions": {
+        "supported": true,
+        "total": 28,
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0
+      },
+      "trigonometry": {
+        "supported": true,
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      },
+      "constants": {
+        "supported": true,
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "errors": {
+        "supported": true,
+        "total": 29,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ans": {
+        "supported": true,
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "randomized": {
+        "supported": true,
+        "total": 50,
+        "passed": 50,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
     "language": "Java",
     "slug": "java",
     "status": "done",
@@ -441,6 +753,318 @@
     ],
     "runnable": true,
     "command": "node calc.js",
+    "reason": "",
+    "passed": 186,
+    "failed": 0,
+    "skipped": 0,
+    "ok": true,
+    "categories": {
+      "arithmetic": {
+        "supported": true,
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "precedence": {
+        "supported": true,
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      },
+      "implicit": {
+        "supported": true,
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "postfix": {
+        "supported": true,
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "functions": {
+        "supported": true,
+        "total": 28,
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0
+      },
+      "trigonometry": {
+        "supported": true,
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      },
+      "constants": {
+        "supported": true,
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "errors": {
+        "supported": true,
+        "total": 29,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ans": {
+        "supported": true,
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "randomized": {
+        "supported": true,
+        "total": 50,
+        "passed": 50,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "language": "Lua",
+    "slug": "lua",
+    "status": "done",
+    "source": "calc.lua",
+    "sourceText": "-- Polycalc expression evaluator for Lua 5.4 (standard library only).\n--\n-- Usage:\n--   lua calc.lua [--deg|--rad] [--ans <number>] <expression>\n--   lua calc.lua [--deg|--rad] [--ans <number>]        (stdin mode)\n\nlocal math_huge = math.huge\nlocal LN2 = math.log(2)\nlocal DEG_TO_RAD = math.pi / 180\nlocal RAD_TO_DEG = 180 / math.pi\n\nlocal USAGE = \"Usage: lua calc.lua [--deg|--rad] [--ans <number>] [expression]\"\n\nlocal CONSTANTS = {\n  pi = math.pi,\n  e = math.exp(1),\n  tau = 2 * math.pi,\n  phi = (1 + math.sqrt(5)) / 2,\n}\n\nlocal CONSTANT_NAMES = {\n  pi = true,\n  e = true,\n  tau = true,\n  phi = true,\n  ans = true,\n}\n\nlocal FUNCTION_NAMES = {\n  sqrt = true,\n  cbrt = true,\n  abs = true,\n  ln = true,\n  log = true,\n  log2 = true,\n  exp = true,\n  sin = true,\n  cos = true,\n  tan = true,\n  asin = true,\n  acos = true,\n  atan = true,\n  sinh = true,\n  cosh = true,\n  tanh = true,\n  asinh = true,\n  acosh = true,\n  atanh = true,\n  floor = true,\n  ceil = true,\n  round = true,\n}\n\n-- ---------------------------------------------------------------------------\n-- Errors and numeric helpers\n-- ---------------------------------------------------------------------------\n\nlocal function raise_error(kind)\n  error({ kind = kind }, 0)\nend\n\nlocal function syntax_error()\n  raise_error(\"syntax\")\nend\n\nlocal function is_finite(value)\n  return value == value and value ~= math_huge and value ~= -math_huge\nend\n\nlocal function check_finite(value)\n  if not is_finite(value) then\n    raise_error(\"overflow\")\n  end\n  if value == 0 then\n    return 0.0\n  end\n  return value + 0.0\nend\n\nlocal function error_kind(err)\n  if type(err) == \"table\" and type(err.kind) == \"string\" then\n    return err.kind\n  end\n  return \"syntax\"\nend\n\n-- ---------------------------------------------------------------------------\n-- Tokenizer\n-- ---------------------------------------------------------------------------\n\nlocal function is_digit(byte)\n  return byte ~= nil and byte >= 48 and byte <= 57\nend\n\nlocal function is_alpha(byte)\n  return byte ~= nil\n    and ((byte >= 65 and byte <= 90)\n      or (byte >= 97 and byte <= 122)\n      or byte == 95)\nend\n\nlocal function is_alphanumeric(byte)\n  return is_digit(byte) or is_alpha(byte)\nend\n\nlocal function tokenize(source)\n  local tokens = {}\n  local count = 0\n  local i = 1\n  local length = #source\n\n  local function add(token)\n    count = count + 1\n    tokens[count] = token\n  end\n\n  while i <= length do\n    local byte = string.byte(source, i)\n\n    if byte == 32 or byte == 9 or byte == 10 or byte == 13 or byte == 11 or byte == 12 then\n      i = i + 1\n    elseif (byte >= 48 and byte <= 57) or byte == 46 then\n      local start = i\n      local has_digits = false\n\n      while i <= length and is_digit(string.byte(source, i)) do\n        i = i + 1\n        has_digits = true\n      end\n\n      if i <= length and string.byte(source, i) == 46 then\n        i = i + 1\n        while i <= length and is_digit(string.byte(source, i)) do\n          i = i + 1\n          has_digits = true\n        end\n      end\n\n      if not has_digits then\n        syntax_error()\n      end\n\n      -- An exponent starts only when e/E is followed by an optional sign and\n      -- at least one digit. Otherwise the number ends before e/E.\n      if i <= length then\n        local marker = string.byte(source, i)\n        if marker == 101 or marker == 69 then\n          local j = i + 1\n          local next_byte = j <= length and string.byte(source, j) or nil\n          if next_byte == 43 or next_byte == 45 then\n            j = j + 1\n            next_byte = j <= length and string.byte(source, j) or nil\n          end\n          if is_digit(next_byte) then\n            i = j\n            while i <= length and is_digit(string.byte(source, i)) do\n              i = i + 1\n            end\n          end\n        end\n      end\n\n      local text = string.sub(source, start, i - 1)\n      if string.sub(text, 1, 1) == \".\" then\n        text = \"0\" .. text\n      end\n      text = string.gsub(text, \"%.([eE])\", \".0%1\")\n      if string.sub(text, -1) == \".\" then\n        text = text .. \"0\"\n      end\n\n      local value = tonumber(text)\n      if value == nil then\n        syntax_error()\n      end\n      if not is_finite(value) then\n        raise_error(\"overflow\")\n      end\n      add({ kind = \"number\", value = value + 0.0 })\n    elseif is_alpha(byte) then\n      local start = i\n      while i <= length and is_alphanumeric(string.byte(source, i)) do\n        i = i + 1\n      end\n      local name = string.sub(source, start, i - 1)\n      if name == \"mod\" then\n        add({ kind = \"op\", value = \"mod\" })\n      elseif FUNCTION_NAMES[name] then\n        add({ kind = \"ident\", value = name, category = \"function\" })\n      elseif CONSTANT_NAMES[name] then\n        add({ kind = \"ident\", value = name, category = \"constant\" })\n      else\n        syntax_error()\n      end\n    else\n      local char = string.sub(source, i, i)\n      if char == \"+\" or char == \"-\" or char == \"*\" or char == \"/\" or char == \"^\" then\n        add({ kind = \"op\", value = char })\n        i = i + 1\n      elseif char == \"(\" then\n        add({ kind = \"lparen\" })\n        i = i + 1\n      elseif char == \")\" then\n        add({ kind = \"rparen\" })\n        i = i + 1\n      elseif char == \"!\" then\n        add({ kind = \"bang\" })\n        i = i + 1\n      elseif char == \"%\" then\n        add({ kind = \"percent\" })\n        i = i + 1\n      else\n        syntax_error()\n      end\n    end\n  end\n\n  add({ kind = \"eof\" })\n  return tokens\nend\n\n-- ---------------------------------------------------------------------------\n-- Parser\n-- ---------------------------------------------------------------------------\n\nlocal Parser = {}\nParser.__index = Parser\n\nfunction Parser.new(tokens)\n  return setmetatable({ tokens = tokens, pos = 1 }, Parser)\nend\n\nfunction Parser:peek()\n  return self.tokens[self.pos]\nend\n\nfunction Parser:advance()\n  local token = self.tokens[self.pos]\n  self.pos = self.pos + 1\n  return token\nend\n\nfunction Parser:parse_primary()\n  local token = self:peek()\n\n  if token.kind == \"number\" then\n    self:advance()\n    return { kind = \"number\", value = token.value }\n  elseif token.kind == \"ident\" then\n    self:advance()\n    if token.category == \"function\" then\n      if self:peek().kind ~= \"lparen\" then\n        syntax_error()\n      end\n      self:advance()\n      local argument = self:parse_add()\n      if self:peek().kind ~= \"rparen\" then\n        syntax_error()\n      end\n      self:advance()\n      return { kind = \"call\", name = token.value, arg = argument }\n    end\n    return { kind = \"constant\", name = token.value }\n  elseif token.kind == \"lparen\" then\n    self:advance()\n    local expression = self:parse_add()\n    if self:peek().kind ~= \"rparen\" then\n      syntax_error()\n    end\n    self:advance()\n    return expression\n  end\n\n  syntax_error()\nend\n\nfunction Parser:parse_postfix()\n  local node = self:parse_primary()\n  while true do\n    local token = self:peek()\n    if token.kind == \"bang\" then\n      self:advance()\n      node = { kind = \"postfix\", op = \"!\", operand = node }\n    elseif token.kind == \"percent\" then\n      self:advance()\n      node = { kind = \"postfix\", op = \"%\", operand = node }\n    else\n      break\n    end\n  end\n  return node\nend\n\nfunction Parser:parse_power()\n  local base = self:parse_postfix()\n  local token = self:peek()\n  if token.kind == \"op\" and token.value == \"^\" then\n    self:advance()\n    local exponent = self:parse_unary()\n    return { kind = \"binary\", op = \"^\", left = base, right = exponent }\n  end\n  return base\nend\n\nfunction Parser:parse_unary()\n  local token = self:peek()\n  if token.kind == \"op\" and (token.value == \"+\" or token.value == \"-\") then\n    self:advance()\n    local operand = self:parse_unary()\n    return { kind = \"unary\", op = token.value, operand = operand }\n  end\n  return self:parse_power()\nend\n\nfunction Parser:parse_mul()\n  local left = self:parse_unary()\n  while true do\n    local token = self:peek()\n    if token.kind == \"op\"\n      and (token.value == \"*\" or token.value == \"/\" or token.value == \"mod\")\n    then\n      self:advance()\n      local right = self:parse_unary()\n      left = { kind = \"binary\", op = token.value, left = left, right = right }\n    elseif token.kind == \"lparen\" or token.kind == \"ident\" then\n      -- Implicit multiplication: number/constant/paren followed by a\n      -- constant, function, or opening parenthesis.\n      local right = self:parse_unary()\n      left = { kind = \"binary\", op = \"*\", left = left, right = right }\n    else\n      break\n    end\n  end\n  return left\nend\n\nfunction Parser:parse_add()\n  local left = self:parse_mul()\n  while true do\n    local token = self:peek()\n    if token.kind == \"op\" and (token.value == \"+\" or token.value == \"-\") then\n      self:advance()\n      local right = self:parse_mul()\n      left = { kind = \"binary\", op = token.value, left = left, right = right }\n    else\n      break\n    end\n  end\n  return left\nend\n\nfunction Parser:parse()\n  local node = self:parse_add()\n  if self:peek().kind ~= \"eof\" then\n    syntax_error()\n  end\n  return node\nend\n\n-- ---------------------------------------------------------------------------\n-- Functions and operators\n-- ---------------------------------------------------------------------------\n\nlocal function cbrt(value)\n  if value == 0 then\n    return 0.0\n  end\n  local sign = 1\n  local magnitude = value\n  if value < 0 then\n    sign = -1\n    magnitude = -value\n  end\n  local root = magnitude ^ (1 / 3)\n  -- One Newton step improves accuracy for exact cubes.\n  root = root - (root * root * root - magnitude) / (3 * root * root)\n  return sign * root\nend\n\nlocal function sinh(value)\n  if value == 0 then\n    return 0.0\n  end\n  if math.abs(value) < 1e-5 then\n    return value + value * value * value / 6\n  end\n  return (math.exp(value) - math.exp(-value)) / 2\nend\n\nlocal function cosh(value)\n  if value == 0 then\n    return 1.0\n  end\n  if math.abs(value) < 1e-5 then\n    return 1 + value * value / 2\n  end\n  return (math.exp(value) + math.exp(-value)) / 2\nend\n\nlocal function tanh(value)\n  if value == 0 then\n    return 0.0\n  end\n  local magnitude = math.abs(value)\n  if magnitude > 20 then\n    return value > 0 and 1.0 or -1.0\n  end\n  if magnitude < 1e-5 then\n    return value - value * value * value / 3\n  end\n  local e2x = math.exp(2 * value)\n  return (e2x - 1) / (e2x + 1)\nend\n\nlocal function asinh(value)\n  if value == 0 then\n    return 0.0\n  end\n  local sign = 1\n  local magnitude = value\n  if value < 0 then\n    sign = -1\n    magnitude = -value\n  end\n  if magnitude < 1e-5 then\n    return value - value * value * value / 6\n  end\n  if magnitude > 1e150 then\n    return sign * (math.log(magnitude) + LN2)\n  end\n  return sign * math.log(magnitude + math.sqrt(magnitude * magnitude + 1))\nend\n\nlocal function acosh(value)\n  if value < 1 then\n    raise_error(\"domain\")\n  end\n  if value == 1 then\n    return 0.0\n  end\n  if value > 1e150 then\n    return math.log(value) + LN2\n  end\n  local radicand = value * value - 1\n  if radicand < 0 then\n    radicand = 0\n  end\n  return math.log(value + math.sqrt(radicand))\nend\n\nlocal function atanh(value)\n  if value <= -1 or value >= 1 then\n    raise_error(\"domain\")\n  end\n  if value == 0 then\n    return 0.0\n  end\n  if math.abs(value) < 1e-5 then\n    return value + value * value * value / 3\n  end\n  return 0.5 * math.log((1 + value) / (1 - value))\nend\n\nlocal function factorial(value)\n  if value < 0 or value ~= math.floor(value) then\n    raise_error(\"domain\")\n  end\n  if value > 170 then\n    raise_error(\"overflow\")\n  end\n  local result = 1.0\n  local limit = math.tointeger(value)\n  for i = 2, limit do\n    result = result * i\n  end\n  return check_finite(result)\nend\n\nlocal function apply_binary(operator, left, right)\n  if operator == \"+\" then\n    return check_finite(left + right)\n  elseif operator == \"-\" then\n    return check_finite(left - right)\n  elseif operator == \"*\" then\n    return check_finite(left * right)\n  elseif operator == \"/\" then\n    if right == 0 then\n      raise_error(\"division by zero\")\n    end\n    return check_finite(left / right)\n  elseif operator == \"mod\" then\n    if right == 0 then\n      raise_error(\"division by zero\")\n    end\n    return check_finite(math.fmod(left, right))\n  elseif operator == \"^\" then\n    if left == 0 then\n      if right == 0 then\n        return 1.0\n      end\n      if right < 0 then\n        raise_error(\"domain\")\n      end\n    elseif left < 0 and right ~= math.floor(right) then\n      raise_error(\"domain\")\n    end\n    return check_finite(left ^ right)\n  end\n  syntax_error()\nend\n\nlocal function apply_unary(operator, value)\n  if operator == \"-\" then\n    return check_finite(-value)\n  end\n  return check_finite(value)\nend\n\nlocal function apply_function(name, value, state)\n  local result\n\n  if name == \"sqrt\" then\n    if value < 0 then\n      raise_error(\"domain\")\n    end\n    result = math.sqrt(value)\n  elseif name == \"cbrt\" then\n    result = cbrt(value)\n  elseif name == \"abs\" then\n    result = math.abs(value)\n  elseif name == \"ln\" then\n    if value <= 0 then\n      raise_error(\"domain\")\n    end\n    result = math.log(value)\n  elseif name == \"log\" then\n    if value <= 0 then\n      raise_error(\"domain\")\n    end\n    result = math.log(value, 10)\n  elseif name == \"log2\" then\n    if value <= 0 then\n      raise_error(\"domain\")\n    end\n    result = math.log(value, 2)\n  elseif name == \"exp\" then\n    result = math.exp(value)\n  elseif name == \"sin\" then\n    if state.angle == \"deg\" then\n      value = value * DEG_TO_RAD\n    end\n    result = math.sin(value)\n  elseif name == \"cos\" then\n    if state.angle == \"deg\" then\n      value = value * DEG_TO_RAD\n    end\n    result = math.cos(value)\n  elseif name == \"tan\" then\n    if state.angle == \"deg\" then\n      value = value * DEG_TO_RAD\n    end\n    result = math.tan(value)\n  elseif name == \"asin\" then\n    if value < -1 or value > 1 then\n      raise_error(\"domain\")\n    end\n    result = math.asin(value)\n    if state.angle == \"deg\" then\n      result = result * RAD_TO_DEG\n    end\n  elseif name == \"acos\" then\n    if value < -1 or value > 1 then\n      raise_error(\"domain\")\n    end\n    result = math.acos(value)\n    if state.angle == \"deg\" then\n      result = result * RAD_TO_DEG\n    end\n  elseif name == \"atan\" then\n    result = math.atan(value)\n    if state.angle == \"deg\" then\n      result = result * RAD_TO_DEG\n    end\n  elseif name == \"sinh\" then\n    result = sinh(value)\n  elseif name == \"cosh\" then\n    result = cosh(value)\n  elseif name == \"tanh\" then\n    result = tanh(value)\n  elseif name == \"asinh\" then\n    result = asinh(value)\n  elseif name == \"acosh\" then\n    result = acosh(value)\n  elseif name == \"atanh\" then\n    result = atanh(value)\n  elseif name == \"floor\" then\n    result = math.floor(value)\n  elseif name == \"ceil\" then\n    result = math.ceil(value)\n  elseif name == \"round\" then\n    local sign = value < 0 and -1 or 1\n    local magnitude = math.abs(value)\n    local whole = math.floor(magnitude)\n    if magnitude - whole >= 0.5 then\n      whole = whole + 1\n    end\n    result = sign * whole\n  else\n    syntax_error()\n  end\n\n  return check_finite(result)\nend\n\n-- ---------------------------------------------------------------------------\n-- Evaluator\n-- ---------------------------------------------------------------------------\n\nlocal function evaluate_node(node, state)\n  local kind = node.kind\n\n  if kind == \"number\" then\n    return node.value\n  elseif kind == \"constant\" then\n    if node.name == \"ans\" then\n      return state.ans + 0.0\n    end\n    return CONSTANTS[node.name]\n  elseif kind == \"unary\" then\n    local value = evaluate_node(node.operand, state)\n    return apply_unary(node.op, value)\n  elseif kind == \"binary\" then\n    local left = evaluate_node(node.left, state)\n    local right = evaluate_node(node.right, state)\n    return apply_binary(node.op, left, right)\n  elseif kind == \"postfix\" then\n    local value = evaluate_node(node.operand, state)\n    if node.op == \"!\" then\n      return factorial(value)\n    end\n    return check_finite(value / 100)\n  elseif kind == \"call\" then\n    local argument = evaluate_node(node.arg, state)\n    return apply_function(node.name, argument, state)\n  end\n\n  syntax_error()\nend\n\nlocal function evaluate_expression(expression, angle_mode, ans)\n  local tokens = tokenize(expression)\n  local parser = Parser.new(tokens)\n  local ast = parser:parse()\n  local state = { angle = angle_mode, ans = ans }\n  return evaluate_node(ast, state)\nend\n\n-- ---------------------------------------------------------------------------\n-- Formatting and CLI\n-- ---------------------------------------------------------------------------\n\nlocal function format_number(value)\n  if value == 0 then\n    return \"0\"\n  end\n  return string.format(\"%.15g\", value)\nend\n\nlocal function trim(text)\n  return (text:gsub(\"^%s+\", \"\"):gsub(\"%s+$\", \"\"))\nend\n\nlocal function parse_ans_value(text)\n  local value = tonumber(text)\n  if value == nil then\n    syntax_error()\n  end\n  if not is_finite(value) then\n    raise_error(\"overflow\")\n  end\n  if value == 0 then\n    return 0.0\n  end\n  return value + 0.0\nend\n\nlocal function handle_directive(line, state)\n  local command, rest = line:match(\"^#(%S+)%s*(.*)$\")\n  if not command then\n    return\n  end\n  command = command:lower()\n  if command == \"deg\" then\n    state.angle = \"deg\"\n  elseif command == \"rad\" then\n    state.angle = \"rad\"\n  elseif command == \"ans\" then\n    local value = tonumber(rest)\n    if value ~= nil and is_finite(value) then\n      if value == 0 then\n        state.ans = 0.0\n      else\n        state.ans = value + 0.0\n      end\n    end\n  end\nend\n\nlocal function run_stdin(state)\n  io.stdout:setvbuf(\"line\")\n  for line in io.lines() do\n    line = line:gsub(\"\\r$\", \"\")\n    local trimmed = trim(line)\n    if trimmed == \"\" then\n      break\n    end\n    if trimmed:sub(1, 1) == \"#\" then\n      handle_directive(trimmed, state)\n    else\n      local ok, result = pcall(evaluate_expression, trimmed, state.angle, state.ans)\n      if ok then\n        io.stdout:write(format_number(result) .. \"\\n\")\n        state.ans = result\n      else\n        io.stdout:write(\"Error: \" .. error_kind(result) .. \"\\n\")\n      end\n    end\n  end\n  return 0\nend\n\nlocal function fail_single_shot(err)\n  io.stderr:write(\"Error: \" .. error_kind(err) .. \"\\n\")\n  io.stderr:flush()\n  return 1\nend\n\nlocal function main()\n  local angle_mode = \"rad\"\n  local ans = 0.0\n  local expression = nil\n  local show_help = false\n\n  local i = 1\n  while i <= #arg do\n    local argument = arg[i]\n    if argument == \"--deg\" then\n      angle_mode = \"deg\"\n    elseif argument == \"--rad\" then\n      angle_mode = \"rad\"\n    elseif argument == \"--help\" then\n      show_help = true\n    elseif argument == \"--ans\" then\n      i = i + 1\n      local value = arg[i]\n      if value == nil then\n        return fail_single_shot({ kind = \"syntax\" })\n      end\n      local ok, parsed = pcall(parse_ans_value, value)\n      if not ok then\n        return fail_single_shot(parsed)\n      end\n      ans = parsed\n    elseif argument:sub(1, 6) == \"--ans=\" then\n      local ok, parsed = pcall(parse_ans_value, argument:sub(7))\n      if not ok then\n        return fail_single_shot(parsed)\n      end\n      ans = parsed\n    else\n      if expression ~= nil then\n        return fail_single_shot({ kind = \"syntax\" })\n      end\n      expression = argument\n    end\n    i = i + 1\n  end\n\n  if show_help then\n    io.stdout:write(USAGE .. \"\\n\")\n    io.stdout:flush()\n    return 0\n  end\n\n  if expression == nil then\n    local state = { angle = angle_mode, ans = ans }\n    local code = run_stdin(state)\n    io.stdout:flush()\n    return code\n  end\n\n  local ok, result = pcall(evaluate_expression, expression, angle_mode, ans)\n  if ok then\n    io.stdout:write(format_number(result) .. \"\\n\")\n    io.stdout:flush()\n    return 0\n  end\n  return fail_single_shot(result)\nend\n\nos.exit(main())\n",
+    "notes": "",
+    "web": {
+      "browser": null,
+      "piston": "lua",
+      "tio": "lua",
+      "local": "lua"
+    },
+    "supported": [
+      "arithmetic",
+      "precedence",
+      "implicit",
+      "postfix",
+      "functions",
+      "trigonometry",
+      "constants",
+      "errors",
+      "ans"
+    ],
+    "runnable": true,
+    "command": "lua calc.lua",
+    "reason": "",
+    "passed": 186,
+    "failed": 0,
+    "skipped": 0,
+    "ok": true,
+    "categories": {
+      "arithmetic": {
+        "supported": true,
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "precedence": {
+        "supported": true,
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      },
+      "implicit": {
+        "supported": true,
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "postfix": {
+        "supported": true,
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "functions": {
+        "supported": true,
+        "total": 28,
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0
+      },
+      "trigonometry": {
+        "supported": true,
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      },
+      "constants": {
+        "supported": true,
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "errors": {
+        "supported": true,
+        "total": 29,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ans": {
+        "supported": true,
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "randomized": {
+        "supported": true,
+        "total": 50,
+        "passed": 50,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "language": "Perl",
+    "slug": "perl",
+    "status": "done",
+    "source": "calc.pl",
+    "sourceText": "#!/usr/bin/env perl\n#\n# Polycalc engineering calculator - stdlib-only Perl 5 implementation.\n#\n# Hand-written tokenizer and recursive-descent parser supporting the full\n# Polycalc v1 expression language, single-shot CLI mode, and stdin mode.\nuse strict;\nuse warnings;\n\nuse POSIX qw(\n    fmod floor ceil isinf isnan\n    asin acos atan\n    sinh cosh tanh asinh acosh atanh\n    cbrt tan\n);\n\nmy %CONSTANTS = (\n    pi  => 3.14159265358979323846,\n    e   => 2.71828182845904523536,\n    tau => 6.28318530717958647692,\n    phi => (1.0 + sqrt(5.0)) / 2.0,\n);\n\nmy %FUNCTIONS = map { $_ => 1 } qw(\n    sqrt cbrt abs ln log log2 exp\n    sin cos tan asin acos atan\n    sinh cosh tanh asinh acosh atanh\n    floor ceil round\n);\n\nmy $NUMBER_RE = qr/\\A(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?\\z/;\n\n# ---------------------------------------------------------------------------\n# Errors and numeric helpers\n# ---------------------------------------------------------------------------\n\nsub fail {\n    my ($kind) = @_;\n    die { kind => $kind };\n}\n\nsub finite {\n    my ($value) = @_;\n    fail('overflow') if isnan($value) || isinf($value);\n    return $value;\n}\n\nsub factorial {\n    my ($x) = @_;\n    fail('domain') if $x < 0 || $x != floor($x);\n    fail('overflow') if $x > 170;\n    my $result = 1.0;\n    for (my $i = 2; $i <= $x; $i++) {\n        $result *= $i;\n    }\n    return finite($result);\n}\n\nsub power {\n    my ($base, $exponent) = @_;\n    fail('domain') if $base == 0 && $exponent < 0;\n    fail('domain') if $base < 0 && $exponent != floor($exponent);\n    my $result = eval { $base ** $exponent };\n    fail('domain') if $@;\n    return finite($result);\n}\n\n# ---------------------------------------------------------------------------\n# Tokenizer\n# ---------------------------------------------------------------------------\n\nsub tokenize {\n    my ($src) = @_;\n    my @tokens;\n    my $length = length $src;\n    my $i = 0;\n\n    while ($i < $length) {\n        my $ch = substr($src, $i, 1);\n        if ($ch =~ /[ \\t\\r\\n\\f\\x0b]/) {\n            $i++;\n            next;\n        }\n\n        my $rest = substr($src, $i);\n\n        # Number: decimal literal, with exponent only when e/E is followed by\n        # an optional sign and at least one digit. Otherwise the number ends\n        # before the e (so \"2e\" is 2 * e).\n        if ($rest =~ /\\A((?:\\d+(?:\\.\\d*)?|\\.\\d+))/) {\n            my $number = $1;\n            my $after = substr($src, $i + length($number));\n            if ($after =~ /\\A[eE][+-]?\\d/) {\n                $after =~ /\\A([eE][+-]?\\d+)/;\n                $number .= $1;\n            }\n            push @tokens, ['NUMBER', $number];\n            $i += length($number);\n            next;\n        }\n\n        if ($rest =~ /\\A([A-Za-z_][A-Za-z0-9_]*)/) {\n            push @tokens, ['IDENT', $1];\n            $i += length($1);\n            next;\n        }\n\n        if ($rest =~ /\\A([+\\-*\\/^])/) {\n            push @tokens, ['OP', $1];\n            $i++;\n            next;\n        }\n\n        if ($ch eq '(') {\n            push @tokens, ['LPAREN', $ch];\n            $i++;\n            next;\n        }\n        if ($ch eq ')') {\n            push @tokens, ['RPAREN', $ch];\n            $i++;\n            next;\n        }\n        if ($ch eq '!') {\n            push @tokens, ['BANG', $ch];\n            $i++;\n            next;\n        }\n        if ($ch eq '%') {\n            push @tokens, ['PERCENT', $ch];\n            $i++;\n            next;\n        }\n\n        fail('syntax');\n    }\n\n    push @tokens, ['EOF', ''];\n    return \\@tokens;\n}\n\n# ---------------------------------------------------------------------------\n# Parser / evaluator\n# ---------------------------------------------------------------------------\n\nsub new_parser {\n    my ($tokens, $ans, $deg) = @_;\n    return {\n        tokens => $tokens,\n        pos    => 0,\n        ans    => $ans,\n        deg    => $deg ? 1 : 0,\n    };\n}\n\nsub peek {\n    my ($self) = @_;\n    return $self->{tokens}[$self->{pos}];\n}\n\nsub advance {\n    my ($self) = @_;\n    my $tok = $self->{tokens}[$self->{pos}];\n    $self->{pos}++;\n    return $tok;\n}\n\nsub parse_expression {\n    my ($self) = @_;\n    fail('syntax') if peek($self)->[0] eq 'EOF';\n    my $value = parse_add($self);\n    fail('syntax') if peek($self)->[0] ne 'EOF';\n    return finite($value);\n}\n\nsub parse_add {\n    my ($self) = @_;\n    my $value = parse_mul($self);\n    while (1) {\n        my $tok = peek($self);\n        last unless $tok->[0] eq 'OP' && ($tok->[1] eq '+' || $tok->[1] eq '-');\n        my $op = advance($self)->[1];\n        my $rhs = parse_mul($self);\n        $value = $op eq '+' ? finite($value + $rhs) : finite($value - $rhs);\n    }\n    return $value;\n}\n\nsub parse_mul {\n    my ($self) = @_;\n    my $value = parse_unary($self);\n    while (1) {\n        my $tok = peek($self);\n        if ($tok->[0] eq 'OP' && ($tok->[1] eq '*' || $tok->[1] eq '/')) {\n            my $op = advance($self)->[1];\n            my $rhs = parse_unary($self);\n            if ($op eq '*') {\n                $value = finite($value * $rhs);\n            }\n            else {\n                fail('division by zero') if $rhs == 0;\n                $value = finite($value / $rhs);\n            }\n        }\n        elsif ($tok->[0] eq 'IDENT' && $tok->[1] eq 'mod') {\n            advance($self);\n            my $rhs = parse_unary($self);\n            fail('division by zero') if $rhs == 0;\n            $value = finite(fmod($value, $rhs));\n        }\n        elsif ($tok->[0] eq 'LPAREN'\n            || ($tok->[0] eq 'IDENT' && $tok->[1] ne 'mod'))\n        {\n            # Implicit multiplication: 2pi, 2(3+4), (1+2)(3+4), 2sin(...).\n            my $rhs = parse_unary($self);\n            $value = finite($value * $rhs);\n        }\n        else {\n            last;\n        }\n    }\n    return $value;\n}\n\nsub parse_unary {\n    my ($self) = @_;\n    my $tok = peek($self);\n    if ($tok->[0] eq 'OP' && ($tok->[1] eq '+' || $tok->[1] eq '-')) {\n        my $op = advance($self)->[1];\n        my $value = parse_unary($self);\n        return $op eq '-' ? finite(-$value) : $value;\n    }\n    return parse_power($self);\n}\n\nsub parse_power {\n    my ($self) = @_;\n    my $base = parse_postfix($self);\n    my $tok = peek($self);\n    if ($tok->[0] eq 'OP' && $tok->[1] eq '^') {\n        advance($self);\n        my $exponent = parse_unary($self);\n        return power($base, $exponent);\n    }\n    return $base;\n}\n\nsub parse_postfix {\n    my ($self) = @_;\n    my $value = parse_primary($self);\n    while (1) {\n        my $tok = peek($self);\n        if ($tok->[0] eq 'BANG') {\n            advance($self);\n            $value = factorial($value);\n        }\n        elsif ($tok->[0] eq 'PERCENT') {\n            advance($self);\n            $value = finite($value / 100.0);\n        }\n        else {\n            last;\n        }\n    }\n    return $value;\n}\n\nsub parse_primary {\n    my ($self) = @_;\n    my $tok = peek($self);\n\n    if ($tok->[0] eq 'NUMBER') {\n        advance($self);\n        my $value = $tok->[1] + 0.0;\n        return finite($value);\n    }\n\n    if ($tok->[0] eq 'LPAREN') {\n        advance($self);\n        my $value = parse_add($self);\n        fail('syntax') unless peek($self)->[0] eq 'RPAREN';\n        advance($self);\n        return $value;\n    }\n\n    if ($tok->[0] eq 'IDENT') {\n        my $name = $tok->[1];\n        if ($name eq 'ans') {\n            advance($self);\n            return finite($self->{ans});\n        }\n        if (exists $CONSTANTS{$name}) {\n            advance($self);\n            return $CONSTANTS{$name};\n        }\n        if ($FUNCTIONS{$name}) {\n            advance($self);\n            fail('syntax') unless peek($self)->[0] eq 'LPAREN';\n            advance($self);\n            my $arg = parse_add($self);\n            fail('syntax') unless peek($self)->[0] eq 'RPAREN';\n            advance($self);\n            return call_function($name, $arg, $self->{deg});\n        }\n        fail('syntax');\n    }\n\n    fail('syntax');\n}\n\nsub call_function {\n    my ($name, $x, $deg) = @_;\n\n    if ($name eq 'sqrt') {\n        fail('domain') if $x < 0;\n        return finite(sqrt($x));\n    }\n    if ($name eq 'cbrt') {\n        return finite(cbrt($x));\n    }\n    if ($name eq 'abs') {\n        return finite(abs($x));\n    }\n    if ($name eq 'ln') {\n        fail('domain') if $x <= 0;\n        return finite(log($x));\n    }\n    if ($name eq 'log') {\n        fail('domain') if $x <= 0;\n        return finite(log($x) / log(10.0));\n    }\n    if ($name eq 'log2') {\n        fail('domain') if $x <= 0;\n        return finite(log($x) / log(2.0));\n    }\n    if ($name eq 'exp') {\n        return finite(exp($x));\n    }\n    if ($name eq 'sin' || $name eq 'cos' || $name eq 'tan') {\n        my $rad = $deg ? $x * 3.14159265358979323846 / 180.0 : $x;\n        my $result = $name eq 'sin' ? sin($rad)\n                   : $name eq 'cos' ? cos($rad)\n                   : tan($rad);\n        return finite($result);\n    }\n    if ($name eq 'asin' || $name eq 'acos' || $name eq 'atan') {\n        if (($name eq 'asin' || $name eq 'acos') && ($x < -1 || $x > 1)) {\n            fail('domain');\n        }\n        my $result = $name eq 'asin' ? asin($x)\n                   : $name eq 'acos' ? acos($x)\n                   : atan($x);\n        if ($deg) {\n            $result = $result * 180.0 / 3.14159265358979323846;\n        }\n        return finite($result);\n    }\n    if ($name eq 'sinh') {\n        return finite(sinh($x));\n    }\n    if ($name eq 'cosh') {\n        return finite(cosh($x));\n    }\n    if ($name eq 'tanh') {\n        return finite(tanh($x));\n    }\n    if ($name eq 'asinh') {\n        return finite(asinh($x));\n    }\n    if ($name eq 'acosh') {\n        fail('domain') if $x < 1;\n        return finite(acosh($x));\n    }\n    if ($name eq 'atanh') {\n        fail('domain') if $x <= -1 || $x >= 1;\n        return finite(atanh($x));\n    }\n    if ($name eq 'floor') {\n        return finite(floor($x));\n    }\n    if ($name eq 'ceil') {\n        return finite(ceil($x));\n    }\n    if ($name eq 'round') {\n        my $result = $x >= 0 ? floor($x + 0.5) : -floor(-$x + 0.5);\n        return finite($result);\n    }\n\n    fail('syntax');\n}\n\nsub evaluate {\n    my ($expr, $ans, $deg) = @_;\n    my $tokens = tokenize($expr);\n    my $parser = new_parser($tokens, $ans, $deg);\n    return parse_expression($parser);\n}\n\nsub evaluate_safe {\n    my ($expr, $ans, $deg) = @_;\n    my $result = eval { evaluate($expr, $ans, $deg) };\n    my $err = $@;\n    if ($err) {\n        if (ref($err) eq 'HASH' && exists $err->{kind}) {\n            return (undef, $err->{kind});\n        }\n        die $err;\n    }\n    return ($result, undef);\n}\n\n# ---------------------------------------------------------------------------\n# Formatting and CLI\n# ---------------------------------------------------------------------------\n\nsub format_number {\n    my ($value) = @_;\n    $value = 0 if $value == 0;    # normalize negative zero\n    return sprintf('%.17g', $value);\n}\n\nsub parse_number_arg {\n    my ($text) = @_;\n    return undef unless defined $text && $text =~ $NUMBER_RE;\n    return $text + 0.0;\n}\n\nsub run_stdin {\n    my ($deg, $ans) = @_;\n    $| = 1;\n    while (my $line = <STDIN>) {\n        $line =~ s/^\\s+//;\n        $line =~ s/\\s+$//;\n        last if $line eq '';\n\n        if ($line =~ /^#/) {\n            my @parts = split ' ', $line;\n            my $directive = lc($parts[0] // '');\n            if ($directive eq '#deg') {\n                $deg = 1;\n            }\n            elsif ($directive eq '#rad') {\n                $deg = 0;\n            }\n            elsif ($directive eq '#ans' && @parts >= 2) {\n                my $parsed = parse_number_arg($parts[1]);\n                $ans = $parsed if defined $parsed;\n            }\n            next;\n        }\n\n        my ($result, $error) = evaluate_safe($line, $ans, $deg);\n        if (defined $error) {\n            print \"Error: $error\\n\";\n        }\n        else {\n            print format_number($result), \"\\n\";\n            $ans = $result;\n        }\n    }\n    return 0;\n}\n\nsub main {\n    my @argv = @_;\n    my $deg = 0;\n    my $ans = 0.0;\n    my @positional;\n\n    my $i = 0;\n    while ($i < @argv) {\n        my $arg = $argv[$i];\n        if ($arg eq '--deg') {\n            $deg = 1;\n        }\n        elsif ($arg eq '--rad') {\n            $deg = 0;\n        }\n        elsif ($arg eq '--ans') {\n            if ($i + 1 >= @argv) {\n                print STDERR \"Error: syntax\\n\";\n                return 1;\n            }\n            $i++;\n            my $parsed = parse_number_arg($argv[$i]);\n            if (!defined $parsed) {\n                print STDERR \"Error: syntax\\n\";\n                return 1;\n            }\n            $ans = $parsed;\n        }\n        elsif ($arg eq '--help' || $arg eq '-h') {\n            print \"Usage: perl calc.pl [--deg|--rad] [--ans N] <expr>\\n\";\n            return 0;\n        }\n        else {\n            push @positional, $arg;\n        }\n        $i++;\n    }\n\n    return run_stdin($deg, $ans) unless @positional;\n\n    my $expr = join ' ', @positional;\n    my ($result, $error) = evaluate_safe($expr, $ans, $deg);\n    if (defined $error) {\n        print STDERR \"Error: $error\\n\";\n        return 1;\n    }\n    print format_number($result), \"\\n\";\n    return 0;\n}\n\nexit(main(@ARGV));\n",
+    "notes": "",
+    "web": {
+      "browser": null,
+      "piston": "perl",
+      "tio": "perl",
+      "local": "perl"
+    },
+    "supported": [
+      "arithmetic",
+      "precedence",
+      "implicit",
+      "postfix",
+      "functions",
+      "trigonometry",
+      "constants",
+      "errors",
+      "ans"
+    ],
+    "runnable": true,
+    "command": "perl calc.pl",
+    "reason": "",
+    "passed": 186,
+    "failed": 0,
+    "skipped": 0,
+    "ok": true,
+    "categories": {
+      "arithmetic": {
+        "supported": true,
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "precedence": {
+        "supported": true,
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      },
+      "implicit": {
+        "supported": true,
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "postfix": {
+        "supported": true,
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "functions": {
+        "supported": true,
+        "total": 28,
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0
+      },
+      "trigonometry": {
+        "supported": true,
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      },
+      "constants": {
+        "supported": true,
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "errors": {
+        "supported": true,
+        "total": 29,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ans": {
+        "supported": true,
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "randomized": {
+        "supported": true,
+        "total": 50,
+        "passed": 50,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "language": "PHP",
+    "slug": "php",
+    "status": "done",
+    "source": "calc.php",
+    "sourceText": "<?php\n\ndeclare(strict_types=1);\n\n/**\n * Polycalc engineering calculator — stdlib-only PHP 8 implementation.\n *\n * Tokenizer, recursive-descent parser, and evaluator with single-shot and\n * stdin (line-oriented) CLI modes.\n */\n\nconst CONSTANTS = [\n    'pi' => M_PI,\n    'e' => M_E,\n    'tau' => M_PI * 2.0,\n    'phi' => 1.6180339887498949,\n];\n\nconst FUNCTIONS = [\n    'sqrt' => true,\n    'cbrt' => true,\n    'abs' => true,\n    'ln' => true,\n    'log' => true,\n    'log2' => true,\n    'exp' => true,\n    'sin' => true,\n    'cos' => true,\n    'tan' => true,\n    'asin' => true,\n    'acos' => true,\n    'atan' => true,\n    'sinh' => true,\n    'cosh' => true,\n    'tanh' => true,\n    'asinh' => true,\n    'acosh' => true,\n    'atanh' => true,\n    'floor' => true,\n    'ceil' => true,\n    'round' => true,\n];\n\nfinal class CalcError extends \\Exception\n{\n    public function __construct(public readonly string $kind)\n    {\n        parent::__construct($kind);\n    }\n}\n\nfunction fail(string $kind): never\n{\n    throw new CalcError($kind);\n}\n\nfunction finite(float $value): float\n{\n    if (!is_finite($value)) {\n        fail('overflow');\n    }\n\n    return $value;\n}\n\nfunction isInteger(float $value): bool\n{\n    return is_finite($value) && floor($value) == $value;\n}\n\n// ---------------------------------------------------------------------------\n// Tokenizer\n// ---------------------------------------------------------------------------\n\nfinal class Token\n{\n    public function __construct(\n        public readonly string $kind,\n        public readonly string $value,\n    ) {\n    }\n}\n\nfunction isDigit(string $ch): bool\n{\n    return $ch >= '0' && $ch <= '9';\n}\n\nfunction isIdentStart(string $ch): bool\n{\n    return ($ch >= 'a' && $ch <= 'z')\n        || ($ch >= 'A' && $ch <= 'Z')\n        || $ch === '_';\n}\n\nfunction isIdentPart(string $ch): bool\n{\n    return isIdentStart($ch) || isDigit($ch);\n}\n\n/**\n * @return list<Token>\n */\nfunction tokenize(string $src): array\n{\n    $tokens = [];\n    $i = 0;\n    $n = strlen($src);\n\n    while ($i < $n) {\n        $ch = $src[$i];\n\n        if ($ch === ' ' || $ch === \"\\t\" || $ch === \"\\r\" || $ch === \"\\n\"\n            || $ch === \"\\f\" || $ch === \"\\v\") {\n            $i++;\n            continue;\n        }\n\n        if (isDigit($ch) || ($ch === '.' && $i + 1 < $n && isDigit($src[$i + 1]))) {\n            $start = $i;\n            while ($i < $n && isDigit($src[$i])) {\n                $i++;\n            }\n            if ($i < $n && $src[$i] === '.') {\n                $i++;\n                while ($i < $n && isDigit($src[$i])) {\n                    $i++;\n                }\n            }\n            // e/E starts an exponent only when followed by an optional sign\n            // and at least one digit; otherwise it remains the constant e.\n            if ($i < $n && ($src[$i] === 'e' || $src[$i] === 'E')) {\n                $j = $i + 1;\n                if ($j < $n && ($src[$j] === '+' || $src[$j] === '-')) {\n                    $j++;\n                }\n                if ($j < $n && isDigit($src[$j])) {\n                    $i = $j + 1;\n                    while ($i < $n && isDigit($src[$i])) {\n                        $i++;\n                    }\n                }\n            }\n            $tokens[] = new Token('NUMBER', substr($src, $start, $i - $start));\n            continue;\n        }\n\n        if (isIdentStart($ch)) {\n            $start = $i;\n            while ($i < $n && isIdentPart($src[$i])) {\n                $i++;\n            }\n            $tokens[] = new Token('IDENT', substr($src, $start, $i - $start));\n            continue;\n        }\n\n        if ($ch === '+' || $ch === '-' || $ch === '*' || $ch === '/' || $ch === '^') {\n            $tokens[] = new Token('OP', $ch);\n            $i++;\n            continue;\n        }\n\n        if ($ch === '(') {\n            $tokens[] = new Token('LPAREN', $ch);\n            $i++;\n            continue;\n        }\n\n        if ($ch === ')') {\n            $tokens[] = new Token('RPAREN', $ch);\n            $i++;\n            continue;\n        }\n\n        if ($ch === '!') {\n            $tokens[] = new Token('BANG', $ch);\n            $i++;\n            continue;\n        }\n\n        if ($ch === '%') {\n            $tokens[] = new Token('PERCENT', $ch);\n            $i++;\n            continue;\n        }\n\n        fail('syntax');\n    }\n\n    $tokens[] = new Token('EOF', '');\n\n    return $tokens;\n}\n\n// ---------------------------------------------------------------------------\n// Math helpers\n// ---------------------------------------------------------------------------\n\nfunction factorial(float $x): float\n{\n    if (!is_finite($x)) {\n        fail('overflow');\n    }\n    if ($x < 0.0 || $x != floor($x)) {\n        fail('domain');\n    }\n    if ($x > 170.0) {\n        fail('overflow');\n    }\n\n    $result = 1.0;\n    $limit = (int) $x;\n    for ($k = 2; $k <= $limit; $k++) {\n        $result *= $k;\n    }\n\n    return finite($result);\n}\n\nfunction power(float $base, float $exponent): float\n{\n    if (!is_finite($base) || !is_finite($exponent)) {\n        fail('overflow');\n    }\n    if ($exponent == 0.0) {\n        // Includes 0^0 = 1 per spec.\n        return 1.0;\n    }\n    if ($base == 0.0 && $exponent < 0.0) {\n        fail('domain');\n    }\n    if ($base < 0.0 && !isInteger($exponent)) {\n        fail('domain');\n    }\n\n    try {\n        $result = $base ** $exponent;\n    } catch (\\Throwable) {\n        fail('domain');\n    }\n\n    if (is_nan($result)) {\n        fail('domain');\n    }\n\n    return finite((float) $result);\n}\n\nfunction cbrt(float $x): float\n{\n    if ($x == 0.0) {\n        return 0.0;\n    }\n    $negative = $x < 0.0;\n    $magnitude = $negative ? -$x : $x;\n    $y = $magnitude ** (1.0 / 3.0);\n    // One Newton refinement step for full double precision.\n    $y = (2.0 * $y + $magnitude / ($y * $y)) / 3.0;\n\n    return finite($negative ? -$y : $y);\n}\n\n// ---------------------------------------------------------------------------\n// Parser / evaluator\n// ---------------------------------------------------------------------------\n\nfinal class Parser\n{\n    private int $pos = 0;\n\n    /**\n     * @param list<Token> $tokens\n     */\n    public function __construct(\n        private readonly array $tokens,\n        private readonly float $ans,\n        private readonly bool $deg,\n    ) {\n    }\n\n    private function peek(): Token\n    {\n        return $this->tokens[$this->pos];\n    }\n\n    private function advance(): Token\n    {\n        return $this->tokens[$this->pos++];\n    }\n\n    public function parse(): float\n    {\n        if ($this->peek()->kind === 'EOF') {\n            fail('syntax');\n        }\n\n        $value = $this->parseAdd();\n\n        if ($this->peek()->kind !== 'EOF') {\n            fail('syntax');\n        }\n\n        return finite($value);\n    }\n\n    private function parseAdd(): float\n    {\n        $value = $this->parseMul();\n\n        while (true) {\n            $tok = $this->peek();\n            if ($tok->kind !== 'OP' || ($tok->value !== '+' && $tok->value !== '-')) {\n                break;\n            }\n            $op = $this->advance()->value;\n            $rhs = $this->parseMul();\n            $value = $op === '+'\n                ? finite($value + $rhs)\n                : finite($value - $rhs);\n        }\n\n        return $value;\n    }\n\n    private function parseMul(): float\n    {\n        $value = $this->parseUnary();\n\n        while (true) {\n            $tok = $this->peek();\n\n            if ($tok->kind === 'OP' && ($tok->value === '*' || $tok->value === '/')) {\n                $op = $this->advance()->value;\n                $rhs = $this->parseUnary();\n                if ($op === '*') {\n                    $value = finite($value * $rhs);\n                } else {\n                    if ($rhs == 0.0) {\n                        fail('division by zero');\n                    }\n                    $value = finite($value / $rhs);\n                }\n                continue;\n            }\n\n            if ($tok->kind === 'IDENT' && $tok->value === 'mod') {\n                $this->advance();\n                $rhs = $this->parseUnary();\n                if ($rhs == 0.0) {\n                    fail('division by zero');\n                }\n                $value = finite(fmod($value, $rhs));\n                continue;\n            }\n\n            if ($tok->kind === 'LPAREN' || ($tok->kind === 'IDENT' && $tok->value !== 'mod')) {\n                // Implicit multiplication.\n                $rhs = $this->parseUnary();\n                $value = finite($value * $rhs);\n                continue;\n            }\n\n            break;\n        }\n\n        return $value;\n    }\n\n    private function parseUnary(): float\n    {\n        $tok = $this->peek();\n        if ($tok->kind === 'OP' && ($tok->value === '+' || $tok->value === '-')) {\n            $this->advance();\n            $value = $this->parseUnary();\n\n            return $tok->value === '-' ? finite(-$value) : $value;\n        }\n\n        return $this->parsePower();\n    }\n\n    private function parsePower(): float\n    {\n        $base = $this->parsePostfix();\n        $tok = $this->peek();\n        if ($tok->kind === 'OP' && $tok->value === '^') {\n            $this->advance();\n            $exponent = $this->parseUnary();\n\n            return power($base, $exponent);\n        }\n\n        return $base;\n    }\n\n    private function parsePostfix(): float\n    {\n        $value = $this->parsePrimary();\n\n        while (true) {\n            $tok = $this->peek();\n            if ($tok->kind === 'BANG') {\n                $this->advance();\n                $value = factorial($value);\n            } elseif ($tok->kind === 'PERCENT') {\n                $this->advance();\n                $value = finite($value / 100.0);\n            } else {\n                break;\n            }\n        }\n\n        return $value;\n    }\n\n    private function parsePrimary(): float\n    {\n        $tok = $this->peek();\n\n        if ($tok->kind === 'NUMBER') {\n            $this->advance();\n            $value = (float) $tok->value;\n            if (!is_finite($value)) {\n                fail('overflow');\n            }\n\n            return $value;\n        }\n\n        if ($tok->kind === 'LPAREN') {\n            $this->advance();\n            $value = $this->parseAdd();\n            if ($this->peek()->kind !== 'RPAREN') {\n                fail('syntax');\n            }\n            $this->advance();\n\n            return $value;\n        }\n\n        if ($tok->kind === 'IDENT') {\n            $name = $tok->value;\n\n            if ($name === 'ans') {\n                $this->advance();\n\n                return finite($this->ans);\n            }\n\n            if (array_key_exists($name, CONSTANTS)) {\n                $this->advance();\n\n                return CONSTANTS[$name];\n            }\n\n            if (isset(FUNCTIONS[$name])) {\n                $this->advance();\n                if ($this->peek()->kind !== 'LPAREN') {\n                    fail('syntax');\n                }\n                $this->advance();\n                $arg = $this->parseAdd();\n                if ($this->peek()->kind !== 'RPAREN') {\n                    fail('syntax');\n                }\n                $this->advance();\n\n                return $this->call($name, $arg);\n            }\n\n            fail('syntax');\n        }\n\n        fail('syntax');\n    }\n\n    private function call(string $name, float $x): float\n    {\n        switch ($name) {\n            case 'sqrt':\n                if ($x < 0.0) {\n                    fail('domain');\n                }\n\n                return finite(sqrt($x));\n\n            case 'cbrt':\n                return cbrt($x);\n\n            case 'abs':\n                return finite(abs($x));\n\n            case 'ln':\n                if ($x <= 0.0) {\n                    fail('domain');\n                }\n\n                return finite(log($x));\n\n            case 'log':\n                if ($x <= 0.0) {\n                    fail('domain');\n                }\n\n                return finite(log10($x));\n\n            case 'log2':\n                if ($x <= 0.0) {\n                    fail('domain');\n                }\n\n                return finite(log($x) / M_LN2);\n\n            case 'exp':\n                return finite(exp($x));\n\n            case 'sin':\n            case 'cos':\n            case 'tan':\n                $rad = $this->deg ? deg2rad($x) : $x;\n\n                return finite(match ($name) {\n                    'sin' => sin($rad),\n                    'cos' => cos($rad),\n                    default => tan($rad),\n                });\n\n            case 'asin':\n            case 'acos':\n                if ($x < -1.0 || $x > 1.0) {\n                    fail('domain');\n                }\n                $result = $name === 'asin' ? asin($x) : acos($x);\n\n                return finite($this->deg ? rad2deg($result) : $result);\n\n            case 'atan':\n                $result = atan($x);\n\n                return finite($this->deg ? rad2deg($result) : $result);\n\n            case 'sinh':\n                return finite(sinh($x));\n\n            case 'cosh':\n                return finite(cosh($x));\n\n            case 'tanh':\n                return finite(tanh($x));\n\n            case 'asinh':\n                return finite(asinh($x));\n\n            case 'acosh':\n                if ($x < 1.0) {\n                    fail('domain');\n                }\n\n                return finite(acosh($x));\n\n            case 'atanh':\n                if ($x <= -1.0 || $x >= 1.0) {\n                    fail('domain');\n                }\n\n                return finite(atanh($x));\n\n            case 'floor':\n                return finite(floor($x));\n\n            case 'ceil':\n                return finite(ceil($x));\n\n            case 'round':\n                return finite(round($x, 0, PHP_ROUND_HALF_UP));\n        }\n\n        fail('syntax');\n    }\n}\n\nfunction evaluate(string $expr, float $ans = 0.0, bool $deg = false): float\n{\n    $tokens = tokenize($expr);\n    $parser = new Parser($tokens, $ans, $deg);\n\n    return $parser->parse();\n}\n\nfunction formatNumber(float $value): string\n{\n    if ($value == 0.0) {\n        return '0';\n    }\n\n    return sprintf('%.17g', $value);\n}\n\n// ---------------------------------------------------------------------------\n// CLI\n// ---------------------------------------------------------------------------\n\nfunction parseFloatStrict(string $text): ?float\n{\n    $trimmed = trim($text);\n    if ($trimmed === '' || !is_numeric($trimmed)) {\n        return null;\n    }\n\n    return (float) $trimmed;\n}\n\nfunction runStdin(bool $deg, float $ans): int\n{\n    while (($raw = fgets(STDIN)) !== false) {\n        $line = trim($raw);\n        if ($line === '') {\n            break;\n        }\n\n        if ($line[0] === '#') {\n            $parts = preg_split('/\\s+/', $line);\n            $directive = strtolower($parts[0] ?? '');\n            if ($directive === '#deg') {\n                $deg = true;\n            } elseif ($directive === '#rad') {\n                $deg = false;\n            } elseif ($directive === '#ans' && isset($parts[1])) {\n                $parsed = parseFloatStrict($parts[1]);\n                if ($parsed !== null) {\n                    $ans = $parsed;\n                }\n            }\n            continue;\n        }\n\n        try {\n            $result = evaluate($line, $ans, $deg);\n            fwrite(STDOUT, formatNumber($result) . \"\\n\");\n            $ans = $result;\n        } catch (CalcError $exc) {\n            fwrite(STDOUT, 'Error: ' . $exc->kind . \"\\n\");\n        }\n        fflush(STDOUT);\n    }\n\n    return 0;\n}\n\n/**\n * @param list<string> $argv\n */\nfunction main(array $argv): int\n{\n    $deg = false;\n    $ans = 0.0;\n    $positional = [];\n    $count = count($argv);\n\n    for ($i = 0; $i < $count; $i++) {\n        $arg = $argv[$i];\n\n        if ($arg === '--deg') {\n            $deg = true;\n        } elseif ($arg === '--rad') {\n            $deg = false;\n        } elseif ($arg === '--ans') {\n            if ($i + 1 >= $count) {\n                fwrite(STDERR, \"Error: syntax\\n\");\n\n                return 1;\n            }\n            $i++;\n            $parsed = parseFloatStrict($argv[$i]);\n            if ($parsed === null) {\n                fwrite(STDERR, \"Error: syntax\\n\");\n\n                return 1;\n            }\n            $ans = $parsed;\n        } elseif ($arg === '--help' || $arg === '-h') {\n            fwrite(STDOUT, \"Usage: calc.php [--deg] [--rad] [--ans N] <expr>\\n\");\n\n            return 0;\n        } else {\n            $positional[] = $arg;\n        }\n    }\n\n    if ($positional === []) {\n        return runStdin($deg, $ans);\n    }\n\n    $expr = implode(' ', $positional);\n\n    try {\n        $result = evaluate($expr, $ans, $deg);\n    } catch (CalcError $exc) {\n        fwrite(STDERR, 'Error: ' . $exc->kind . \"\\n\");\n\n        return 1;\n    }\n\n    fwrite(STDOUT, formatNumber($result) . \"\\n\");\n\n    return 0;\n}\n\nexit(main(array_slice($argv, 1)));\n",
+    "notes": "",
+    "web": {
+      "browser": null,
+      "piston": "php",
+      "tio": "php",
+      "local": "php"
+    },
+    "supported": [
+      "arithmetic",
+      "precedence",
+      "implicit",
+      "postfix",
+      "functions",
+      "trigonometry",
+      "constants",
+      "errors",
+      "ans"
+    ],
+    "runnable": true,
+    "command": "php calc.php",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -728,6 +1352,110 @@
     }
   },
   {
+    "language": "Ruby",
+    "slug": "ruby",
+    "status": "done",
+    "source": "calc.rb",
+    "sourceText": "#!/usr/bin/env ruby\n# frozen_string_literal: true\n\n# Polycalc engineering calculator — stdlib-only Ruby implementation.\n\nmodule Polycalc\n  CONSTANTS = {\n    'pi' => Math::PI,\n    'e' => Math::E,\n    'tau' => Math::PI * 2.0,\n    'phi' => (1.0 + Math.sqrt(5.0)) / 2.0\n  }.freeze\n\n  FUNCTIONS = %w[\n    sqrt cbrt abs ln log log2 exp\n    sin cos tan asin acos atan\n    sinh cosh tanh asinh acosh atanh\n    floor ceil round\n  ].freeze\n\n  Token = Struct.new(:kind, :value)\n\n  # Raised for every user-facing calculator error.\n  class CalcError < StandardError\n    attr_reader :kind\n\n    def initialize(kind)\n      super(kind)\n      @kind = kind\n    end\n  end\n\n  module_function\n\n  def fail_calc(kind)\n    raise CalcError, kind\n  end\n\n  def finite(value)\n    fail_calc('overflow') unless value.finite?\n    value\n  end\n\n  # ---------------------------------------------------------------------------\n  # Tokenizer\n  # ---------------------------------------------------------------------------\n\n  def digit?(char)\n    char.match?(/[0-9]/)\n  end\n\n  def letter?(char)\n    char.match?(/[A-Za-z]/)\n  end\n\n  def alnum?(char)\n    char.match?(/[A-Za-z0-9]/)\n  end\n\n  def whitespace?(char)\n    char == ' ' || char == \"\\t\" || char == \"\\r\" || char == \"\\n\" ||\n      char == \"\\f\" || char == \"\\v\"\n  end\n\n  def tokenize(src)\n    tokens = []\n    i = 0\n    n = src.length\n    while i < n\n      ch = src[i]\n      if whitespace?(ch)\n        i += 1\n        next\n      end\n      if digit?(ch) || (ch == '.' && i + 1 < n && digit?(src[i + 1]))\n        start = i\n        i += 1 while i < n && digit?(src[i])\n        if i < n && src[i] == '.'\n          i += 1\n          i += 1 while i < n && digit?(src[i])\n        end\n        # An exponent starts only when e/E is followed by an optional sign and\n        # at least one digit; otherwise the number ends before e (2e = 2 * e).\n        if i < n && (src[i] == 'e' || src[i] == 'E')\n          j = i + 1\n          j += 1 if j < n && (src[j] == '+' || src[j] == '-')\n          if j < n && digit?(src[j])\n            i = j + 1\n            i += 1 while i < n && digit?(src[i])\n          end\n        end\n        tokens << Token.new(:number, src[start...i])\n        next\n      end\n      if letter?(ch) || ch == '_'\n        start = i\n        i += 1 while i < n && (alnum?(src[i]) || src[i] == '_')\n        tokens << Token.new(:ident, src[start...i])\n        next\n      end\n      case ch\n      when '+', '-', '*', '/', '^'\n        tokens << Token.new(:op, ch)\n      when '('\n        tokens << Token.new(:lparen, ch)\n      when ')'\n        tokens << Token.new(:rparen, ch)\n      when '!'\n        tokens << Token.new(:bang, ch)\n      when '%'\n        tokens << Token.new(:percent, ch)\n      else\n        fail_calc('syntax')\n      end\n      i += 1\n    end\n    tokens << Token.new(:eof, '')\n    tokens\n  end\n\n  # ---------------------------------------------------------------------------\n  # Math helpers\n  # ---------------------------------------------------------------------------\n\n  def cbrt(x)\n    return Math.cbrt(x) if Math.respond_to?(:cbrt)\n\n    x.negative? ? -((-x)**(1.0 / 3.0)) : x**(1.0 / 3.0)\n  end\n\n  def log10(x)\n    Math.respond_to?(:log10) ? Math.log10(x) : Math.log(x) / Math.log(10.0)\n  end\n\n  def log2(x)\n    Math.respond_to?(:log2) ? Math.log2(x) : Math.log(x) / Math.log(2.0)\n  end\n\n  def factorial(x)\n    fail_calc('overflow') unless x.finite?\n    fail_calc('domain') if x.negative? || x != x.floor\n    fail_calc('overflow') if x > 170.0\n\n    n = x.to_i\n    result = 1.0\n    2.upto(n) { |k| result *= k }\n    finite(result)\n  end\n\n  def power(base, exponent)\n    fail_calc('domain') if base.zero? && exponent.negative?\n    fail_calc('domain') if base.negative? && exponent != exponent.floor\n\n    result =\n      begin\n        base**exponent\n      rescue ZeroDivisionError\n        fail_calc('division by zero')\n      rescue RangeError\n        fail_calc('overflow')\n      end\n    fail_calc('domain') if result.is_a?(Complex)\n    finite(result)\n  end\n\n  def modulo(dividend, divisor)\n    dividend.remainder(divisor)\n  rescue RangeError\n    fail_calc('domain')\n  rescue ZeroDivisionError\n    fail_calc('division by zero')\n  end\n\n  def round_half_away(x)\n    if x >= 0\n      (x + 0.5).floor.to_f\n    else\n      -(((-x) + 0.5).floor.to_f)\n    end\n  end\n\n  # ---------------------------------------------------------------------------\n  # Parser / evaluator\n  # ---------------------------------------------------------------------------\n\n  class Parser\n    include Polycalc\n\n    def initialize(tokens, ans, deg)\n      @tokens = tokens\n      @pos = 0\n      @ans = ans\n      @deg = deg\n    end\n\n    def parse\n      fail_calc('syntax') if peek.kind == :eof\n      value = parse_add\n      fail_calc('syntax') unless peek.kind == :eof\n      finite(value)\n    end\n\n    private\n\n    def peek\n      @tokens[@pos]\n    end\n\n    def advance\n      tok = @tokens[@pos]\n      @pos += 1\n      tok\n    end\n\n    def parse_add\n      value = parse_mul\n      while peek.kind == :op && (peek.value == '+' || peek.value == '-')\n        op = advance.value\n        rhs = parse_mul\n        value = finite(op == '+' ? value + rhs : value - rhs)\n      end\n      value\n    end\n\n    def parse_mul\n      value = parse_unary\n      loop do\n        tok = peek\n        if tok.kind == :op && (tok.value == '*' || tok.value == '/')\n          op = advance.value\n          rhs = parse_unary\n          if op == '*'\n            value = finite(value * rhs)\n          else\n            fail_calc('division by zero') if rhs.zero?\n            value = finite(value / rhs)\n          end\n        elsif tok.kind == :ident && tok.value == 'mod'\n          advance\n          rhs = parse_unary\n          fail_calc('division by zero') if rhs.zero?\n          value = finite(modulo(value, rhs))\n        elsif tok.kind == :lparen || (tok.kind == :ident && tok.value != 'mod')\n          rhs = parse_unary\n          value = finite(value * rhs)\n        else\n          break\n        end\n      end\n      value\n    end\n\n    def parse_unary\n      tok = peek\n      if tok.kind == :op && (tok.value == '+' || tok.value == '-')\n        advance\n        value = parse_unary\n        return tok.value == '-' ? finite(-value) : value\n      end\n      parse_power\n    end\n\n    def parse_power\n      base = parse_postfix\n      tok = peek\n      if tok.kind == :op && tok.value == '^'\n        advance\n        exponent = parse_unary\n        return power(base, exponent)\n      end\n      base\n    end\n\n    def parse_postfix\n      value = parse_primary\n      loop do\n        tok = peek\n        if tok.kind == :bang\n          advance\n          value = factorial(value)\n        elsif tok.kind == :percent\n          advance\n          value = finite(value / 100.0)\n        else\n          break\n        end\n      end\n      value\n    end\n\n    def parse_primary\n      tok = peek\n      case tok.kind\n      when :number\n        advance\n        finite(tok.value.to_f)\n      when :lparen\n        advance\n        value = parse_add\n        fail_calc('syntax') unless peek.kind == :rparen\n        advance\n        value\n      when :ident\n        parse_ident(tok)\n      else\n        fail_calc('syntax')\n      end\n    end\n\n    def parse_ident(tok)\n      name = tok.value\n      if name == 'ans'\n        advance\n        return finite(@ans)\n      end\n      if CONSTANTS.key?(name)\n        advance\n        return CONSTANTS[name]\n      end\n      fail_calc('syntax') unless FUNCTIONS.include?(name)\n\n      advance\n      fail_calc('syntax') unless peek.kind == :lparen\n      advance\n      arg = parse_add\n      fail_calc('syntax') unless peek.kind == :rparen\n      advance\n      call_function(name, arg)\n    end\n\n    def call_function(name, x)\n      deg = @deg\n      result =\n        case name\n        when 'sqrt'\n          fail_calc('domain') if x.negative?\n          Math.sqrt(x)\n        when 'cbrt' then cbrt(x)\n        when 'abs' then x.abs\n        when 'ln'\n          fail_calc('domain') if x <= 0\n          Math.log(x)\n        when 'log'\n          fail_calc('domain') if x <= 0\n          log10(x)\n        when 'log2'\n          fail_calc('domain') if x <= 0\n          log2(x)\n        when 'exp' then Math.exp(x)\n        when 'sin' then Math.sin(deg ? x * (Math::PI / 180.0) : x)\n        when 'cos' then Math.cos(deg ? x * (Math::PI / 180.0) : x)\n        when 'tan' then Math.tan(deg ? x * (Math::PI / 180.0) : x)\n        when 'asin'\n          fail_calc('domain') if x < -1.0 || x > 1.0\n          deg ? Math.asin(x) * (180.0 / Math::PI) : Math.asin(x)\n        when 'acos'\n          fail_calc('domain') if x < -1.0 || x > 1.0\n          deg ? Math.acos(x) * (180.0 / Math::PI) : Math.acos(x)\n        when 'atan'\n          deg ? Math.atan(x) * (180.0 / Math::PI) : Math.atan(x)\n        when 'sinh' then Math.sinh(x)\n        when 'cosh' then Math.cosh(x)\n        when 'tanh' then Math.tanh(x)\n        when 'asinh' then Math.asinh(x)\n        when 'acosh'\n          fail_calc('domain') if x < 1.0\n          Math.acosh(x)\n        when 'atanh'\n          fail_calc('domain') if x <= -1.0 || x >= 1.0\n          Math.atanh(x)\n        when 'floor' then x.floor.to_f\n        when 'ceil' then x.ceil.to_f\n        when 'round' then round_half_away(x)\n        end\n      finite(result)\n    rescue Math::DomainError\n      fail_calc('domain')\n    rescue RangeError\n      fail_calc('overflow')\n    rescue ZeroDivisionError\n      fail_calc('division by zero')\n    end\n  end\n\n  # ---------------------------------------------------------------------------\n  # Evaluation and formatting\n  # ---------------------------------------------------------------------------\n\n  def evaluate(expr, ans: 0.0, deg: false)\n    tokens = tokenize(expr)\n    Parser.new(tokens, ans, deg).parse\n  end\n\n  def format_number(value)\n    return '0' if value.zero?\n    return value.to_i.to_s if value.abs < 1e16 && value == value.floor\n\n    value.to_s\n  end\n\n  # ---------------------------------------------------------------------------\n  # CLI\n  # ---------------------------------------------------------------------------\n\n  def run_stdin(deg, ans)\n    $stdin.each_line do |raw|\n      line = raw.strip\n      break if line.empty?\n\n      if line.start_with?('#')\n        parts = line.split\n        case parts[0].downcase\n        when '#deg' then deg = true\n        when '#rad' then deg = false\n        when '#ans'\n          if parts.length >= 2\n            begin\n              ans = Float(parts[1])\n            rescue ArgumentError\n              # Ignore a malformed #ans payload.\n            end\n          end\n        end\n        next\n      end\n\n      begin\n        result = evaluate(line, ans: ans, deg: deg)\n        $stdout.puts format_number(result)\n        ans = result\n      rescue CalcError => e\n        $stdout.puts \"Error: #{e.kind}\"\n      end\n      $stdout.flush\n    end\n    0\n  end\n\n  def main(argv)\n    deg = false\n    ans = 0.0\n    positional = []\n    i = 0\n    begin\n      while i < argv.length\n        arg = argv[i]\n        case arg\n        when '--deg'\n          deg = true\n        when '--rad'\n          deg = false\n        when '--ans'\n          fail_calc('syntax') if i + 1 >= argv.length\n          i += 1\n          begin\n            ans = Float(argv[i])\n          rescue ArgumentError\n            fail_calc('syntax')\n          end\n        when '--help', '-h'\n          puts 'Usage: calc.rb [--deg] [--ans N] <expr>'\n          return 0\n        else\n          positional << arg\n        end\n        i += 1\n      end\n    rescue CalcError => e\n      $stderr.puts \"Error: #{e.kind}\"\n      return 1\n    end\n\n    return run_stdin(deg, ans) if positional.empty?\n\n    expr = positional.join(' ')\n    begin\n      result = evaluate(expr, ans: ans, deg: deg)\n    rescue CalcError => e\n      $stderr.puts \"Error: #{e.kind}\"\n      return 1\n    end\n    $stdout.puts format_number(result)\n    0\n  end\nend\n\nif __FILE__ == $PROGRAM_NAME\n  exit Polycalc.main(ARGV)\nend\n",
+    "notes": "",
+    "web": {
+      "browser": null,
+      "piston": "ruby",
+      "tio": "ruby",
+      "local": "ruby"
+    },
+    "supported": [
+      "arithmetic",
+      "precedence",
+      "implicit",
+      "postfix",
+      "functions",
+      "trigonometry",
+      "constants",
+      "errors",
+      "ans"
+    ],
+    "runnable": true,
+    "command": "ruby calc.rb",
+    "reason": "",
+    "passed": 186,
+    "failed": 0,
+    "skipped": 0,
+    "ok": true,
+    "categories": {
+      "arithmetic": {
+        "supported": true,
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "precedence": {
+        "supported": true,
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      },
+      "implicit": {
+        "supported": true,
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "postfix": {
+        "supported": true,
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "functions": {
+        "supported": true,
+        "total": 28,
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0
+      },
+      "trigonometry": {
+        "supported": true,
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      },
+      "constants": {
+        "supported": true,
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "errors": {
+        "supported": true,
+        "total": 29,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ans": {
+        "supported": true,
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "randomized": {
+        "supported": true,
+        "total": 50,
+        "passed": 50,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
     "language": "Rust",
     "slug": "rust",
     "status": "done",
@@ -857,6 +1585,110 @@
     ],
     "runnable": true,
     "command": "node calc.ts",
+    "reason": "",
+    "passed": 186,
+    "failed": 0,
+    "skipped": 0,
+    "ok": true,
+    "categories": {
+      "arithmetic": {
+        "supported": true,
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "precedence": {
+        "supported": true,
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      },
+      "implicit": {
+        "supported": true,
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "postfix": {
+        "supported": true,
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "functions": {
+        "supported": true,
+        "total": 28,
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0
+      },
+      "trigonometry": {
+        "supported": true,
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      },
+      "constants": {
+        "supported": true,
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "errors": {
+        "supported": true,
+        "total": 29,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ans": {
+        "supported": true,
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "randomized": {
+        "supported": true,
+        "total": 50,
+        "passed": 50,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "language": "VB.NET",
+    "slug": "vbnet",
+    "status": "done",
+    "source": "Program.vb",
+    "sourceText": "Option Strict On\nOption Explicit On\nOption Infer On\n\nImports System\nImports System.Collections.Generic\nImports System.Globalization\nImports System.IO\n\nNamespace Polycalc\n\n    Public Class CalcException\n        Inherits Exception\n\n        Public ReadOnly Property Kind As String\n\n        Public Sub New(kind As String)\n            MyBase.New(kind)\n            Me.Kind = kind\n        End Sub\n    End Class\n\n    Friend Enum TokType\n        Number\n        Ident\n        Plus\n        Minus\n        Star\n        Slash\n        Caret\n        Bang\n        Percent\n        LParen\n        RParen\n        Eof\n    End Enum\n\n    Friend Structure Token\n        Public Type As TokType\n        Public Text As String\n        Public Value As Double\n\n        Public Sub New(type As TokType, text As String, Optional value As Double = 0.0)\n            Me.Type = type\n            Me.Text = text\n            Me.Value = value\n        End Sub\n    End Structure\n\n    Friend NotInheritable Class Tokenizer\n        Private Sub New()\n        End Sub\n\n        Private Shared Function IsDigit(c As Char) As Boolean\n            Return c >= \"0\"c AndAlso c <= \"9\"c\n        End Function\n\n        Private Shared Function IsLetter(c As Char) As Boolean\n            Return (c >= \"a\"c AndAlso c <= \"z\"c) OrElse (c >= \"A\"c AndAlso c <= \"Z\"c)\n        End Function\n\n        Public Shared Function Tokenize(s As String) As List(Of Token)\n            Dim tokens As New List(Of Token)()\n            Dim i As Integer = 0\n            Dim n As Integer = s.Length\n\n            While i < n\n                Dim c As Char = s(i)\n\n                If Char.IsWhiteSpace(c) Then\n                    i += 1\n                    Continue While\n                End If\n\n                If IsDigit(c) OrElse (c = \".\"c AndAlso i + 1 < n AndAlso IsDigit(s(i + 1))) Then\n                    Dim start As Integer = i\n                    While i < n AndAlso IsDigit(s(i))\n                        i += 1\n                    End While\n                    If i < n AndAlso s(i) = \".\"c Then\n                        i += 1\n                        While i < n AndAlso IsDigit(s(i))\n                            i += 1\n                        End While\n                    End If\n\n                    ' An exponent begins only when followed by an optional sign and a digit.\n                    ' Otherwise the number ends before e/E, which is then the constant e.\n                    If i < n AndAlso (s(i) = \"e\"c OrElse s(i) = \"E\"c) Then\n                        Dim j As Integer = i + 1\n                        If j < n AndAlso (s(j) = \"+\"c OrElse s(j) = \"-\"c) Then\n                            j += 1\n                        End If\n                        If j < n AndAlso IsDigit(s(j)) Then\n                            i = j\n                            While i < n AndAlso IsDigit(s(i))\n                                i += 1\n                            End While\n                        End If\n                    End If\n\n                    Dim text As String = s.Substring(start, i - start)\n                    Dim value As Double\n                    If Not Double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, value) Then\n                        Throw New CalcException(\"syntax\")\n                    End If\n                    tokens.Add(New Token(TokType.Number, text, value))\n                    Continue While\n                End If\n\n                If IsLetter(c) Then\n                    Dim start As Integer = i\n                    i += 1\n                    While i < n AndAlso (IsLetter(s(i)) OrElse IsDigit(s(i)))\n                        i += 1\n                    End While\n                    tokens.Add(New Token(TokType.Ident, s.Substring(start, i - start)))\n                    Continue While\n                End If\n\n                Select Case c\n                    Case \"+\"c\n                        tokens.Add(New Token(TokType.Plus, \"+\"))\n                    Case \"-\"c\n                        tokens.Add(New Token(TokType.Minus, \"-\"))\n                    Case \"*\"c\n                        tokens.Add(New Token(TokType.Star, \"*\"))\n                    Case \"/\"c\n                        tokens.Add(New Token(TokType.Slash, \"/\"))\n                    Case \"^\"c\n                        tokens.Add(New Token(TokType.Caret, \"^\"))\n                    Case \"!\"c\n                        tokens.Add(New Token(TokType.Bang, \"!\"))\n                    Case \"%\"c\n                        tokens.Add(New Token(TokType.Percent, \"%\"))\n                    Case \"(\"c\n                        tokens.Add(New Token(TokType.LParen, \"(\"))\n                    Case \")\"c\n                        tokens.Add(New Token(TokType.RParen, \")\"))\n                    Case Else\n                        Throw New CalcException(\"syntax\")\n                End Select\n                i += 1\n            End While\n\n            tokens.Add(New Token(TokType.Eof, \"\"))\n            Return tokens\n        End Function\n    End Class\n\n    Friend NotInheritable Class EvalContext\n        Public Property Deg As Boolean\n        Public Property Ans As Double\n    End Class\n\n    Friend MustInherit Class Node\n        Public MustOverride Function Eval(ctx As EvalContext) As Double\n    End Class\n\n    Friend NotInheritable Class NumberNode\n        Inherits Node\n\n        Private ReadOnly _value As Double\n\n        Public Sub New(value As Double)\n            _value = value\n        End Sub\n\n        Public Overrides Function Eval(ctx As EvalContext) As Double\n            Return CalcMath.Check(_value)\n        End Function\n    End Class\n\n    Friend NotInheritable Class ConstNode\n        Inherits Node\n\n        Private ReadOnly _name As String\n\n        Public Sub New(name As String)\n            _name = name\n        End Sub\n\n        Public Overrides Function Eval(ctx As EvalContext) As Double\n            Select Case _name\n                Case \"pi\"\n                    Return Math.PI\n                Case \"e\"\n                    Return Math.E\n                Case \"tau\"\n                    Return Math.Tau\n                Case \"phi\"\n                    Return (1.0 + Math.Sqrt(5.0)) / 2.0\n                Case \"ans\"\n                    Return ctx.Ans\n                Case Else\n                    Throw New CalcException(\"syntax\")\n            End Select\n        End Function\n    End Class\n\n    Friend NotInheritable Class UnaryNode\n        Inherits Node\n\n        Private ReadOnly _op As Char\n        Private ReadOnly _child As Node\n\n        Public Sub New(op As Char, child As Node)\n            _op = op\n            _child = child\n        End Sub\n\n        Public Overrides Function Eval(ctx As EvalContext) As Double\n            Dim v As Double = _child.Eval(ctx)\n            If _op = \"-\"c Then\n                Return CalcMath.Check(-v)\n            End If\n            Return v\n        End Function\n    End Class\n\n    Friend NotInheritable Class BinaryNode\n        Inherits Node\n\n        Private ReadOnly _op As String\n        Private ReadOnly _left As Node\n        Private ReadOnly _right As Node\n\n        Public Sub New(op As String, left As Node, right As Node)\n            _op = op\n            _left = left\n            _right = right\n        End Sub\n\n        Public Overrides Function Eval(ctx As EvalContext) As Double\n            Dim a As Double = _left.Eval(ctx)\n            Dim b As Double = _right.Eval(ctx)\n\n            Select Case _op\n                Case \"+\"\n                    Return CalcMath.Check(a + b)\n                Case \"-\"\n                    Return CalcMath.Check(a - b)\n                Case \"*\"\n                    Return CalcMath.Check(a * b)\n                Case \"/\"\n                    If b = 0.0 Then\n                        Throw New CalcException(\"division by zero\")\n                    End If\n                    Return CalcMath.Check(a / b)\n                Case \"mod\"\n                    If b = 0.0 Then\n                        Throw New CalcException(\"division by zero\")\n                    End If\n                    Return CalcMath.Check(a Mod b)\n                Case \"^\"\n                    If a = 0.0 Then\n                        If b = 0.0 Then\n                            Return 1.0\n                        End If\n                        If b < 0.0 Then\n                            Throw New CalcException(\"domain\")\n                        End If\n                    End If\n                    If a < 0.0 AndAlso Math.Floor(b) <> b Then\n                        Throw New CalcException(\"domain\")\n                    End If\n                    Return CalcMath.Check(Math.Pow(a, b))\n                Case Else\n                    Throw New CalcException(\"syntax\")\n            End Select\n        End Function\n    End Class\n\n    Friend NotInheritable Class PostfixNode\n        Inherits Node\n\n        Private ReadOnly _op As Char\n        Private ReadOnly _child As Node\n\n        Public Sub New(op As Char, child As Node)\n            _op = op\n            _child = child\n        End Sub\n\n        Public Overrides Function Eval(ctx As EvalContext) As Double\n            Dim v As Double = _child.Eval(ctx)\n\n            If _op = \"%\"c Then\n                Return CalcMath.Check(v / 100.0)\n            End If\n\n            ' Factorial\n            If v < 0.0 OrElse v <> Math.Floor(v) Then\n                Throw New CalcException(\"domain\")\n            End If\n            If v > 170.0 Then\n                Throw New CalcException(\"overflow\")\n            End If\n            Dim result As Double = 1.0\n            Dim n As Integer = CInt(v)\n            For k As Integer = 2 To n\n                result *= k\n            Next\n            Return CalcMath.Check(result)\n        End Function\n    End Class\n\n    Friend NotInheritable Class FuncNode\n        Inherits Node\n\n        Private ReadOnly _name As String\n        Private ReadOnly _arg As Node\n\n        Public Sub New(name As String, arg As Node)\n            _name = name\n            _arg = arg\n        End Sub\n\n        Private Shared Function ToRad(v As Double, ctx As EvalContext) As Double\n            If ctx.Deg Then\n                Return v * Math.PI / 180.0\n            End If\n            Return v\n        End Function\n\n        Private Shared Function FromRad(v As Double, ctx As EvalContext) As Double\n            If ctx.Deg Then\n                Return v * 180.0 / Math.PI\n            End If\n            Return v\n        End Function\n\n        Public Overrides Function Eval(ctx As EvalContext) As Double\n            Dim v As Double = _arg.Eval(ctx)\n\n            Select Case _name\n                Case \"sqrt\"\n                    If v < 0.0 Then\n                        Throw New CalcException(\"domain\")\n                    End If\n                    Return CalcMath.Check(Math.Sqrt(v))\n                Case \"cbrt\"\n                    Return CalcMath.Check(Math.Cbrt(v))\n                Case \"abs\"\n                    Return CalcMath.Check(Math.Abs(v))\n                Case \"ln\"\n                    If v <= 0.0 Then\n                        Throw New CalcException(\"domain\")\n                    End If\n                    Return CalcMath.Check(Math.Log(v))\n                Case \"log\"\n                    If v <= 0.0 Then\n                        Throw New CalcException(\"domain\")\n                    End If\n                    Return CalcMath.Check(Math.Log10(v))\n                Case \"log2\"\n                    If v <= 0.0 Then\n                        Throw New CalcException(\"domain\")\n                    End If\n                    Return CalcMath.Check(Math.Log2(v))\n                Case \"exp\"\n                    Return CalcMath.Check(Math.Exp(v))\n                Case \"sin\"\n                    Return CalcMath.Check(Math.Sin(ToRad(v, ctx)))\n                Case \"cos\"\n                    Return CalcMath.Check(Math.Cos(ToRad(v, ctx)))\n                Case \"tan\"\n                    Return CalcMath.Check(Math.Tan(ToRad(v, ctx)))\n                Case \"asin\"\n                    If v < -1.0 OrElse v > 1.0 Then\n                        Throw New CalcException(\"domain\")\n                    End If\n                    Return CalcMath.Check(FromRad(Math.Asin(v), ctx))\n                Case \"acos\"\n                    If v < -1.0 OrElse v > 1.0 Then\n                        Throw New CalcException(\"domain\")\n                    End If\n                    Return CalcMath.Check(FromRad(Math.Acos(v), ctx))\n                Case \"atan\"\n                    Return CalcMath.Check(FromRad(Math.Atan(v), ctx))\n                Case \"sinh\"\n                    Return CalcMath.Check(Math.Sinh(v))\n                Case \"cosh\"\n                    Return CalcMath.Check(Math.Cosh(v))\n                Case \"tanh\"\n                    Return CalcMath.Check(Math.Tanh(v))\n                Case \"asinh\"\n                    Return CalcMath.Check(Math.Asinh(v))\n                Case \"acosh\"\n                    If v < 1.0 Then\n                        Throw New CalcException(\"domain\")\n                    End If\n                    Return CalcMath.Check(Math.Acosh(v))\n                Case \"atanh\"\n                    If v <= -1.0 OrElse v >= 1.0 Then\n                        Throw New CalcException(\"domain\")\n                    End If\n                    Return CalcMath.Check(Math.Atanh(v))\n                Case \"floor\"\n                    Return CalcMath.Check(Math.Floor(v))\n                Case \"ceil\"\n                    Return CalcMath.Check(Math.Ceiling(v))\n                Case \"round\"\n                    Return CalcMath.Check(Math.Round(v, MidpointRounding.AwayFromZero))\n                Case Else\n                    Throw New CalcException(\"syntax\")\n            End Select\n        End Function\n    End Class\n\n    Friend NotInheritable Class Parser\n        Private Shared ReadOnly ConstantNames As New HashSet(Of String) From {\n            \"pi\", \"e\", \"tau\", \"phi\", \"ans\"\n        }\n\n        Private Shared ReadOnly FunctionNames As New HashSet(Of String) From {\n            \"sqrt\", \"cbrt\", \"abs\", \"ln\", \"log\", \"log2\", \"exp\",\n            \"sin\", \"cos\", \"tan\", \"asin\", \"acos\", \"atan\",\n            \"sinh\", \"cosh\", \"tanh\", \"asinh\", \"acosh\", \"atanh\",\n            \"floor\", \"ceil\", \"round\"\n        }\n\n        Private ReadOnly _tokens As List(Of Token)\n        Private _pos As Integer\n\n        Public Sub New(tokens As List(Of Token))\n            _tokens = tokens\n        End Sub\n\n        Private ReadOnly Property Current As Token\n            Get\n                Return _tokens(_pos)\n            End Get\n        End Property\n\n        Private Sub Advance()\n            _pos += 1\n        End Sub\n\n        Private Shared Function SyntaxError() As CalcException\n            Return New CalcException(\"syntax\")\n        End Function\n\n        Private Shared Function IsImplicitStart(t As Token) As Boolean\n            If t.Type = TokType.LParen Then\n                Return True\n            End If\n            If t.Type = TokType.Ident Then\n                If t.Text = \"mod\" Then\n                    Return False\n                End If\n                Return ConstantNames.Contains(t.Text) OrElse FunctionNames.Contains(t.Text)\n            End If\n            Return False\n        End Function\n\n        Public Function Parse() As Node\n            If Current.Type = TokType.Eof Then\n                Throw SyntaxError()\n            End If\n            Dim expr As Node = ParseExpr()\n            If Current.Type <> TokType.Eof Then\n                Throw SyntaxError()\n            End If\n            Return expr\n        End Function\n\n        Private Function ParseExpr() As Node\n            Dim left As Node = ParseTerm()\n            While Current.Type = TokType.Plus OrElse Current.Type = TokType.Minus\n                Dim op As String = If(Current.Type = TokType.Plus, \"+\", \"-\")\n                Advance()\n                Dim right As Node = ParseTerm()\n                left = New BinaryNode(op, left, right)\n            End While\n            Return left\n        End Function\n\n        Private Function ParseTerm() As Node\n            Dim left As Node = ParseUnary()\n            While True\n                If Current.Type = TokType.Star Then\n                    Advance()\n                    left = New BinaryNode(\"*\", left, ParseUnary())\n                ElseIf Current.Type = TokType.Slash Then\n                    Advance()\n                    left = New BinaryNode(\"/\", left, ParseUnary())\n                ElseIf Current.Type = TokType.Ident AndAlso Current.Text = \"mod\" Then\n                    Advance()\n                    left = New BinaryNode(\"mod\", left, ParseUnary())\n                ElseIf IsImplicitStart(Current) Then\n                    left = New BinaryNode(\"*\", left, ParseUnary())\n                Else\n                    Exit While\n                End If\n            End While\n            Return left\n        End Function\n\n        Private Function ParseUnary() As Node\n            If Current.Type = TokType.Plus Then\n                Advance()\n                Return New UnaryNode(\"+\"c, ParseUnary())\n            End If\n            If Current.Type = TokType.Minus Then\n                Advance()\n                Return New UnaryNode(\"-\"c, ParseUnary())\n            End If\n            Return ParsePower()\n        End Function\n\n        Private Function ParsePower() As Node\n            Dim left As Node = ParsePostfix()\n            If Current.Type = TokType.Caret Then\n                Advance()\n                Dim right As Node = ParseUnary()\n                Return New BinaryNode(\"^\", left, right)\n            End If\n            Return left\n        End Function\n\n        Private Function ParsePostfix() As Node\n            Dim node As Node = ParsePrimary()\n            While Current.Type = TokType.Bang OrElse Current.Type = TokType.Percent\n                Dim op As Char = If(Current.Type = TokType.Bang, \"!\"c, \"%\"c)\n                Advance()\n                node = New PostfixNode(op, node)\n            End While\n            Return node\n        End Function\n\n        Private Function ParsePrimary() As Node\n            If Current.Type = TokType.Number Then\n                Dim v As Double = Current.Value\n                Advance()\n                Return New NumberNode(v)\n            End If\n\n            If Current.Type = TokType.LParen Then\n                Advance()\n                Dim inner As Node = ParseExpr()\n                If Current.Type <> TokType.RParen Then\n                    Throw SyntaxError()\n                End If\n                Advance()\n                Return inner\n            End If\n\n            If Current.Type = TokType.Ident Then\n                Dim name As String = Current.Text\n                If ConstantNames.Contains(name) Then\n                    Advance()\n                    Return New ConstNode(name)\n                End If\n                If FunctionNames.Contains(name) Then\n                    Advance()\n                    If Current.Type <> TokType.LParen Then\n                        Throw SyntaxError()\n                    End If\n                    Advance()\n                    Dim arg As Node = ParseExpr()\n                    If Current.Type <> TokType.RParen Then\n                        Throw SyntaxError()\n                    End If\n                    Advance()\n                    Return New FuncNode(name, arg)\n                End If\n                Throw SyntaxError()\n            End If\n\n            Throw SyntaxError()\n        End Function\n    End Class\n\n    Friend NotInheritable Class CalcMath\n        Private Sub New()\n        End Sub\n\n        Public Shared Function Check(v As Double) As Double\n            If Double.IsNaN(v) OrElse Double.IsInfinity(v) Then\n                Throw New CalcException(\"overflow\")\n            End If\n            If v = 0.0 Then\n                Return 0.0\n            End If\n            Return v\n        End Function\n    End Class\n\n    Public Module Program\n\n        Private Function Evaluate(expr As String, deg As Boolean, ans As Double) As Double\n            Dim tokens As List(Of Token) = Tokenizer.Tokenize(expr)\n            Dim parser As New Parser(tokens)\n            Dim root As Node = parser.Parse()\n            Dim ctx As New EvalContext With {.Deg = deg, .Ans = ans}\n            Return CalcMath.Check(root.Eval(ctx))\n        End Function\n\n        Private Function FormatNumber(v As Double) As String\n            If v = 0.0 Then\n                Return \"0\"\n            End If\n            Return v.ToString(\"R\", CultureInfo.InvariantCulture)\n        End Function\n\n        Private Function TryParseNumber(s As String, ByRef value As Double) As Boolean\n            Return Double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, value)\n        End Function\n\n        Private Function RunStdin(deg As Boolean, ans As Double) As Integer\n            Dim line As String = Console.In.ReadLine()\n            While line IsNot Nothing\n                Dim trimmed As String = line.Trim()\n                If trimmed.Length = 0 Then\n                    Exit While\n                End If\n\n                If trimmed.StartsWith(\"#\", StringComparison.Ordinal) Then\n                    Dim parts As String() = trimmed.Split(New Char() {}, StringSplitOptions.RemoveEmptyEntries)\n                    If parts.Length > 0 Then\n                        Select Case parts(0)\n                            Case \"#deg\"\n                                deg = True\n                            Case \"#rad\"\n                                deg = False\n                            Case \"#ans\"\n                                Dim parsed As Double\n                                If parts.Length >= 2 AndAlso TryParseNumber(parts(1), parsed) Then\n                                    ans = parsed\n                                End If\n                        End Select\n                    End If\n                Else\n                    Try\n                        Dim result As Double = Evaluate(trimmed, deg, ans)\n                        Console.WriteLine(FormatNumber(result))\n                        ans = result\n                    Catch ex As CalcException\n                        Console.WriteLine(\"Error: \" & ex.Kind)\n                    End Try\n                End If\n\n                line = Console.In.ReadLine()\n            End While\n            Return 0\n        End Function\n\n        Public Function Main(args As String()) As Integer\n            Dim deg As Boolean = False\n            Dim ans As Double = 0.0\n            Dim expr As String = Nothing\n            Dim hasExpr As Boolean = False\n            Dim showHelp As Boolean = False\n\n            Dim i As Integer = 0\n            While i < args.Length\n                Dim a As String = args(i)\n                If a = \"--deg\" Then\n                    deg = True\n                ElseIf a = \"--rad\" Then\n                    deg = False\n                ElseIf a = \"--ans\" Then\n                    If i + 1 >= args.Length Then\n                        Console.Error.WriteLine(\"Error: syntax\")\n                        Return 1\n                    End If\n                    i += 1\n                    Dim parsed As Double\n                    If Not TryParseNumber(args(i), parsed) Then\n                        Console.Error.WriteLine(\"Error: syntax\")\n                        Return 1\n                    End If\n                    ans = parsed\n                ElseIf a = \"--help\" OrElse a = \"-h\" Then\n                    showHelp = True\n                Else\n                    If hasExpr Then\n                        Console.Error.WriteLine(\"Error: syntax\")\n                        Return 1\n                    End If\n                    expr = a\n                    hasExpr = True\n                End If\n                i += 1\n            End While\n\n            If showHelp AndAlso Not hasExpr Then\n                Console.WriteLine(\"Usage: calc [--deg] [--rad] [--ans N] [expr]\")\n                Return 0\n            End If\n\n            If Not hasExpr Then\n                Return RunStdin(deg, ans)\n            End If\n\n            Try\n                Dim result As Double = Evaluate(expr, deg, ans)\n                Console.WriteLine(FormatNumber(result))\n                Return 0\n            Catch ex As CalcException\n                Console.Error.WriteLine(\"Error: \" & ex.Kind)\n                Return 1\n            End Try\n        End Function\n\n    End Module\n\nEnd Namespace\n",
+    "notes": "",
+    "web": {
+      "browser": null,
+      "piston": null,
+      "tio": "vb",
+      "local": "vbnet"
+    },
+    "supported": [
+      "arithmetic",
+      "precedence",
+      "implicit",
+      "postfix",
+      "functions",
+      "trigonometry",
+      "constants",
+      "errors",
+      "ans"
+    ],
+    "runnable": true,
+    "command": "dotnet out/calc.dll",
     "reason": "",
     "passed": 186,
     "failed": 0,
