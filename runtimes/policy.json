@@ -10,6 +10,7 @@
   "env_allowlist": [
     "SystemRoot",
     "PATH",
+    "PATHEXT",
     "TEMP",
     "TMP",
     "HOME",

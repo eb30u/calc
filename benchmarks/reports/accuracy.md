@@ -2,7 +2,7 @@
 
 > **Development-mode results (indicative only).** This run used dev-mode sample counts and is **not an official record**. Rankings in dev mode are development indicators only. Only official-mode runs on documented, dedicated hardware may be cited as official results.
 
-Run `2026-12-29T10:49:29Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · workloads `workloads.v1` · git `4255de580729`
+Run `2026-12-29T14:06:20Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · workloads `workloads.v1` · git `4d80db85a71a`
 
 [Back to overview](../README.md) · [Methodology](../../docs/BENCHMARK_METHODOLOGY.md) · [Limitations](../../docs/LIMITATIONS.md) · [Security model](../../docs/SECURITY.md) · [Latest JSON](../results/latest.json) · [Correctness JSON](../results/correctness.json)
 
@@ -17,43 +17,53 @@ Run `2026-12-29T10:49:29Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · 
 
 | Rank | Language | Status | Workload outputs verified | Pass rate | Cold single | Warm single | Shared tests pass rate | Max abs error | Max rel error | Error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [C](languages/c.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 2 | [C#](languages/csharp.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 3 | [C++](languages/cpp.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 4 | [Clojure](languages/clojure.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 5 | [CoffeeScript](languages/coffeescript.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 6 | [D](languages/d.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 7 | [Dart](languages/dart.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
-| 8 | [Elixir](languages/elixir.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
-| 9 | [Erlang](languages/erlang.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 10 | [F#](languages/fsharp.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 11 | [Fortran](languages/fortran.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 12 | [Gleam](languages/gleam.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 13 | [Go](languages/go.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 14 | [Groovy](languages/groovy.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
-| 15 | [Java](languages/java.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
-| 16 | [JavaScript](languages/javascript.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 17 | [Julia](languages/julia.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 18 | [Kotlin](languages/kotlin.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
-| 19 | [Lua](languages/lua.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 4.54747350886e-13 | 8.67376193608e-15 |  |
-| 20 | [Nim](languages/nim.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
-| 21 | [Odin](languages/odin.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 22 | [Pascal](languages/pascal.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 23 | [Perl](languages/perl.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 24 | [PHP](languages/php.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 25 | [PowerShell](languages/powershell.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
-| 26 | [Prolog](languages/prolog.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 27 | [Python](languages/python.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 28 | [R](languages/r.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 29 | [Raku](languages/raku.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.70530256582e-13 | 9.02071241352e-15 |  |
-| 30 | [Ruby](languages/ruby.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 31 | [Rust](languages/rust.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 32 | [Scala](languages/scala.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
-| 33 | [TypeScript](languages/typescript.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 34 | [V](languages/v.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 35 | [VB.NET](languages/vbnet.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
-| 36 | [VBScript](languages/vbscript.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 4.54747350886e-13 | 8.67376193608e-15 |  |
-| 37 | [Zig](languages/zig.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 1 | [AutoHotkey](languages/autohotkey.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
+| 2 | [AutoIt](languages/autoit.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
+| 3 | [C](languages/c.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 4 | [C#](languages/csharp.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 5 | [C++](languages/cpp.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 6 | [Clojure](languages/clojure.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 7 | [CoffeeScript](languages/coffeescript.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 8 | [D](languages/d.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 9 | [Dart](languages/dart.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
+| 10 | [Elixir](languages/elixir.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
+| 11 | [Erlang](languages/erlang.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 12 | [F#](languages/fsharp.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 13 | [Fennel](languages/fennel.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
+| 14 | [Fortran](languages/fortran.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 15 | [FreeBASIC](languages/freebasic.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.13686837722e-13 | 9.02071241352e-15 |  |
+| 16 | [Gleam](languages/gleam.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 17 | [Go](languages/go.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 18 | [Groovy](languages/groovy.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
+| 19 | [Haxe](languages/haxe.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 20 | [J](languages/j.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 1.09289400395e-14 |  |
+| 21 | [Janet](languages/janet.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 22 | [Java](languages/java.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
+| 23 | [JavaScript](languages/javascript.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 24 | [JScript](languages/jscript.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
+| 25 | [Julia](languages/julia.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 26 | [Kotlin](languages/kotlin.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
+| 27 | [Lua](languages/lua.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 4.54747350886e-13 | 8.67376193608e-15 |  |
+| 28 | [Nim](languages/nim.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
+| 29 | [Odin](languages/odin.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 30 | [Pascal](languages/pascal.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 31 | [Perl](languages/perl.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 32 | [PHP](languages/php.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 33 | [PowerShell](languages/powershell.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
+| 34 | [Prolog](languages/prolog.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 35 | [Python](languages/python.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 36 | [R](languages/r.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 37 | [Raku](languages/raku.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.70530256582e-13 | 9.02071241352e-15 |  |
+| 38 | [Ruby](languages/ruby.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 39 | [Rust](languages/rust.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 40 | [Scala](languages/scala.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 9.02071241352e-15 |  |
+| 41 | [Tcl](languages/tcl.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 42 | [TypeScript](languages/typescript.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 43 | [V](languages/v.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 44 | [VB.NET](languages/vbnet.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
+| 45 | [VBScript](languages/vbscript.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 4.54747350886e-13 | 8.67376193608e-15 |  |
+| 46 | [Wren](languages/wren.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 3.72324393538e-12 | 4.51833692412e-14 |  |
+| 47 | [Zig](languages/zig.md) | passed | 1401/1401 | 100.0% | 1/1 | 5/5 | 100.0% | 1.42108547152e-13 | 2.11877655631e-15 |  |
 
 ## Languages not ranked (failed or unverified)
 
@@ -63,6 +73,20 @@ _No rows._
 
 | Language | Workload | Status | Verified | Total | Numeric cases | Error cases | Numeric compared | Max abs error | Max rel error | Mean abs error | Mean rel error | RMSE | Repeats |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [AutoHotkey](languages/autohotkey.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
+| [AutoHotkey](languages/autohotkey.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 9.27397306934e-16 | 9.05386876582e-16 | 3.600359728e-17 | 5.82065325547e-15 | 2/2 |
+| [AutoHotkey](languages/autohotkey.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 9.02071241352e-15 | 3.46331269784e-16 | 3.4563723678e-17 | 1.82917778399e-15 | 2/2 |
+| [AutoHotkey](languages/autohotkey.md) | nested_100 | passed | 100 | 100 | 100 | 0 | 100 | 1.42108547152e-13 | 7.1054273576e-16 | 4.02474928385e-15 | 5.72353968004e-17 | 1.82836070336e-14 | 2/2 |
+| [AutoHotkey](languages/autohotkey.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 2.22044604925e-16 | 2.44037225229e-16 | 4.72686978311e-17 | 1.12616061621e-15 | 2/2 |
+| [AutoHotkey](languages/autohotkey.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
+| [AutoHotkey](languages/autohotkey.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 2.17221393913e-16 | 2.01601559957e-16 | 7.68977776784e-16 | 2/2 |
+| [AutoIt](languages/autoit.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
+| [AutoIt](languages/autoit.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 9.27397306934e-16 | 9.15378883803e-16 | 3.8978741518e-17 | 5.8213414424e-15 | 2/2 |
+| [AutoIt](languages/autoit.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 9.02071241352e-15 | 3.44999002155e-16 | 3.91174571599e-17 | 1.65814868282e-15 | 2/2 |
+| [AutoIt](languages/autoit.md) | nested_100 | passed | 100 | 100 | 100 | 0 | 100 | 1.42108547152e-13 | 7.1054273576e-16 | 4.0225288378e-15 | 5.378687983e-17 | 1.8283600292e-14 | 2/2 |
+| [AutoIt](languages/autoit.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 2.22044604925e-16 | 2.44037225229e-16 | 4.72686978311e-17 | 1.12616061621e-15 | 2/2 |
+| [AutoIt](languages/autoit.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
+| [AutoIt](languages/autoit.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 2.92716559587e-16 | 2.08207352577e-16 | 8.53602906803e-16 | 2/2 |
 | [C#](languages/csharp.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
 | [C#](languages/csharp.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 2.56395024851e-16 | 8.99974539337e-16 | 2.60804441718e-17 | 5.82047342014e-15 | 2/2 |
 | [C#](languages/csharp.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 8.881784197e-16 | 3.59149141548e-16 | 2.50796703777e-17 | 1.88380298839e-15 | 2/2 |
@@ -133,6 +157,13 @@ _No rows._
 | [F#](languages/fsharp.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 2.22044604925e-16 | 2.48478117327e-16 | 5.07934362255e-17 | 1.12659833553e-15 | 2/2 |
 | [F#](languages/fsharp.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
 | [F#](languages/fsharp.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 2.8244699661e-16 | 1.82268748042e-16 | 8.4658423123e-16 | 2/2 |
+| [Fennel](languages/fennel.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
+| [Fennel](languages/fennel.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 9.27397306934e-16 | 9.00945984483e-16 | 3.41951706075e-17 | 5.82048384313e-15 | 2/2 |
+| [Fennel](languages/fennel.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 9.02071241352e-15 | 3.42223444593e-16 | 3.32761177513e-17 | 1.82829819561e-15 | 2/2 |
+| [Fennel](languages/fennel.md) | nested_100 | passed | 100 | 100 | 100 | 0 | 100 | 1.42108547152e-13 | 7.1054273576e-16 | 4.02474928385e-15 | 5.72353968004e-17 | 1.82836070336e-14 | 2/2 |
+| [Fennel](languages/fennel.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 2.22044604925e-16 | 2.44037225229e-16 | 4.72686978311e-17 | 1.12616061621e-15 | 2/2 |
+| [Fennel](languages/fennel.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
+| [Fennel](languages/fennel.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 2.1167027879e-16 | 1.971191946e-16 | 7.6825613277e-16 | 2/2 |
 | [Fortran](languages/fortran.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
 | [Fortran](languages/fortran.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 2.56395024851e-16 | 9.01084762361e-16 | 2.76505366305e-17 | 5.82048400857e-15 | 2/2 |
 | [Fortran](languages/fortran.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 8.881784197e-16 | 3.46964435764e-16 | 2.60109609582e-17 | 1.82938528417e-15 | 2/2 |
@@ -140,6 +171,13 @@ _No rows._
 | [Fortran](languages/fortran.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 2.22044604925e-16 | 2.44037103893e-16 | 4.72685764951e-17 | 1.12616060521e-15 | 2/2 |
 | [Fortran](languages/fortran.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
 | [Fortran](languages/fortran.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 2.13057653117e-16 | 1.82844385289e-16 | 7.68692078168e-16 | 2/2 |
+| [FreeBASIC](languages/freebasic.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
+| [FreeBASIC](languages/freebasic.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 6.955479802e-16 | 5.38180611187e-16 | 5.98654003165e-17 | 1.59116931883e-15 | 2/2 |
+| [FreeBASIC](languages/freebasic.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 1.42108547152e-14 | 9.02071241352e-15 | 4.85164650925e-16 | 6.10206477034e-17 | 1.58839155077e-15 | 2/2 |
+| [FreeBASIC](languages/freebasic.md) | nested_100 | passed | 100 | 100 | 100 | 0 | 100 | 1.13686837722e-13 | 8.28966525053e-16 | 4.89547638538e-15 | 1.11237592176e-16 | 2.01971967413e-14 | 2/2 |
+| [FreeBASIC](languages/freebasic.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 3.88578058619e-16 | 2.09065078617e-16 | 6.85979449328e-17 | 1.01289472391e-15 | 2/2 |
+| [FreeBASIC](languages/freebasic.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
+| [FreeBASIC](languages/freebasic.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 4.30314421249e-16 | 2.27178293534e-16 | 1.22818076074e-15 | 2/2 |
 | [Gleam](languages/gleam.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
 | [Gleam](languages/gleam.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 2.56395024851e-16 | 9.01084762361e-16 | 2.76505366305e-17 | 5.82048400857e-15 | 2/2 |
 | [Gleam](languages/gleam.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 8.881784197e-16 | 3.54652738299e-16 | 2.48920047206e-17 | 1.88916643792e-15 | 2/2 |
@@ -161,6 +199,27 @@ _No rows._
 | [Groovy](languages/groovy.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 2.22044604925e-16 | 2.44037225229e-16 | 4.72686978311e-17 | 1.12616061621e-15 | 2/2 |
 | [Groovy](languages/groovy.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
 | [Groovy](languages/groovy.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 2.13890724839e-16 | 2.01080295345e-16 | 7.7129848124e-16 | 2/2 |
+| [Haxe](languages/haxe.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
+| [Haxe](languages/haxe.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 2.56395024851e-16 | 9.01084762361e-16 | 2.76505366305e-17 | 5.82048400857e-15 | 2/2 |
+| [Haxe](languages/haxe.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 8.881784197e-16 | 3.54652738299e-16 | 2.48920047206e-17 | 1.88916643792e-15 | 2/2 |
+| [Haxe](languages/haxe.md) | nested_100 | passed | 100 | 100 | 100 | 0 | 100 | 1.42108547152e-13 | 7.1054273576e-16 | 4.02474928385e-15 | 5.72353968004e-17 | 1.82836070336e-14 | 2/2 |
+| [Haxe](languages/haxe.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 2.22044604925e-16 | 2.44037225229e-16 | 4.72686978311e-17 | 1.12616061621e-15 | 2/2 |
+| [Haxe](languages/haxe.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
+| [Haxe](languages/haxe.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 2.8383477539e-16 | 1.86323594215e-16 | 8.46661575721e-16 | 2/2 |
+| [J](languages/j.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
+| [J](languages/j.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 3.84592537277e-16 | 1.77372005972e-15 | 4.19144804024e-17 | 7.6240662199e-15 | 2/2 |
+| [J](languages/j.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 5.68434188608e-14 | 1.09289400395e-14 | 1.45540764219e-15 | 4.56500777589e-17 | 7.64804632999e-15 | 2/2 |
+| [J](languages/j.md) | nested_100 | passed | 100 | 100 | 100 | 0 | 100 | 1.42108547152e-13 | 7.1054273576e-16 | 4.02587685411e-15 | 5.92743300925e-17 | 1.82836104052e-14 | 2/2 |
+| [J](languages/j.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 2.22044604925e-16 | 2.52919009426e-16 | 4.86398644895e-17 | 1.12812901571e-15 | 2/2 |
+| [J](languages/j.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
+| [J](languages/j.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 2.63850760947e-16 | 1.95602210281e-16 | 8.68490588275e-16 | 2/2 |
+| [Janet](languages/janet.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
+| [Janet](languages/janet.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 2.56395024851e-16 | 8.99974539337e-16 | 2.60804441718e-17 | 5.82047342014e-15 | 2/2 |
+| [Janet](languages/janet.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 8.881784197e-16 | 3.43161929994e-16 | 2.47798069258e-17 | 1.82855403631e-15 | 2/2 |
+| [Janet](languages/janet.md) | nested_100 | passed | 100 | 100 | 100 | 0 | 100 | 1.42108547152e-13 | 7.1054273576e-16 | 4.02474928385e-15 | 5.72353968004e-17 | 1.82836070336e-14 | 2/2 |
+| [Janet](languages/janet.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 2.22044604925e-16 | 2.48478117327e-16 | 5.07934362255e-17 | 1.12659833553e-15 | 2/2 |
+| [Janet](languages/janet.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
+| [Janet](languages/janet.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 2.11392723034e-16 | 1.77322268268e-16 | 7.68431594699e-16 | 2/2 |
 | [Java](languages/java.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
 | [Java](languages/java.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 9.27397306934e-16 | 9.02056207508e-16 | 3.57652630662e-17 | 5.82049443155e-15 | 2/2 |
 | [Java](languages/java.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 9.02071241352e-15 | 3.42001399988e-16 | 3.37492013853e-17 | 1.82813638616e-15 | 2/2 |
@@ -175,6 +234,13 @@ _No rows._
 | [JavaScript](languages/javascript.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 2.22044604925e-16 | 2.44037225229e-16 | 4.72686978311e-17 | 1.12616061621e-15 | 2/2 |
 | [JavaScript](languages/javascript.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
 | [JavaScript](languages/javascript.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 2.8383477539e-16 | 1.86323594215e-16 | 8.46661575721e-16 | 2/2 |
+| [JScript](languages/jscript.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
+| [JScript](languages/jscript.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 9.27397306934e-16 | 9.06497099606e-16 | 3.73108240091e-17 | 5.82066384358e-15 | 2/2 |
+| [JScript](languages/jscript.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 9.02071241352e-15 | 3.68813286033e-16 | 3.86483610564e-17 | 1.88508287042e-15 | 2/2 |
+| [JScript](languages/jscript.md) | nested_100 | passed | 100 | 100 | 100 | 0 | 100 | 1.42108547152e-13 | 7.1054273576e-16 | 4.02474928385e-15 | 5.72353968004e-17 | 1.82836070336e-14 | 2/2 |
+| [JScript](languages/jscript.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 2.22044604925e-16 | 2.44037225229e-16 | 4.72686978311e-17 | 1.12616061621e-15 | 2/2 |
+| [JScript](languages/jscript.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
+| [JScript](languages/jscript.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 2.93132893222e-16 | 1.94367359444e-16 | 8.5132218927e-16 | 2/2 |
 | [Julia](languages/julia.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
 | [Julia](languages/julia.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 2.56395024851e-16 | 9.01084762361e-16 | 2.76505366305e-17 | 5.82048400857e-15 | 2/2 |
 | [Julia](languages/julia.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 8.881784197e-16 | 3.37527548144e-16 | 2.48677964544e-17 | 1.82704072821e-15 | 2/2 |
@@ -287,6 +353,13 @@ _No rows._
 | [Scala](languages/scala.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 2.22044604925e-16 | 2.44037225229e-16 | 4.72686978311e-17 | 1.12616061621e-15 | 2/2 |
 | [Scala](languages/scala.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
 | [Scala](languages/scala.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 2.16111170888e-16 | 2.02237461222e-16 | 7.71618030653e-16 | 2/2 |
+| [Tcl](languages/tcl.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
+| [Tcl](languages/tcl.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 2.56395024851e-16 | 8.99974539337e-16 | 2.60804441718e-17 | 5.82047342014e-15 | 2/2 |
+| [Tcl](languages/tcl.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 8.881784197e-16 | 3.59149141548e-16 | 2.50796703777e-17 | 1.88380298839e-15 | 2/2 |
+| [Tcl](languages/tcl.md) | nested_100 | passed | 100 | 100 | 100 | 0 | 100 | 1.42108547152e-13 | 7.1054273576e-16 | 4.02474928385e-15 | 5.72353968004e-17 | 1.82836070336e-14 | 2/2 |
+| [Tcl](languages/tcl.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 7.1054273576e-15 | 2.22044604925e-16 | 2.48478117327e-16 | 5.07934362255e-17 | 1.12659833553e-15 | 2/2 |
+| [Tcl](languages/tcl.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
+| [Tcl](languages/tcl.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 7.1054273576e-15 | 2.11877655631e-15 | 2.8244699661e-16 | 1.82268748042e-16 | 8.4658423123e-16 | 2/2 |
 | [TypeScript](languages/typescript.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
 | [TypeScript](languages/typescript.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 2.56395024851e-16 | 9.01084762361e-16 | 2.76505366305e-17 | 5.82048400857e-15 | 2/2 |
 | [TypeScript](languages/typescript.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 8.881784197e-16 | 3.54652738299e-16 | 2.48920047206e-17 | 1.88916643792e-15 | 2/2 |
@@ -315,6 +388,13 @@ _No rows._
 | [VBScript](languages/vbscript.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 4.88498130835e-15 | 3.4542034091e-15 | 8.30234982231e-16 | 4.96617784809e-16 | 1.73777982542e-15 | 2/2 |
 | [VBScript](languages/vbscript.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
 | [VBScript](languages/vbscript.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 4.26325641456e-14 | 2.41194357536e-15 | 2.32074708088e-15 | 6.94764616682e-16 | 6.68572948457e-15 | 2/2 |
+| [Wren](languages/wren.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
+| [Wren](languages/wren.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 3.72324393538e-12 | 4.23272269133e-14 | 7.50895179369e-14 | 3.76305366286e-15 | 3.88671018391e-13 | 2/2 |
+| [Wren](languages/wren.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.70006239589e-12 | 4.51833692412e-14 | 3.63743972171e-14 | 3.64345046273e-15 | 1.26743735562e-13 | 2/2 |
+| [Wren](languages/wren.md) | nested_100 | passed | 100 | 100 | 100 | 0 | 100 | 2.45847786573e-12 | 3.28480412269e-14 | 6.01273544842e-14 | 5.55049167116e-15 | 2.65595741973e-13 | 2/2 |
+| [Wren](languages/wren.md) | precision_50 | passed | 50 | 50 | 50 | 0 | 50 | 4.52970994047e-14 | 2.13246672862e-14 | 4.47287672603e-15 | 2.92473453873e-15 | 1.04889883446e-14 | 2/2 |
+| [Wren](languages/wren.md) | single | passed | 1 | 1 | 1 | 0 | 1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2/2 |
+| [Wren](languages/wren.md) | trig_100 | passed | 100 | 100 | 100 | 0 | 100 | 4.77839989799e-13 | 3.89541340588e-14 | 1.4381516131e-14 | 5.09034289944e-15 | 5.28611303653e-14 | 2/2 |
 | [Zig](languages/zig.md) | errors_50 | passed | 50 | 50 | 0 | 50 | 0 | — | — | — | — | — | 2/2 |
 | [Zig](languages/zig.md) | mixed_100 | passed | 100 | 100 | 100 | 0 | 100 | 5.68434188608e-14 | 2.56395024851e-16 | 9.01084762361e-16 | 2.76505366305e-17 | 5.82048400857e-15 | 2/2 |
 | [Zig](languages/zig.md) | mixed_1000 | passed | 1000 | 1000 | 1000 | 0 | 1000 | 2.84217094304e-14 | 8.881784197e-16 | 3.37055703358e-16 | 2.40854675936e-17 | 1.83390179695e-15 | 2/2 |
@@ -327,6 +407,8 @@ _No rows._
 
 | Language | Status | Passed / total | Pass rate | Failed | Skipped | Timeouts |
 | --- | --- | --- | --- | --- | --- | --- |
+| [AutoHotkey](languages/autohotkey.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
+| [AutoIt](languages/autoit.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [C](languages/c.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [C#](languages/csharp.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [C++](languages/cpp.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
@@ -337,12 +419,18 @@ _No rows._
 | [Elixir](languages/elixir.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [Erlang](languages/erlang.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [F#](languages/fsharp.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
+| [Fennel](languages/fennel.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [Fortran](languages/fortran.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
+| [FreeBASIC](languages/freebasic.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [Gleam](languages/gleam.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [Go](languages/go.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [Groovy](languages/groovy.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
+| [Haxe](languages/haxe.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
+| [J](languages/j.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
+| [Janet](languages/janet.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [Java](languages/java.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [JavaScript](languages/javascript.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
+| [JScript](languages/jscript.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [Julia](languages/julia.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [Kotlin](languages/kotlin.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [Lua](languages/lua.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
@@ -359,10 +447,12 @@ _No rows._
 | [Ruby](languages/ruby.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [Rust](languages/rust.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [Scala](languages/scala.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
+| [Tcl](languages/tcl.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [TypeScript](languages/typescript.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [V](languages/v.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [VB.NET](languages/vbnet.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [VBScript](languages/vbscript.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
+| [Wren](languages/wren.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 | [Zig](languages/zig.md) | passed | 186/186 | 100.0% | 0 | 0 | 0 |
 
 ## Notes

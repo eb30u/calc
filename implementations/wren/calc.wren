@@ -483,8 +483,10 @@ class Calculator {
   }
 
   static evaluate(expression, ans, deg) {
-    var parser = Parser.new(Lexer.tokenize(expression), ans, deg)
-    var fiber = Fiber.new { parser.parse() }
+    var fiber = Fiber.new {
+      var parser = Parser.new(Lexer.tokenize(expression), ans, deg)
+      return parser.parse()
+    }
     var value = fiber.try()
 
     if (fiber.error != null) {

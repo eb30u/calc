@@ -2,7 +2,7 @@
 
 > **Development-mode results (indicative only).** This run used dev-mode sample counts and is **not an official record**. Rankings in dev mode are development indicators only. Only official-mode runs on documented, dedicated hardware may be cited as official results.
 
-Run `2026-12-29T10:49:29Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · workloads `workloads.v1` · git `4255de580729`
+Run `2026-12-29T14:06:20Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · workloads `workloads.v1` · git `4d80db85a71a`
 
 ## Overview
 
@@ -49,9 +49,9 @@ Every timing is an end-to-end subprocess measurement. Unavailable metrics are sh
 | CPU frequency min (MHz) | — |
 | CPU frequency max (MHz) | 2200.0 |
 | Total RAM (GB) | 15.8 |
-| Available RAM (GB) | 3.84 |
-| Swap total / used (GB) | 24.0 / 4.93 |
-| Disk free / total (GB) | 7.47 / 400.28 (C:\) |
+| Available RAM (GB) | 6.43 |
+| Swap total / used (GB) | 24.0 / 6.32 |
+| Disk free / total (GB) | 6.96 / 400.28 (C:\) |
 | Locale | Persian_Iran.1252 |
 | Timezone | Iran Standard Time |
 | perf_counter resolution (ns) | 100.0 |
@@ -66,7 +66,7 @@ Every timing is an end-to-end subprocess measurement. Unavailable metrics are sh
 
 | Field | Value |
 | --- | --- |
-| Timestamp (UTC) | 2026-12-29T10:49:29Z |
+| Timestamp (UTC) | 2026-12-29T14:06:20Z |
 | Mode | dev |
 | Engine version | 1.1.0 |
 | Schema version | 1.0.0 |
@@ -74,7 +74,7 @@ Every timing is an end-to-end subprocess measurement. Unavailable metrics are sh
 | Workload manifest version | workloads.v1 |
 | Workload manifest SHA-256 | c212765f53ab04f5ff6f96468bba0fb3dc69deaec52ffbae6825cc90d0e416a5 |
 | Workload checksums recorded | 7 file(s) |
-| Git commit | 4255de580729f45a56039e776315b20923d5250e |
+| Git commit | 4d80db85a71ac2cfede7ce4966b8089da8a147f5 |
 | Git branch | main |
 | Quick mode | False |
 | Warm samples requested (per expression) | 5 |
@@ -101,43 +101,53 @@ Every timing is an end-to-end subprocess measurement. Unavailable metrics are sh
 
 | Language | Status | Cold startup (ms) | Warm e2e p50 (ms) | Warm 95% CI (ms) | CPU time (ms) | Batch throughput (expr/s) | Peak RAM (MB) | Source LOC | Tests pass rate | Coverage |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [C](reports/languages/c.md) | `passed` | 57.88 | 23.19 | 21.92 – 24.76 | — | 18,633.0 | 3.8 | 578 | 100.0% | 100.0% |
-| [C#](reports/languages/csharp.md) | `passed` | 61.08 | 59.97 | 57.21 – 61.91 | 31.25 | 15,515.4 | 18.7 | 629 | 100.0% | 100.0% |
-| [C++](reports/languages/cpp.md) | `passed` | 163.6 | 25.85 | 21.97 – 28.79 | — | 17,984.2 | 4.7 | 543 | 100.0% | 100.0% |
-| [Clojure](reports/languages/clojure.md) | `passed` | 69.48 | 36.83 | 26.48 – 63.33 | 15.62 | 16,559.7 | 33.6 | 367 | 100.0% | 100.0% |
-| [CoffeeScript](reports/languages/coffeescript.md) | `passed` | 71.36 | 66.14 | 57.41 – 71.56 | 31.25 | 12,448.9 | 46.7 | 356 | 100.0% | 100.0% |
-| [D](reports/languages/d.md) | `passed` | 1,432.6 | 44.07 | 31.22 – 64.74 | 15.62 | 10,123.5 | 8.5 | 609 | 100.0% | 100.0% |
-| [Dart](reports/languages/dart.md) | `passed` | 938.2 | 26.59 | 20.48 – 40.11 | 23.44 | 18,402.0 | 15.8 | 559 | 100.0% | 100.0% |
-| [Elixir](reports/languages/elixir.md) | `passed` | 1,615.4 | 694.0 | 635.2 – 731.6 | 2,625.0 | 1,528.8 | 107.4 | 554 | 100.0% | 100.0% |
-| [Erlang](reports/languages/erlang.md) | `passed` | 436.9 | 383.9 | 366.1 – 396.3 | 1,718.8 | 2,520.2 | 76.2 | 561 | 100.0% | 100.0% |
-| [F#](reports/languages/fsharp.md) | `passed` | 79.68 | 72.26 | 69.87 – 77.35 | 46.88 | 14,120.9 | 20.1 | 443 | 100.0% | 100.0% |
-| [Fortran](reports/languages/fortran.md) | `passed` | 333.2 | 26.91 | 20.91 – 34.40 | — | 8,492.3 | 5.4 | 827 | 100.0% | 100.0% |
-| [Gleam](reports/languages/gleam.md) | `passed` | 106.7 | 78.23 | 73.41 – 90.50 | 62.50 | 7,593.7 | 60.8 | 948 | 100.0% | 100.0% |
-| [Go](reports/languages/go.md) | `passed` | 163.0 | 24.96 | 23.90 – 26.23 | — | 17,702.2 | 6.3 | 570 | 100.0% | 100.0% |
-| [Groovy](reports/languages/groovy.md) | `passed` | 2,048.7 | 1,933.2 | 1,861.5 – 1,966.4 | 7,234.4 | 355.69 | 399.5 | 616 | 100.0% | 100.0% |
-| [Java](reports/languages/java.md) | `passed` | 55.13 | 76.78 | 69.81 – 83.91 | 31.25 | 8,461.8 | 45.7 | 511 | 100.0% | 100.0% |
-| [JavaScript](reports/languages/javascript.md) | `passed` | 48.96 | 48.52 | 33.49 – 64.07 | 15.62 | 16,336.3 | 46.9 | 442 | 100.0% | 100.0% |
-| [Julia](reports/languages/julia.md) | `passed` | 863.8 | 669.0 | 660.7 – 677.5 | 625.0 | 1,383.1 | 200.6 | 456 | 100.0% | 100.0% |
-| [Kotlin](reports/languages/kotlin.md) | `passed` | 105.8 | 91.34 | 75.08 – 114.5 | 93.75 | 6,057.7 | 56.6 | 393 | 100.0% | 100.0% |
-| [Lua](reports/languages/lua.md) | `passed` | 32.39 | 32.76 | 30.73 – 37.13 | — | 22,195.9 | 4.4 | 729 | 100.0% | 100.0% |
-| [Nim](reports/languages/nim.md) | `passed` | 103.3 | 28.34 | 24.87 – 31.10 | — | 19,494.6 | 4.2 | 431 | 100.0% | 100.0% |
-| [Odin](reports/languages/odin.md) | `passed` | 107.8 | 21.58 | 18.44 – 25.84 | — | 16,427.8 | 3.9 | 689 | 100.0% | 100.0% |
-| [Pascal](reports/languages/pascal.md) | `passed` | 111.2 | 25.47 | 18.12 – 36.04 | 0.000 | 18,100.3 | 6.8 | 820 | 100.0% | 100.0% |
-| [Perl](reports/languages/perl.md) | `passed` | 66.67 | 36.03 | 34.52 – 39.26 | 15.62 | 12,554.0 | 11.1 | 442 | 100.0% | 100.0% |
-| [PHP](reports/languages/php.md) | `passed` | 81.00 | 45.51 | 38.24 – 51.26 | 15.62 | 13,003.5 | 16.2 | 560 | 100.0% | 100.0% |
-| [PowerShell](reports/languages/powershell.md) | `passed` | 301.4 | 271.5 | 267.4 – 280.4 | 312.5 | 778.12 | 152.7 | 549 | 100.0% | 100.0% |
-| [Prolog](reports/languages/prolog.md) | `passed` | 103.5 | 78.94 | 75.04 – 81.81 | 46.88 | 7,602.9 | 15.8 | 478 | 100.0% | 100.0% |
-| [Python](reports/languages/python.md) | `passed` | 67.97 | 50.75 | 48.22 – 54.23 | 15.62 | 12,044.0 | 21.7 | 386 | 100.0% | 100.0% |
-| [R](reports/languages/r.md) | `passed` | 274.2 | 255.7 | 245.1 – 271.8 | 156.2 | 1,999.4 | 94.3 | 383 | 100.0% | 100.0% |
-| [Raku](reports/languages/raku.md) | `passed` | 887.0 | 865.5 | 855.0 – 882.3 | 1,250.0 | 391.21 | 217.3 | 510 | 100.0% | 100.0% |
-| [Ruby](reports/languages/ruby.md) | `passed` | 172.6 | 162.9 | 157.1 – 175.7 | 140.6 | 5,131.3 | 18.8 | 413 | 100.0% | 100.0% |
-| [Rust](reports/languages/rust.md) | `passed` | 102.5 | 24.05 | 10.63 – 37.05 | 0.000 | 17,288.3 | 3.9 | 598 | 100.0% | 100.0% |
-| [Scala](reports/languages/scala.md) | `passed` | 172.0 | 172.9 | 154.8 – 179.3 | 187.5 | 4,163.6 | 62.8 | 357 | 100.0% | 100.0% |
-| [TypeScript](reports/languages/typescript.md) | `passed` | 99.15 | 71.40 | 61.94 – 102.4 | 46.88 | 8,908.7 | 64.3 | 518 | 100.0% | 100.0% |
-| [V](reports/languages/v.md) | `passed` | 183.1 | 29.66 | 26.46 – 30.64 | — | 11,776.9 | 6.1 | 565 | 100.0% | 100.0% |
-| [VB.NET](reports/languages/vbnet.md) | `passed` | 50.51 | 57.71 | 54.93 – 64.65 | 15.62 | 11,979.3 | 21.1 | 636 | 100.0% | 100.0% |
-| [VBScript](reports/languages/vbscript.md) | `passed` | 44.06 | 44.35 | 37.69 – 50.31 | 15.62 | 10,830.5 | 13.8 | 969 | 100.0% | 100.0% |
-| [Zig](reports/languages/zig.md) | `passed` | 94.51 | 26.53 | 13.42 – 31.30 | — | 17,315.8 | 3.5 | 515 | 100.0% | 100.0% |
+| [AutoHotkey](reports/languages/autohotkey.md) | `passed` | 137.8 | 117.0 | 103.2 – 122.6 | 62.50 | 3,312.9 | 14.4 | 719 | 100.0% | 100.0% |
+| [AutoIt](reports/languages/autoit.md) | `passed` | 45.24 | 45.28 | 35.19 – 64.20 | 15.62 | 4,528.7 | 12.9 | 636 | 100.0% | 100.0% |
+| [C](reports/languages/c.md) | `passed` | 79.72 | 24.81 | 23.61 – 25.86 | — | 16,180.6 | 3.8 | 578 | 100.0% | 100.0% |
+| [C#](reports/languages/csharp.md) | `passed` | 63.14 | 57.92 | 56.61 – 61.38 | 15.62 | 13,577.1 | 19.4 | 629 | 100.0% | 100.0% |
+| [C++](reports/languages/cpp.md) | `passed` | 57.17 | 25.08 | 21.23 – 30.34 | 0.000 | 19,966.4 | 4.7 | 543 | 100.0% | 100.0% |
+| [Clojure](reports/languages/clojure.md) | `passed` | 50.16 | 35.47 | 34.87 – 36.01 | — | 13,373.7 | 29.2 | 367 | 100.0% | 100.0% |
+| [CoffeeScript](reports/languages/coffeescript.md) | `passed` | 39.24 | 50.39 | 38.28 – 65.33 | 15.62 | 13,690.1 | 44.8 | 356 | 100.0% | 100.0% |
+| [D](reports/languages/d.md) | `passed` | 1,322.9 | 24.89 | 20.61 – 29.86 | — | 16,858.6 | 8.5 | 609 | 100.0% | 100.0% |
+| [Dart](reports/languages/dart.md) | `passed` | 878.7 | 24.30 | 20.02 – 32.10 | 15.62 | 13,898.1 | 14.9 | 559 | 100.0% | 100.0% |
+| [Elixir](reports/languages/elixir.md) | `passed` | 599.3 | 591.1 | 564.6 – 612.2 | 3,468.8 | 1,564.7 | 107.5 | 554 | 100.0% | 100.0% |
+| [Erlang](reports/languages/erlang.md) | `passed` | 389.3 | 359.7 | 349.8 – 374.9 | 1,562.5 | 2,527.8 | 76.2 | 561 | 100.0% | 100.0% |
+| [F#](reports/languages/fsharp.md) | `passed` | 121.4 | 67.17 | 60.60 – 70.85 | 46.88 | 16,373.1 | 18.8 | 443 | 100.0% | 100.0% |
+| [Fennel](reports/languages/fennel.md) | `passed` | 24.94 | 30.98 | 28.38 – 33.12 | — | 15,341.8 | 4.3 | 7,611 | 100.0% | 100.0% |
+| [Fortran](reports/languages/fortran.md) | `passed` | 79.54 | 24.01 | 22.18 – 26.03 | — | 10,126.5 | 5.9 | 827 | 100.0% | 100.0% |
+| [FreeBASIC](reports/languages/freebasic.md) | `passed` | 76.38 | 24.83 | 21.21 – 29.31 | — | 18,720.6 | 3.8 | 807 | 100.0% | 100.0% |
+| [Gleam](reports/languages/gleam.md) | `passed` | 87.30 | 78.25 | 74.86 – 82.47 | 62.50 | 8,026.3 | 60.5 | 948 | 100.0% | 100.0% |
+| [Go](reports/languages/go.md) | `passed` | 32.10 | 23.74 | 20.64 – 24.90 | — | 19,190.7 | 6.3 | 570 | 100.0% | 100.0% |
+| [Groovy](reports/languages/groovy.md) | `passed` | 1,915.6 | 1,863.6 | 1,844.5 – 1,898.0 | 6,843.8 | 352.92 | 458.0 | 616 | 100.0% | 100.0% |
+| [Haxe](reports/languages/haxe.md) | `passed` | 56.71 | 55.29 | 45.25 – 62.45 | 0.000 | 12,976.4 | 45.0 | 586 | 100.0% | 100.0% |
+| [J](reports/languages/j.md) | `passed` | 52.39 | 64.51 | 56.08 – 71.72 | 15.62 | 9,733.3 | 76.4 | 657 | 100.0% | 100.0% |
+| [Janet](reports/languages/janet.md) | `passed` | 33.40 | 24.26 | 19.05 – 34.31 | — | 16,132.4 | 9.4 | 411 | 100.0% | 100.0% |
+| [Java](reports/languages/java.md) | `passed` | 70.76 | 80.18 | 71.44 – 83.94 | 31.25 | 8,198.5 | 42.1 | 511 | 100.0% | 100.0% |
+| [JavaScript](reports/languages/javascript.md) | `passed` | 40.28 | 41.51 | 35.56 – 56.40 | 15.62 | 14,087.6 | 44.7 | 442 | 100.0% | 100.0% |
+| [JScript](reports/languages/jscript.md) | `passed` | 49.33 | 38.19 | 30.66 – 51.74 | 15.62 | 11,617.8 | 17.0 | 641 | 100.0% | 100.0% |
+| [Julia](reports/languages/julia.md) | `passed` | 662.8 | 658.9 | 652.0 – 671.3 | 609.4 | 1,437.0 | 201.1 | 456 | 100.0% | 100.0% |
+| [Kotlin](reports/languages/kotlin.md) | `passed` | 117.6 | 101.7 | 87.57 – 113.5 | 109.4 | 6,691.9 | 57.7 | 393 | 100.0% | 100.0% |
+| [Lua](reports/languages/lua.md) | `passed` | 27.22 | 29.85 | 28.78 – 31.54 | — | 17,708.5 | 4.3 | 729 | 100.0% | 100.0% |
+| [Nim](reports/languages/nim.md) | `passed` | 95.41 | 24.63 | 21.19 – 31.52 | 0.000 | 19,619.7 | 4.2 | 431 | 100.0% | 100.0% |
+| [Odin](reports/languages/odin.md) | `passed` | 78.11 | 24.15 | 22.04 – 27.83 | — | 17,547.8 | 3.9 | 689 | 100.0% | 100.0% |
+| [Pascal](reports/languages/pascal.md) | `passed` | 99.83 | 23.23 | 22.35 – 24.28 | — | 20,176.4 | 6.8 | 820 | 100.0% | 100.0% |
+| [Perl](reports/languages/perl.md) | `passed` | 39.94 | 35.01 | 31.56 – 41.57 | 15.62 | 11,976.4 | 11.0 | 442 | 100.0% | 100.0% |
+| [PHP](reports/languages/php.md) | `passed` | 58.75 | 38.17 | 32.37 – 50.53 | 15.62 | 12,817.1 | 16.2 | 560 | 100.0% | 100.0% |
+| [PowerShell](reports/languages/powershell.md) | `passed` | 271.2 | 256.1 | 250.8 – 264.8 | 296.9 | 790.57 | 174.3 | 549 | 100.0% | 100.0% |
+| [Prolog](reports/languages/prolog.md) | `passed` | 74.62 | 69.63 | 61.50 – 86.76 | 46.88 | 7,946.9 | 16.9 | 478 | 100.0% | 100.0% |
+| [Python](reports/languages/python.md) | `passed` | 49.75 | 46.46 | 44.53 – 50.90 | 31.25 | 13,446.7 | 21.7 | 386 | 100.0% | 100.0% |
+| [R](reports/languages/r.md) | `passed` | 270.0 | 253.3 | 249.8 – 255.4 | 203.1 | 2,039.5 | 93.4 | 383 | 100.0% | 100.0% |
+| [Raku](reports/languages/raku.md) | `passed` | 848.7 | 842.4 | 828.8 – 860.2 | 1,203.1 | 485.41 | 217.1 | 510 | 100.0% | 100.0% |
+| [Ruby](reports/languages/ruby.md) | `passed` | 188.9 | 169.9 | 156.9 – 177.6 | 140.6 | 5,216.0 | 18.7 | 413 | 100.0% | 100.0% |
+| [Rust](reports/languages/rust.md) | `passed` | 100.6 | 23.91 | 22.83 – 24.51 | — | 19,629.0 | 4.0 | 598 | 100.0% | 100.0% |
+| [Scala](reports/languages/scala.md) | `passed` | 183.5 | 171.5 | 166.6 – 173.5 | 203.1 | 4,506.0 | 57.5 | 357 | 100.0% | 100.0% |
+| [Tcl](reports/languages/tcl.md) | `passed` | 33.08 | 31.61 | 27.99 – 38.05 | 15.62 | 15,402.1 | 10.0 | 497 | 100.0% | 100.0% |
+| [TypeScript](reports/languages/typescript.md) | `passed` | 69.96 | 75.33 | 65.04 – 87.64 | 46.88 | 9,497.0 | 62.2 | 518 | 100.0% | 100.0% |
+| [V](reports/languages/v.md) | `passed` | 116.8 | 19.81 | 18.76 – 21.98 | — | 19,728.1 | 6.1 | 565 | 100.0% | 100.0% |
+| [VB.NET](reports/languages/vbnet.md) | `passed` | 55.67 | 52.86 | 49.11 – 58.38 | 15.62 | 12,316.9 | 22.3 | 636 | 100.0% | 100.0% |
+| [VBScript](reports/languages/vbscript.md) | `passed` | 36.12 | 42.45 | 35.41 – 54.60 | 15.62 | 11,124.0 | 13.8 | 969 | 100.0% | 100.0% |
+| [Wren](reports/languages/wren.md) | `passed` | 807.4 | 769.2 | 762.3 – 774.8 | 953.1 | 1,156.0 | 98.4 | 686 | 100.0% | 100.0% |
+| [Zig](reports/languages/zig.md) | `passed` | 74.98 | 25.08 | 6.63 – 63.76 | — | 19,386.2 | 3.5 | 515 | 100.0% | 100.0% |
 
 `—` means unavailable or not passed; check the per-language report for the status and reason. Warm p50 is over `samples_requested` separate process launches; CPU time is the p50 of warm single-expression process-tree CPU samples (lower bound); batch throughput is the p50 across `repeats_requested` sequential verified repeats (see environment rows above). Tests pass rate prefers `benchmarks/results/correctness.json` and falls back to the benchmark run snapshot. Coverage comes from the manifest `supported` categories (or correctness data as fallback).
 
@@ -154,6 +164,8 @@ Every timing is an end-to-end subprocess measurement. Unavailable metrics are sh
 
 | Language | Status | Implementation version | Error |
 | --- | --- | --- | --- |
+| [AutoHotkey](reports/languages/autohotkey.md) | `passed` | 1.0.0 |  |
+| [AutoIt](reports/languages/autoit.md) | `passed` | 1.0.0 |  |
 | [C](reports/languages/c.md) | `passed` | 1.0.0 |  |
 | [C#](reports/languages/csharp.md) | `passed` | 1.0.0 |  |
 | [C++](reports/languages/cpp.md) | `passed` | 1.0.0 |  |
@@ -164,12 +176,18 @@ Every timing is an end-to-end subprocess measurement. Unavailable metrics are sh
 | [Elixir](reports/languages/elixir.md) | `passed` | 1.0.0 |  |
 | [Erlang](reports/languages/erlang.md) | `passed` | 1.0.0 |  |
 | [F#](reports/languages/fsharp.md) | `passed` | 1.0.0 |  |
+| [Fennel](reports/languages/fennel.md) | `passed` | 1.0.0 |  |
 | [Fortran](reports/languages/fortran.md) | `passed` | 1.0.0 |  |
+| [FreeBASIC](reports/languages/freebasic.md) | `passed` | 1.0.0 |  |
 | [Gleam](reports/languages/gleam.md) | `passed` | 1.0.0 |  |
 | [Go](reports/languages/go.md) | `passed` | 1.0.0 |  |
 | [Groovy](reports/languages/groovy.md) | `passed` | 1.0.0 |  |
+| [Haxe](reports/languages/haxe.md) | `passed` | 1.0.0 |  |
+| [J](reports/languages/j.md) | `passed` | 1.0.0 |  |
+| [Janet](reports/languages/janet.md) | `passed` | 1.0.0 |  |
 | [Java](reports/languages/java.md) | `passed` | 1.0.0 |  |
 | [JavaScript](reports/languages/javascript.md) | `passed` | 1.0.0 |  |
+| [JScript](reports/languages/jscript.md) | `passed` | 1.0.0 |  |
 | [Julia](reports/languages/julia.md) | `passed` | 1.0.0 |  |
 | [Kotlin](reports/languages/kotlin.md) | `passed` | 1.0.0 |  |
 | [Lua](reports/languages/lua.md) | `passed` | 1.0.0 |  |
@@ -186,38 +204,40 @@ Every timing is an end-to-end subprocess measurement. Unavailable metrics are sh
 | [Ruby](reports/languages/ruby.md) | `passed` | 1.0.0 |  |
 | [Rust](reports/languages/rust.md) | `passed` | 1.0.0 |  |
 | [Scala](reports/languages/scala.md) | `passed` | 1.0.0 |  |
+| [Tcl](reports/languages/tcl.md) | `passed` | 1.0.0 |  |
 | [TypeScript](reports/languages/typescript.md) | `passed` | 1.0.0 |  |
 | [V](reports/languages/v.md) | `passed` | 1.0.0 |  |
 | [VB.NET](reports/languages/vbnet.md) | `passed` | 1.0.0 |  |
 | [VBScript](reports/languages/vbscript.md) | `passed` | 1.0.0 |  |
+| [Wren](reports/languages/wren.md) | `passed` | 1.0.0 |  |
 | [Zig](reports/languages/zig.md) | `passed` | 1.0.0 |  |
 
 ## Project progress
 
 Source: [../registry/progress.json](../registry/progress.json).
 
-- `schema_version`: 1.0.0 · `generated_at`: 2026-12-29T10:05:23Z · `git_commit`: 5dad39ed01b44c003c46573b69f1dc890304125e · tracked languages: 110
+- `schema_version`: 1.0.0 · `generated_at`: 2026-12-29T11:26:40Z · `git_commit`: be71b8905a7b33f534e4caa7b72292bcf252bf49 · tracked languages: 117
 
 | Field | Value |
 | --- | --- |
-| discovered | 110 |
-| implemented | 27 |
-| executable | 27 |
-| test_verified | 27 |
-| benchmarked | 17 |
+| discovered | 117 |
+| implemented | 47 |
+| executable | 47 |
+| test_verified | 47 |
+| benchmarked | 37 |
 | failed | 0 |
-| awaiting_runtime | 77 |
-| not_implemented | 83 |
-| planned | 6 |
+| awaiting_runtime | 66 |
+| not_implemented | 70 |
+| planned | 4 |
 | target_languages | 1500 |
-| coverage_percent | 1.8 |
-| coverage_percent_of_discovered | 24.5455 |
+| coverage_percent | 3.1333 |
+| coverage_percent_of_discovered | 40.1709 |
 
 ## Results files
 
 - [latest.json](results/latest.json) — latest raw result (full raw samples, aggregates, statuses, hardware/environment metadata)
 - [latest.csv](results/latest.csv) — flat rows per language × metric/workload
-- Raw result history: `results/raw/` (8 run file(s), timestamped filenames)
+- Raw result history: `results/raw/` (9 run file(s), timestamped filenames)
 - [correctness.json](results/correctness.json) — shared correctness test results
 - [registry/progress.json](../registry/progress.json) — project progress tracker output
 

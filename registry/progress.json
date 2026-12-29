@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-29T11:26:40Z",
-  "git_commit": "be71b8905a7b33f534e4caa7b72292bcf252bf49",
+  "generated_at": "2026-12-29T14:07:16Z",
+  "git_commit": "4d80db85a71ac2cfede7ce4966b8089da8a147f5",
   "sources": {
     "registry": "registry/languages.json",
     "implementations": "implementations/*/meta.json",
@@ -21,7 +21,7 @@
     "implemented": 47,
     "executable": 47,
     "test_verified": 47,
-    "benchmarked": 37,
+    "benchmarked": 47,
     "failed": 0,
     "awaiting_runtime": 66,
     "not_implemented": 70,
@@ -535,7 +535,7 @@
       "test_status": "passed",
       "tests_passed": 186,
       "tests_total": 186,
-      "benchmark_status": null,
+      "benchmark_status": "passed",
       "notes": "Catalog candidate; toolchain not found on the reference host at curation time."
     },
     {
@@ -782,7 +782,7 @@
       "test_status": "passed",
       "tests_passed": 186,
       "tests_total": 186,
-      "benchmark_status": null,
+      "benchmark_status": "passed",
       "notes": "Runtime (jconsole) available on the reference host; implementation not started."
     },
     {
@@ -1354,7 +1354,7 @@
       "test_status": "passed",
       "tests_passed": 186,
       "tests_total": 186,
-      "benchmark_status": null,
+      "benchmark_status": "passed",
       "notes": "Compiles to multiple targets; catalog candidate; toolchain not found on the reference host at curation time."
     },
     {
@@ -1471,7 +1471,7 @@
       "test_status": "passed",
       "tests_passed": 186,
       "tests_total": 186,
-      "benchmark_status": null,
+      "benchmark_status": "passed",
       "notes": "Discovered from implementations/autohotkey/meta.json (not listed in registry/languages.json); merged as implemented."
     },
     {
@@ -1484,7 +1484,7 @@
       "test_status": "passed",
       "tests_passed": 186,
       "tests_total": 186,
-      "benchmark_status": null,
+      "benchmark_status": "passed",
       "notes": "Discovered from implementations/autoit/meta.json (not listed in registry/languages.json); merged as implemented."
     },
     {
@@ -1497,8 +1497,8 @@
       "test_status": "passed",
       "tests_passed": 186,
       "tests_total": 186,
-      "benchmark_status": null,
-      "notes": "Discovered from implementations/fennel/meta.json (not listed in registry/languages.json); merged as implemented."
+      "benchmark_status": "passed",
+      "notes": "Discovered from implementations/fennel/meta.json (not listed in registry/languages.json); merged as implemented. | Vendored fennel.lua compiler (Fennel 1.6.0 single-file distribution); the build step compiles calc.fnl to calc.lua. Lua 5.4 standard library only."
     },
     {
       "id": "freebasic",
@@ -1510,7 +1510,7 @@
       "test_status": "passed",
       "tests_passed": 186,
       "tests_total": 186,
-      "benchmark_status": null,
+      "benchmark_status": "passed",
       "notes": "Discovered from implementations/freebasic/meta.json (not listed in registry/languages.json); merged as implemented."
     },
     {
@@ -1523,7 +1523,7 @@
       "test_status": "passed",
       "tests_passed": 186,
       "tests_total": 186,
-      "benchmark_status": null,
+      "benchmark_status": "passed",
       "notes": "Discovered from implementations/janet/meta.json (not listed in registry/languages.json); merged as implemented."
     },
     {
@@ -1536,8 +1536,8 @@
       "test_status": "passed",
       "tests_passed": 186,
       "tests_total": 186,
-      "benchmark_status": null,
-      "notes": "Discovered from implementations/jscript/meta.json (not listed in registry/languages.json); merged as implemented."
+      "benchmark_status": "passed",
+      "notes": "Discovered from implementations/jscript/meta.json (not listed in registry/languages.json); merged as implemented. | JScript is classified as a JavaScript dialect in the registry policy"
     },
     {
       "id": "wren",
@@ -1549,7 +1549,7 @@
       "test_status": "passed",
       "tests_passed": 186,
       "tests_total": 186,
-      "benchmark_status": null,
+      "benchmark_status": "passed",
       "notes": "Discovered from implementations/wren/meta.json (not listed in registry/languages.json); merged as implemented."
     }
   ]

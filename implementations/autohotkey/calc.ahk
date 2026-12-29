@@ -70,7 +70,8 @@ RunStdin(deg, ans) {
         }
         if SubStr(line, 1, 1) == "#" {
             parts := []
-            for token in StrSplit(line, " `t") {
+            normalized := StrReplace(line, "`t", " ")
+            for token in StrSplit(normalized, " ") {
                 if token != "" {
                     parts.Push(token)
                 }
