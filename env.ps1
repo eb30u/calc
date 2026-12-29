@@ -29,6 +29,8 @@ $localRelDirs = @(
   ".tools\portable\groovy\bin",
   ".tools\portable\elixir\bin",
   ".tools\portable\erlang\bin",
+  ".tools\portable\gawk",
+  ".tools\ghc\ghc-9.10.1-x86_64-unknown-mingw32\bin",
 
   # Project-local toolchains in .tools
   ".tools\kotlin\kotlinc\bin",

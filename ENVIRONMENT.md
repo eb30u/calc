@@ -23,8 +23,9 @@ renamed or moved again without editing absolute paths.
 | Folder | Contents |
 |--------|----------|
 | `.tools/` | Portable compilers, interpreters and runtimes downloaded for the project (gitignored). |
-| `.tools/portable/` | Portable copies of toolchains that were previously installed elsewhere via WinGet or installers (Node.js, JDK 17, Dart, PHP, Odin, WinLibs GCC/GFortran, Julia, Lua, R, Rakudo/Raku, SWI-Prolog, Go, Scala CLI, Groovy, Elixir, Erlang, Babashka, Gleam). |
-| `.env/npm/` | Project-local npm install containing `coffeescript`, `elm`, `livescript`, `purescript`, `rescript` and `spago` (gitignored). Executables are in `.env/npm/node_modules/.bin`. |
+| `.tools/portable/` | Portable copies of toolchains that were previously installed elsewhere via WinGet or installers (Node.js, JDK 17, Dart, PHP, Odin, WinLibs GCC/GFortran, Julia, Lua, R, Rakudo/Raku, SWI-Prolog, Go, Scala CLI, Groovy, Elixir, Erlang, Babashka, Gleam, and GNU Awk in `.tools/portable/gawk`). |
+| `.tools/ghc/` | Portable GHC 9.10.1 Haskell compiler toolchain (downloaded directly into this folder). |
+| `.env/npm/` | Project-local npm install containing `coffeescript`, `elm`, `livescript`, `purescript`, `rescript`, `spago` and `civet` (gitignored). Executables are in `.env/npm/node_modules/.bin`. |
 | `.env/pyvenv/` | Dedicated Python 3.14 virtual environment with `hy` (gitignored). |
 | `.env/cache/` | Local package/build caches (`ELM_HOME`, npm cache, pip cache, Go `GOCACHE`, `XDG_CACHE_HOME`). |
 | `.env/localappdata/` | Project-local `LOCALAPPDATA` redirected by `env.ps1` for tool caches such as Coursier (Scala CLI) and `spago-nodejs`. |
