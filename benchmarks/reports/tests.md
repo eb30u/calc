@@ -4,7 +4,7 @@ Source: `../results/correctness.json`
 
 [Back to overview](../README.md) · [Accuracy report](accuracy.md) · [Latest JSON](../results/latest.json) · [Methodology](../../docs/BENCHMARK_METHODOLOGY.md)
 
-Generated at `2026-12-29T07:52:26Z` · engine `1.0.0` · schema `1.0.0` · git `e89f3fe44fe4` · seed `20261229` · random cases `50`
+Generated at `2026-12-29T07:55:18Z` · engine `1.0.0` · schema `1.0.0` · git `5732837eae12` · seed `20261229` · random cases `50`
 
 ## Summary
 

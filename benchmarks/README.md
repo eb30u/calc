@@ -2,7 +2,7 @@
 
 > **Development-mode results (indicative only).** This run used dev-mode sample counts and is **not an official record**. Rankings in dev mode are development indicators only. Only official-mode runs on documented, dedicated hardware may be cited as official results.
 
-Run `2026-12-29T07:52:32Z` · mode `dev` · engine `1.0.0` · schema `1.0.0` · workloads `workloads.v1` · git `e89f3fe44fe4`
+Run `2026-12-29T07:55:18Z` · mode `dev` · engine `1.0.0` · schema `1.0.0` · workloads `workloads.v1` · git `5732837eae12`
 
 ## Overview
 
@@ -47,12 +47,12 @@ Every timing is an end-to-end subprocess measurement. Unavailable metrics are sh
 
 | Field | Value |
 | --- | --- |
-| Timestamp (UTC) | 2026-12-29T07:52:32Z |
+| Timestamp (UTC) | 2026-12-29T07:55:18Z |
 | Mode | dev |
 | Engine version | 1.0.0 |
 | Schema version | 1.0.0 |
 | Workload version | workloads.v1 |
-| Git commit | e89f3fe44fe4465227b412833070bceb7c8fc65d |
+| Git commit | 5732837eae1206304640b3b03669c7f8ed9ca11f |
 | Quick mode | False |
 | Warm samples requested | 5 |
 | Per-process timeout (s) | 20.0 |
@@ -74,15 +74,15 @@ Every timing is an end-to-end subprocess measurement. Unavailable metrics are sh
 
 | Language | Status | Cold startup (ms) | Warm e2e p50 (ms) | Batch throughput (expr/s) | Peak RAM (MB) | Source LOC | Tests pass rate | Coverage |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [C](reports/languages/c.md) | `passed` | 83.39 | 3.97 | 120,108.6 | 2.2 | 578 | 100.0% | 100.0% |
-| [C#](reports/languages/csharp.md) | `passed` | 49.11 | 56.27 | 15,414.5 | 20.9 | 629 | 100.0% | 100.0% |
-| [C++](reports/languages/cpp.md) | `passed` | 107.3 | 9.75 | 34,167.6 | 2.7 | 543 | 100.0% | 100.0% |
-| [Java](reports/languages/java.md) | `passed` | 67.86 | 69.51 | 8,397.1 | 46.5 | 511 | 100.0% | 100.0% |
-| [JavaScript](reports/languages/javascript.md) | `passed` | 67.15 | 50.00 | 14,388.8 | 48.2 | 442 | 100.0% | 100.0% |
-| [PowerShell](reports/languages/powershell.md) | `passed` | 274.4 | 255.8 | 792.35 | 176.2 | 549 | 100.0% | 100.0% |
-| [Python](reports/languages/python.md) | `passed` | 47.80 | 49.08 | 12,321.2 | 21.6 | 386 | 100.0% | 100.0% |
-| [Rust](reports/languages/rust.md) | `passed` | 79.83 | 8.07 | 40,665.8 | 3.1 | 598 | 100.0% | 100.0% |
-| [TypeScript](reports/languages/typescript.md) | `passed` | 78.40 | 72.43 | 10,835.0 | 62.7 | 518 | 100.0% | 100.0% |
+| [C](reports/languages/c.md) | `passed` | 101.4 | 4.49 | 111,871.8 | 2.7 | 578 | 100.0% | 100.0% |
+| [C#](reports/languages/csharp.md) | `passed` | 56.23 | 61.04 | 18,532.0 | 18.1 | 629 | 100.0% | 100.0% |
+| [C++](reports/languages/cpp.md) | `passed` | 117.6 | 10.06 | 21,845.8 | 3.6 | 543 | 100.0% | 100.0% |
+| [Java](reports/languages/java.md) | `passed` | 85.94 | 70.13 | 10,285.1 | 45.8 | 511 | 100.0% | 100.0% |
+| [JavaScript](reports/languages/javascript.md) | `passed` | 69.47 | 54.60 | 16,270.5 | 49.0 | 442 | 100.0% | 100.0% |
+| [PowerShell](reports/languages/powershell.md) | `passed` | 309.5 | 266.0 | 793.62 | 176.3 | 549 | 100.0% | 100.0% |
+| [Python](reports/languages/python.md) | `passed` | 50.24 | 55.61 | 15,522.7 | 21.4 | 386 | 100.0% | 100.0% |
+| [Rust](reports/languages/rust.md) | `passed` | 74.42 | 8.27 | 27,654.5 | 3.9 | 598 | 100.0% | 100.0% |
+| [TypeScript](reports/languages/typescript.md) | `passed` | 108.9 | 100.2 | 12,501.1 | 62.3 | 518 | 100.0% | 100.0% |
 
 `—` means unavailable or not passed; check the per-language report for the status and reason. Tests pass rate prefers `benchmarks/results/correctness.json` and falls back to the benchmark run snapshot. Coverage comes from the manifest `supported` categories (or correctness data as fallback).
 
@@ -113,7 +113,7 @@ Every timing is an end-to-end subprocess measurement. Unavailable metrics are sh
 
 Source: [../registry/progress.json](../registry/progress.json).
 
-- `schema_version`: 1.0.0 · `generated_at`: 2026-12-29T07:40:13Z · `git_commit`: e89f3fe44fe4465227b412833070bceb7c8fc65d · tracked languages: 110
+- `schema_version`: 1.0.0 · `generated_at`: 2026-12-29T07:52:54Z · `git_commit`: e89f3fe44fe4465227b412833070bceb7c8fc65d · tracked languages: 110
 
 | Field | Value |
 | --- | --- |
@@ -121,7 +121,7 @@ Source: [../registry/progress.json](../registry/progress.json).
 | implemented | 9 |
 | executable | 9 |
 | test_verified | 9 |
-| benchmarked | 0 |
+| benchmarked | 9 |
 | failed | 0 |
 | awaiting_runtime | 93 |
 | not_implemented | 101 |
@@ -134,7 +134,7 @@ Source: [../registry/progress.json](../registry/progress.json).
 
 - [latest.json](results/latest.json) — latest raw result (full raw samples, aggregates, statuses, hardware/environment metadata)
 - [latest.csv](results/latest.csv) — flat rows per language × metric/workload
-- Raw result history: `results/raw/` (3 run file(s), timestamped filenames)
+- Raw result history: `results/raw/` (4 run file(s), timestamped filenames)
 - [correctness.json](results/correctness.json) — shared correctness test results
 - [registry/progress.json](../registry/progress.json) — project progress tracker output
 

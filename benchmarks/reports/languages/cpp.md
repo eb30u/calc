@@ -2,7 +2,7 @@
 
 > **Development-mode results (indicative only).** This run used dev-mode sample counts and is **not an official record**. Rankings in dev mode are development indicators only. Only official-mode runs on documented, dedicated hardware may be cited as official results.
 
-Run `2026-12-29T07:52:32Z` · mode `dev` · engine `1.0.0` · schema `1.0.0` · workloads `workloads.v1` · git `e89f3fe44fe4`
+Run `2026-12-29T07:55:18Z` · mode `dev` · engine `1.0.0` · schema `1.0.0` · workloads `workloads.v1` · git `5732837eae12`
 
 [Back to overview](../../README.md) · [Latency](../ranking_latency.md) · [Throughput](../ranking_throughput.md) · [Memory](../memory.md) · [Accuracy](../accuracy.md) · [Coverage](../coverage.md) · [Tests](../tests.md) · [Methodology](../../../docs/BENCHMARK_METHODOLOGY.md) · [Limitations](../../../docs/LIMITATIONS.md) · [Security model](../../../docs/SECURITY.md) · [Latest JSON](../../results/latest.json) · [Correctness JSON](../../results/correctness.json)
 
@@ -23,13 +23,13 @@ Run `2026-12-29T07:52:32Z` · mode `dev` · engine `1.0.0` · schema `1.0.0` · 
 
 | Metric | Status | Value | Unit | p50 | p95 | p99 | n | Notes / reason |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Build time (ms) | passed | 2,761.7 | ms | 2761.6963 | 2761.6963 | 2761.6963 | 1 | wall time around manifest build command (depends on toolchain/OS caches) |
-| Cold startup (ms) | passed | 107.3 | ms | 107.3324 | 107.3324 | 107.3324 | 1 | first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation |
-| Warm e2e single (ms) | passed | 9.75 | ms | 9.747 | 17.98614 | 19.312988 | 5 | 5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50 |
+| Build time (ms) | passed | 3,072.5 | ms | 3072.5277 | 3072.5277 | 3072.5277 | 1 | wall time around manifest build command (depends on toolchain/OS caches) |
+| Cold startup (ms) | passed | 117.6 | ms | 117.6177 | 117.6177 | 117.6177 | 1 | first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation |
+| Warm e2e single (ms) | passed | 10.06 | ms | 10.0632 | 18.44178 | 19.423556 | 5 | 5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50 |
 | In-process computation (ms) | unavailable | — | ms | — | — | — | — | CLI process boundary; not separately measurable |
 | Parsing (ms) | unavailable | — | ms | — | — | — | — | CLI process boundary; not separately measurable |
-| Batch throughput (expr/s) | passed | 34,167.6 | expr/s | 34167.592039 | 34167.592039 | 34167.592039 | 1 | representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O); workload: mixed_1000 |
-| Peak memory (MB) | passed | 2.7 | MB | 2.660156 | 3.514453 | 3.543515 | 7 | representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 3.550781 MB (single); single-shot processes are too short to sample reliably; workload: mixed_1000 |
+| Batch throughput (expr/s) | passed | 21,845.8 | expr/s | 21845.794903 | 21845.794903 | 21845.794903 | 1 | representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O); workload: mixed_1000 |
+| Peak memory (MB) | passed | 3.6 | MB | 2.777344 | 3.42539 | 3.600703 | 7 | representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 3.644531 MB (mixed_1000); single-shot processes are too short to sample reliably; workload: mixed_1000 |
 | Artifact size (bytes) | passed | 350.0 KiB | bytes | 358400.0 | 358400.0 | 358400.0 | 1 | largest compiled artifact: calc.exe (1 candidate artifact file(s); excludes obj/ intermediates and debug symbols); artifact: calc.exe |
 | Source size (bytes) | passed | 18.2 KiB | bytes | 18652.0 | 18652.0 | 18652.0 | 1 | sum of 2 source/build file(s) listed in manifest: calc.cpp, build.cmd |
 | Source LOC (lines) | passed | 543 | lines | 543.0 | 543.0 | 543.0 | 1 | non-empty, non-comment-ish lines across source files (heuristic) |
@@ -41,13 +41,13 @@ Run `2026-12-29T07:52:32Z` · mode `dev` · engine `1.0.0` · schema `1.0.0` · 
 
 | Metric | Status | n | mean | median | min | max | stdev | p50 | p95 | p99 | Samples |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| build_time_ms | passed | 1 | 2761.6963 | 2761.6963 | 2761.6963 | 2761.6963 | 0.0 | 2761.6963 | 2761.6963 | 2761.6963 | 2761.6963 |
-| cold_startup_ms | passed | 1 | 107.3324 | 107.3324 | 107.3324 | 107.3324 | 0.0 | 107.3324 | 107.3324 | 107.3324 | 107.3324 |
-| warm_e2e_ms | passed | 5 | 11.81496 | 9.747 | 8.8785 | 19.6447 | 4.472102 | 9.747 | 17.98614 | 19.312988 | 8.8785, 19.6447, 11.3519, 9.747, 9.4527 |
+| build_time_ms | passed | 1 | 3072.5277 | 3072.5277 | 3072.5277 | 3072.5277 | 0.0 | 3072.5277 | 3072.5277 | 3072.5277 | 3072.5277 |
+| cold_startup_ms | passed | 1 | 117.6177 | 117.6177 | 117.6177 | 117.6177 | 0.0 | 117.6177 | 117.6177 | 117.6177 | 117.6177 |
+| warm_e2e_ms | passed | 5 | 12.31854 | 10.0632 | 8.3915 | 19.669 | 4.519075 | 10.0632 | 18.44178 | 19.423556 | 10.0632, 19.669, 8.3915, 13.5329, 9.9361 |
 | in_process_computation_ms | unavailable | — | — | — | — | — | — | — | — | — | — |
 | parsing_ms | unavailable | — | — | — | — | — | — | — | — | — | — |
-| batch_throughput_expr_per_sec | passed | 1 | 34167.592039 | 34167.592039 | 34167.592039 | 34167.592039 | 0.0 | 34167.592039 | 34167.592039 | 34167.592039 | 34167.592039 |
-| peak_memory_mb | passed | 7 | 2.887835 | 2.660156 | 2.371094 | 3.550781 | 0.453432 | 2.660156 | 3.514453 | 3.543515 | 3.550781, 2.371094, 2.652344, 2.660156, 3.429688, 3.0, 2.550781 |
+| batch_throughput_expr_per_sec | passed | 1 | 21845.794903 | 21845.794903 | 21845.794903 | 21845.794903 | 0.0 | 21845.794903 | 21845.794903 | 21845.794903 | 21845.794903 |
+| peak_memory_mb | passed | 7 | 2.854911 | 2.777344 | 2.550781 | 3.644531 | 0.37547 | 2.777344 | 3.42539 | 3.600703 | 2.585938, 2.550781, 3.644531, 2.636719, 2.875, 2.777344, 2.914062 |
 | artifact_size_bytes | passed | 1 | 358400.0 | 358400.0 | 358400.0 | 358400.0 | 0.0 | 358400.0 | 358400.0 | 358400.0 | 358400 |
 | source_size_bytes | passed | 1 | 18652.0 | 18652.0 | 18652.0 | 18652.0 | 0.0 | 18652.0 | 18652.0 | 18652.0 | 18652 |
 | loc | passed | 1 | 543.0 | 543.0 | 543.0 | 543.0 | 0.0 | 543.0 | 543.0 | 543.0 | 543 |
@@ -59,23 +59,23 @@ Run `2026-12-29T07:52:32Z` · mode `dev` · engine `1.0.0` · schema `1.0.0` · 
 
 | Workload | Kind | Count | Status | Verified | Pass rate | Batch time (ms) | Throughput (expr/s) | Peak RAM (MB) | Error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| single | single | 1 | passed | 1/1 | 100.0% | 30.29 | 33.01 | 3.6 |  |
-| mixed_100 | mixed | 100 | passed | 100/100 | 100.0% | 16.33 | 6,123.1 | 2.4 |  |
-| mixed_1000 | mixed | 1000 | passed | 1000/1000 | 100.0% | 29.27 | 34,167.6 | 2.7 |  |
-| trig_100 | trig | 100 | passed | 100/100 | 100.0% | 17.07 | 5,859.2 | 2.7 |  |
-| nested_100 | nested | 100 | passed | 100/100 | 100.0% | 23.12 | 4,324.3 | 3.4 |  |
-| precision_50 | precision | 50 | passed | 50/50 | 100.0% | 22.96 | 2,177.3 | 3.0 |  |
-| errors_50 | errors | 50 | passed | 50/50 | 100.0% | 16.69 | 2,995.2 | 2.6 |  |
+| single | single | 1 | passed | 1/1 | 100.0% | 28.53 | 35.05 | 2.6 |  |
+| mixed_100 | mixed | 100 | passed | 100/100 | 100.0% | 16.05 | 6,231.1 | 2.6 |  |
+| mixed_1000 | mixed | 1000 | passed | 1000/1000 | 100.0% | 45.78 | 21,845.8 | 3.6 |  |
+| trig_100 | trig | 100 | passed | 100/100 | 100.0% | 20.85 | 4,797.0 | 2.6 |  |
+| nested_100 | nested | 100 | passed | 100/100 | 100.0% | 28.55 | 3,502.2 | 2.9 |  |
+| precision_50 | precision | 50 | passed | 50/50 | 100.0% | 25.12 | 1,990.2 | 2.8 |  |
+| errors_50 | errors | 50 | passed | 50/50 | 100.0% | 22.03 | 2,269.5 | 2.9 |  |
 
 ### Workload details
 
-- **single memory:** 3.6 MB · status `passed` · polls 1 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
-- **mixed_100 memory:** 2.4 MB · status `passed` · polls 1 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
-- **mixed_1000 memory:** 2.7 MB · status `passed` · polls 1 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
-- **trig_100 memory:** 2.7 MB · status `passed` · polls 1 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
-- **nested_100 memory:** 3.4 MB · status `passed` · polls 1 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
-- **precision_50 memory:** 3.0 MB · status `passed` · polls 1 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
-- **errors_50 memory:** 2.6 MB · status `passed` · polls 1 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
+- **single memory:** 2.6 MB · status `passed` · polls 1 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
+- **mixed_100 memory:** 2.6 MB · status `passed` · polls 1 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
+- **mixed_1000 memory:** 3.6 MB · status `passed` · polls 3 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
+- **trig_100 memory:** 2.6 MB · status `passed` · polls 1 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
+- **nested_100 memory:** 2.9 MB · status `passed` · polls 1 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
+- **precision_50 memory:** 2.8 MB · status `passed` · polls 1 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
+- **errors_50 memory:** 2.9 MB · status `passed` · polls 1 · psutil process-tree RSS sampled every ~5 ms in a monitor thread
 
 ## Correctness (benchmark run)
 

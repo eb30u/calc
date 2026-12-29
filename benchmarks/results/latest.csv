@@ -1,370 +1,370 @@
 language,slug,metric,workload,status,value,unit,p50,p95,p99,samples_n,notes
-C,c,build_time_ms,,passed,1865.6228,ms,1865.6228,1865.6228,1865.6228,1,wall time around manifest build command (depends on toolchain/OS caches)
-C,c,cold_startup_ms,,passed,83.385,ms,83.385,83.385,83.385,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
-C,c,warm_e2e_ms,,passed,3.9735,ms,3.9735,4.95076,5.045192,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
+C,c,build_time_ms,,passed,2279.2984,ms,2279.2984,2279.2984,2279.2984,1,wall time around manifest build command (depends on toolchain/OS caches)
+C,c,cold_startup_ms,,passed,101.3868,ms,101.3868,101.3868,101.3868,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
+C,c,warm_e2e_ms,,passed,4.4867,ms,4.4867,4.64096,4.661152,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
 C,c,in_process_computation_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
 C,c,parsing_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
-C,c,batch_throughput_expr_per_sec,mixed_1000,passed,120108.578162,expr/s,120108.578162,120108.578162,120108.578162,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
-C,c,peak_memory_mb,mixed_1000,passed,2.152344,MB,2.148438,3.364843,3.779218,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 3.882812 MB (nested_100); single-shot processes are too short to sample reliably
+C,c,batch_throughput_expr_per_sec,mixed_1000,passed,111871.839625,expr/s,111871.839625,111871.839625,111871.839625,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
+C,c,peak_memory_mb,mixed_1000,passed,2.6875,MB,2.6875,3.450781,3.471406,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 3.476562 MB (nested_100); single-shot processes are too short to sample reliably
 C,c,artifact_size_bytes,,passed,222720,bytes,222720.0,222720.0,222720.0,1,largest compiled artifact: calc.exe (1 candidate artifact file(s); excludes obj/ intermediates and debug symbols)
 C,c,source_size_bytes,,passed,17252,bytes,17252.0,17252.0,17252.0,1,"sum of 2 source/build file(s) listed in manifest: calc.c, build.cmd"
 C,c,loc,,passed,578,lines,578.0,578.0,578.0,1,"non-empty, non-comment-ish lines across source files (heuristic)"
 C,c,accuracy,,passed,1.0,ratio,1.0,1.0,1.0,1,accuracy from correctness report pass rate (186/186 tests passed)
 C,c,test_pass_rate,,passed,1.0,ratio,1.0,1.0,1.0,1,"186/186 shared tests passed (correctness report); skipped=0, timeouts=0"
 C,c,feature_coverage,,passed,1.0,ratio,1.0,1.0,1.0,1,9/9 spec categories supported; missing: none
-C,c,batch_throughput_expr_per_sec,single,passed,117.300677,expr/s,117.300677,117.300677,117.300677,1,"one process, 1 expressions via stdin; wall time 8.525 ms; includes process startup and I/O"
-C,c,batch_time_ms,single,passed,8.5251,ms,8.5251,8.5251,8.5251,1,wall time for one stdin process evaluating 1 expressions
-C,c,peak_memory_mb,single,passed,2.15625,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C,c,batch_throughput_expr_per_sec,single,passed,95.200015,expr/s,95.200015,95.200015,95.200015,1,"one process, 1 expressions via stdin; wall time 10.504 ms; includes process startup and I/O"
+C,c,batch_time_ms,single,passed,10.5042,ms,10.5042,10.5042,10.5042,1,wall time for one stdin process evaluating 1 expressions
+C,c,peak_memory_mb,single,passed,2.65625,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C,c,batch_correctness_pass_rate,single,passed,1.0,ratio,,,,,verified 1/1; mismatches 0
-C,c,batch_throughput_expr_per_sec,mixed_100,passed,15516.144548,expr/s,15516.144548,15516.144548,15516.144548,1,"one process, 100 expressions via stdin; wall time 6.445 ms; includes process startup and I/O"
-C,c,batch_time_ms,mixed_100,passed,6.4449,ms,6.4449,6.4449,6.4449,1,wall time for one stdin process evaluating 100 expressions
-C,c,peak_memory_mb,mixed_100,passed,2.125,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C,c,batch_throughput_expr_per_sec,mixed_100,passed,12920.731312,expr/s,12920.731312,12920.731312,12920.731312,1,"one process, 100 expressions via stdin; wall time 7.740 ms; includes process startup and I/O"
+C,c,batch_time_ms,mixed_100,passed,7.7395,ms,7.7395,7.7395,7.7395,1,wall time for one stdin process evaluating 100 expressions
+C,c,peak_memory_mb,mixed_100,passed,2.550781,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C,c,batch_correctness_pass_rate,mixed_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-C,c,batch_throughput_expr_per_sec,mixed_1000,passed,120108.578162,expr/s,120108.578162,120108.578162,120108.578162,1,"one process, 1000 expressions via stdin; wall time 8.326 ms; includes process startup and I/O"
-C,c,batch_time_ms,mixed_1000,passed,8.3258,ms,8.3258,8.3258,8.3258,1,wall time for one stdin process evaluating 1000 expressions
-C,c,peak_memory_mb,mixed_1000,passed,2.152344,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C,c,batch_throughput_expr_per_sec,mixed_1000,passed,111871.839625,expr/s,111871.839625,111871.839625,111871.839625,1,"one process, 1000 expressions via stdin; wall time 8.939 ms; includes process startup and I/O"
+C,c,batch_time_ms,mixed_1000,passed,8.9388,ms,8.9388,8.9388,8.9388,1,wall time for one stdin process evaluating 1000 expressions
+C,c,peak_memory_mb,mixed_1000,passed,2.6875,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C,c,batch_correctness_pass_rate,mixed_1000,passed,1.0,ratio,,,,,verified 1000/1000; mismatches 0
-C,c,batch_throughput_expr_per_sec,trig_100,passed,15668.087238,expr/s,15668.087238,15668.087238,15668.087238,1,"one process, 100 expressions via stdin; wall time 6.382 ms; includes process startup and I/O"
-C,c,batch_time_ms,trig_100,passed,6.3824,ms,6.3824,6.3824,6.3824,1,wall time for one stdin process evaluating 100 expressions
-C,c,peak_memory_mb,trig_100,passed,2.125,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C,c,batch_throughput_expr_per_sec,trig_100,passed,14420.650369,expr/s,14420.650369,14420.650369,14420.650369,1,"one process, 100 expressions via stdin; wall time 6.935 ms; includes process startup and I/O"
+C,c,batch_time_ms,trig_100,passed,6.9345,ms,6.9345,6.9345,6.9345,1,wall time for one stdin process evaluating 100 expressions
+C,c,peak_memory_mb,trig_100,passed,2.664062,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C,c,batch_correctness_pass_rate,trig_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-C,c,batch_throughput_expr_per_sec,nested_100,passed,5515.415587,expr/s,5515.415587,5515.415587,5515.415587,1,"one process, 100 expressions via stdin; wall time 18.131 ms; includes process startup and I/O"
-C,c,batch_time_ms,nested_100,passed,18.131,ms,18.131,18.131,18.131,1,wall time for one stdin process evaluating 100 expressions
-C,c,peak_memory_mb,nested_100,passed,3.882812,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C,c,batch_throughput_expr_per_sec,nested_100,passed,10959.144309,expr/s,10959.144309,10959.144309,10959.144309,1,"one process, 100 expressions via stdin; wall time 9.125 ms; includes process startup and I/O"
+C,c,batch_time_ms,nested_100,passed,9.1248,ms,9.1248,9.1248,9.1248,1,wall time for one stdin process evaluating 100 expressions
+C,c,peak_memory_mb,nested_100,passed,3.476562,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C,c,batch_correctness_pass_rate,nested_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-C,c,batch_throughput_expr_per_sec,precision_50,passed,8131.800218,expr/s,8131.800218,8131.800218,8131.800218,1,"one process, 50 expressions via stdin; wall time 6.149 ms; includes process startup and I/O"
-C,c,batch_time_ms,precision_50,passed,6.1487,ms,6.1487,6.1487,6.1487,1,wall time for one stdin process evaluating 50 expressions
-C,c,peak_memory_mb,precision_50,passed,2.148438,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C,c,batch_throughput_expr_per_sec,precision_50,passed,6580.072907,expr/s,6580.072907,6580.072907,6580.072907,1,"one process, 50 expressions via stdin; wall time 7.599 ms; includes process startup and I/O"
+C,c,batch_time_ms,precision_50,passed,7.5987,ms,7.5987,7.5987,7.5987,1,wall time for one stdin process evaluating 50 expressions
+C,c,peak_memory_mb,precision_50,passed,3.082031,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C,c,batch_correctness_pass_rate,precision_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
-C,c,batch_throughput_expr_per_sec,errors_50,passed,8433.836554,expr/s,8433.836554,8433.836554,8433.836554,1,"one process, 50 expressions via stdin; wall time 5.928 ms; includes process startup and I/O"
-C,c,batch_time_ms,errors_50,passed,5.9285,ms,5.9285,5.9285,5.9285,1,wall time for one stdin process evaluating 50 expressions
-C,c,peak_memory_mb,errors_50,passed,2.121094,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C,c,batch_throughput_expr_per_sec,errors_50,passed,6242.431052,expr/s,6242.431052,6242.431052,6242.431052,1,"one process, 50 expressions via stdin; wall time 8.010 ms; includes process startup and I/O"
+C,c,batch_time_ms,errors_50,passed,8.0097,ms,8.0097,8.0097,8.0097,1,wall time for one stdin process evaluating 50 expressions
+C,c,peak_memory_mb,errors_50,passed,3.390625,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C,c,batch_correctness_pass_rate,errors_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
-C++,cpp,build_time_ms,,passed,2761.6963,ms,2761.6963,2761.6963,2761.6963,1,wall time around manifest build command (depends on toolchain/OS caches)
-C++,cpp,cold_startup_ms,,passed,107.3324,ms,107.3324,107.3324,107.3324,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
-C++,cpp,warm_e2e_ms,,passed,9.747,ms,9.747,17.98614,19.312988,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
+C++,cpp,build_time_ms,,passed,3072.5277,ms,3072.5277,3072.5277,3072.5277,1,wall time around manifest build command (depends on toolchain/OS caches)
+C++,cpp,cold_startup_ms,,passed,117.6177,ms,117.6177,117.6177,117.6177,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
+C++,cpp,warm_e2e_ms,,passed,10.0632,ms,10.0632,18.44178,19.423556,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
 C++,cpp,in_process_computation_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
 C++,cpp,parsing_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
-C++,cpp,batch_throughput_expr_per_sec,mixed_1000,passed,34167.592039,expr/s,34167.592039,34167.592039,34167.592039,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
-C++,cpp,peak_memory_mb,mixed_1000,passed,2.652344,MB,2.660156,3.514453,3.543515,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 3.550781 MB (single); single-shot processes are too short to sample reliably
+C++,cpp,batch_throughput_expr_per_sec,mixed_1000,passed,21845.794903,expr/s,21845.794903,21845.794903,21845.794903,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
+C++,cpp,peak_memory_mb,mixed_1000,passed,3.644531,MB,2.777344,3.42539,3.600703,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 3.644531 MB (mixed_1000); single-shot processes are too short to sample reliably
 C++,cpp,artifact_size_bytes,,passed,358400,bytes,358400.0,358400.0,358400.0,1,largest compiled artifact: calc.exe (1 candidate artifact file(s); excludes obj/ intermediates and debug symbols)
 C++,cpp,source_size_bytes,,passed,18652,bytes,18652.0,18652.0,18652.0,1,"sum of 2 source/build file(s) listed in manifest: calc.cpp, build.cmd"
 C++,cpp,loc,,passed,543,lines,543.0,543.0,543.0,1,"non-empty, non-comment-ish lines across source files (heuristic)"
 C++,cpp,accuracy,,passed,1.0,ratio,1.0,1.0,1.0,1,accuracy from correctness report pass rate (186/186 tests passed)
 C++,cpp,test_pass_rate,,passed,1.0,ratio,1.0,1.0,1.0,1,"186/186 shared tests passed (correctness report); skipped=0, timeouts=0"
 C++,cpp,feature_coverage,,passed,1.0,ratio,1.0,1.0,1.0,1,9/9 spec categories supported; missing: none
-C++,cpp,batch_throughput_expr_per_sec,single,passed,33.012016,expr/s,33.012016,33.012016,33.012016,1,"one process, 1 expressions via stdin; wall time 30.292 ms; includes process startup and I/O"
-C++,cpp,batch_time_ms,single,passed,30.292,ms,30.292,30.292,30.292,1,wall time for one stdin process evaluating 1 expressions
-C++,cpp,peak_memory_mb,single,passed,3.550781,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C++,cpp,batch_throughput_expr_per_sec,single,passed,35.054756,expr/s,35.054756,35.054756,35.054756,1,"one process, 1 expressions via stdin; wall time 28.527 ms; includes process startup and I/O"
+C++,cpp,batch_time_ms,single,passed,28.5268,ms,28.5268,28.5268,28.5268,1,wall time for one stdin process evaluating 1 expressions
+C++,cpp,peak_memory_mb,single,passed,2.585938,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C++,cpp,batch_correctness_pass_rate,single,passed,1.0,ratio,,,,,verified 1/1; mismatches 0
-C++,cpp,batch_throughput_expr_per_sec,mixed_100,passed,6123.098778,expr/s,6123.098778,6123.098778,6123.098778,1,"one process, 100 expressions via stdin; wall time 16.332 ms; includes process startup and I/O"
-C++,cpp,batch_time_ms,mixed_100,passed,16.3316,ms,16.3316,16.3316,16.3316,1,wall time for one stdin process evaluating 100 expressions
-C++,cpp,peak_memory_mb,mixed_100,passed,2.371094,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C++,cpp,batch_throughput_expr_per_sec,mixed_100,passed,6231.073116,expr/s,6231.073116,6231.073116,6231.073116,1,"one process, 100 expressions via stdin; wall time 16.049 ms; includes process startup and I/O"
+C++,cpp,batch_time_ms,mixed_100,passed,16.0486,ms,16.0486,16.0486,16.0486,1,wall time for one stdin process evaluating 100 expressions
+C++,cpp,peak_memory_mb,mixed_100,passed,2.550781,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C++,cpp,batch_correctness_pass_rate,mixed_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-C++,cpp,batch_throughput_expr_per_sec,mixed_1000,passed,34167.592039,expr/s,34167.592039,34167.592039,34167.592039,1,"one process, 1000 expressions via stdin; wall time 29.268 ms; includes process startup and I/O"
-C++,cpp,batch_time_ms,mixed_1000,passed,29.2675,ms,29.2675,29.2675,29.2675,1,wall time for one stdin process evaluating 1000 expressions
-C++,cpp,peak_memory_mb,mixed_1000,passed,2.652344,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C++,cpp,batch_throughput_expr_per_sec,mixed_1000,passed,21845.794903,expr/s,21845.794903,21845.794903,21845.794903,1,"one process, 1000 expressions via stdin; wall time 45.775 ms; includes process startup and I/O"
+C++,cpp,batch_time_ms,mixed_1000,passed,45.7754,ms,45.7754,45.7754,45.7754,1,wall time for one stdin process evaluating 1000 expressions
+C++,cpp,peak_memory_mb,mixed_1000,passed,3.644531,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C++,cpp,batch_correctness_pass_rate,mixed_1000,passed,1.0,ratio,,,,,verified 1000/1000; mismatches 0
-C++,cpp,batch_throughput_expr_per_sec,trig_100,passed,5859.15757,expr/s,5859.15757,5859.15757,5859.15757,1,"one process, 100 expressions via stdin; wall time 17.067 ms; includes process startup and I/O"
-C++,cpp,batch_time_ms,trig_100,passed,17.0673,ms,17.0673,17.0673,17.0673,1,wall time for one stdin process evaluating 100 expressions
-C++,cpp,peak_memory_mb,trig_100,passed,2.660156,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C++,cpp,batch_throughput_expr_per_sec,trig_100,passed,4796.968316,expr/s,4796.968316,4796.968316,4796.968316,1,"one process, 100 expressions via stdin; wall time 20.846 ms; includes process startup and I/O"
+C++,cpp,batch_time_ms,trig_100,passed,20.8465,ms,20.8465,20.8465,20.8465,1,wall time for one stdin process evaluating 100 expressions
+C++,cpp,peak_memory_mb,trig_100,passed,2.636719,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C++,cpp,batch_correctness_pass_rate,trig_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-C++,cpp,batch_throughput_expr_per_sec,nested_100,passed,4324.343024,expr/s,4324.343024,4324.343024,4324.343024,1,"one process, 100 expressions via stdin; wall time 23.125 ms; includes process startup and I/O"
-C++,cpp,batch_time_ms,nested_100,passed,23.1249,ms,23.1249,23.1249,23.1249,1,wall time for one stdin process evaluating 100 expressions
-C++,cpp,peak_memory_mb,nested_100,passed,3.429688,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C++,cpp,batch_throughput_expr_per_sec,nested_100,passed,3502.246691,expr/s,3502.246691,3502.246691,3502.246691,1,"one process, 100 expressions via stdin; wall time 28.553 ms; includes process startup and I/O"
+C++,cpp,batch_time_ms,nested_100,passed,28.5531,ms,28.5531,28.5531,28.5531,1,wall time for one stdin process evaluating 100 expressions
+C++,cpp,peak_memory_mb,nested_100,passed,2.875,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C++,cpp,batch_correctness_pass_rate,nested_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-C++,cpp,batch_throughput_expr_per_sec,precision_50,passed,2177.302062,expr/s,2177.302062,2177.302062,2177.302062,1,"one process, 50 expressions via stdin; wall time 22.964 ms; includes process startup and I/O"
-C++,cpp,batch_time_ms,precision_50,passed,22.9642,ms,22.9642,22.9642,22.9642,1,wall time for one stdin process evaluating 50 expressions
-C++,cpp,peak_memory_mb,precision_50,passed,3.0,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C++,cpp,batch_throughput_expr_per_sec,precision_50,passed,1990.239864,expr/s,1990.239864,1990.239864,1990.239864,1,"one process, 50 expressions via stdin; wall time 25.123 ms; includes process startup and I/O"
+C++,cpp,batch_time_ms,precision_50,passed,25.1226,ms,25.1226,25.1226,25.1226,1,wall time for one stdin process evaluating 50 expressions
+C++,cpp,peak_memory_mb,precision_50,passed,2.777344,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C++,cpp,batch_correctness_pass_rate,precision_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
-C++,cpp,batch_throughput_expr_per_sec,errors_50,passed,2995.195706,expr/s,2995.195706,2995.195706,2995.195706,1,"one process, 50 expressions via stdin; wall time 16.693 ms; includes process startup and I/O"
-C++,cpp,batch_time_ms,errors_50,passed,16.6934,ms,16.6934,16.6934,16.6934,1,wall time for one stdin process evaluating 50 expressions
-C++,cpp,peak_memory_mb,errors_50,passed,2.550781,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C++,cpp,batch_throughput_expr_per_sec,errors_50,passed,2269.488094,expr/s,2269.488094,2269.488094,2269.488094,1,"one process, 50 expressions via stdin; wall time 22.031 ms; includes process startup and I/O"
+C++,cpp,batch_time_ms,errors_50,passed,22.0314,ms,22.0314,22.0314,22.0314,1,wall time for one stdin process evaluating 50 expressions
+C++,cpp,peak_memory_mb,errors_50,passed,2.914062,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C++,cpp,batch_correctness_pass_rate,errors_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
-C#,csharp,build_time_ms,,passed,681.417,ms,681.417,681.417,681.417,1,wall time around manifest build command (depends on toolchain/OS caches)
-C#,csharp,cold_startup_ms,,passed,49.1135,ms,49.1135,49.1135,49.1135,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
-C#,csharp,warm_e2e_ms,,passed,56.2693,ms,56.2693,92.41486,95.591452,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
+C#,csharp,build_time_ms,,passed,663.8783,ms,663.8783,663.8783,663.8783,1,wall time around manifest build command (depends on toolchain/OS caches)
+C#,csharp,cold_startup_ms,,passed,56.2284,ms,56.2284,56.2284,56.2284,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
+C#,csharp,warm_e2e_ms,,passed,61.0359,ms,61.0359,70.94936,72.542032,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
 C#,csharp,in_process_computation_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
 C#,csharp,parsing_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
-C#,csharp,batch_throughput_expr_per_sec,mixed_1000,passed,15414.519553,expr/s,15414.519553,15414.519553,15414.519553,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
-C#,csharp,peak_memory_mb,mixed_1000,passed,20.921875,MB,21.292969,21.644922,21.666484,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 21.671875 MB (mixed_100); single-shot processes are too short to sample reliably
+C#,csharp,batch_throughput_expr_per_sec,mixed_1000,passed,18532.040044,expr/s,18532.040044,18532.040044,18532.040044,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
+C#,csharp,peak_memory_mb,mixed_1000,passed,18.089844,MB,20.117188,21.288672,21.407734,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 21.4375 MB (single); single-shot processes are too short to sample reliably
 C#,csharp,artifact_size_bytes,,passed,14848,bytes,14848.0,14848.0,14848.0,1,largest compiled artifact: out/calc.dll (1 candidate artifact file(s); excludes obj/ intermediates and debug symbols)
 C#,csharp,source_size_bytes,,passed,21637,bytes,21637.0,21637.0,21637.0,1,"sum of 2 source/build file(s) listed in manifest: Program.cs, calc.csproj"
 C#,csharp,loc,,passed,629,lines,629.0,629.0,629.0,1,"non-empty, non-comment-ish lines across source files (heuristic)"
 C#,csharp,accuracy,,passed,1.0,ratio,1.0,1.0,1.0,1,accuracy from correctness report pass rate (186/186 tests passed)
 C#,csharp,test_pass_rate,,passed,1.0,ratio,1.0,1.0,1.0,1,"186/186 shared tests passed (correctness report); skipped=0, timeouts=0"
 C#,csharp,feature_coverage,,passed,1.0,ratio,1.0,1.0,1.0,1,9/9 spec categories supported; missing: none
-C#,csharp,batch_throughput_expr_per_sec,single,passed,14.612897,expr/s,14.612897,14.612897,14.612897,1,"one process, 1 expressions via stdin; wall time 68.433 ms; includes process startup and I/O"
-C#,csharp,batch_time_ms,single,passed,68.4327,ms,68.4327,68.4327,68.4327,1,wall time for one stdin process evaluating 1 expressions
-C#,csharp,peak_memory_mb,single,passed,17.320312,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C#,csharp,batch_throughput_expr_per_sec,single,passed,15.808777,expr/s,15.808777,15.808777,15.808777,1,"one process, 1 expressions via stdin; wall time 63.256 ms; includes process startup and I/O"
+C#,csharp,batch_time_ms,single,passed,63.256,ms,63.256,63.256,63.256,1,wall time for one stdin process evaluating 1 expressions
+C#,csharp,peak_memory_mb,single,passed,21.4375,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C#,csharp,batch_correctness_pass_rate,single,passed,1.0,ratio,,,,,verified 1/1; mismatches 0
-C#,csharp,batch_throughput_expr_per_sec,mixed_100,passed,1648.755684,expr/s,1648.755684,1648.755684,1648.755684,1,"one process, 100 expressions via stdin; wall time 60.652 ms; includes process startup and I/O"
-C#,csharp,batch_time_ms,mixed_100,passed,60.6518,ms,60.6518,60.6518,60.6518,1,wall time for one stdin process evaluating 100 expressions
-C#,csharp,peak_memory_mb,mixed_100,passed,21.671875,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C#,csharp,batch_throughput_expr_per_sec,mixed_100,passed,1481.927157,expr/s,1481.927157,1481.927157,1481.927157,1,"one process, 100 expressions via stdin; wall time 67.480 ms; includes process startup and I/O"
+C#,csharp,batch_time_ms,mixed_100,passed,67.4797,ms,67.4797,67.4797,67.4797,1,wall time for one stdin process evaluating 100 expressions
+C#,csharp,peak_memory_mb,mixed_100,passed,20.941406,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C#,csharp,batch_correctness_pass_rate,mixed_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-C#,csharp,batch_throughput_expr_per_sec,mixed_1000,passed,15414.519553,expr/s,15414.519553,15414.519553,15414.519553,1,"one process, 1000 expressions via stdin; wall time 64.874 ms; includes process startup and I/O"
-C#,csharp,batch_time_ms,mixed_1000,passed,64.8739,ms,64.8739,64.8739,64.8739,1,wall time for one stdin process evaluating 1000 expressions
-C#,csharp,peak_memory_mb,mixed_1000,passed,20.921875,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C#,csharp,batch_throughput_expr_per_sec,mixed_1000,passed,18532.040044,expr/s,18532.040044,18532.040044,18532.040044,1,"one process, 1000 expressions via stdin; wall time 53.961 ms; includes process startup and I/O"
+C#,csharp,batch_time_ms,mixed_1000,passed,53.9606,ms,53.9606,53.9606,53.9606,1,wall time for one stdin process evaluating 1000 expressions
+C#,csharp,peak_memory_mb,mixed_1000,passed,18.089844,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C#,csharp,batch_correctness_pass_rate,mixed_1000,passed,1.0,ratio,,,,,verified 1000/1000; mismatches 0
-C#,csharp,batch_throughput_expr_per_sec,trig_100,passed,1885.668168,expr/s,1885.668168,1885.668168,1885.668168,1,"one process, 100 expressions via stdin; wall time 53.032 ms; includes process startup and I/O"
-C#,csharp,batch_time_ms,trig_100,passed,53.0316,ms,53.0316,53.0316,53.0316,1,wall time for one stdin process evaluating 100 expressions
-C#,csharp,peak_memory_mb,trig_100,passed,21.292969,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C#,csharp,batch_throughput_expr_per_sec,trig_100,passed,1982.097694,expr/s,1982.097694,1982.097694,1982.097694,1,"one process, 100 expressions via stdin; wall time 50.452 ms; includes process startup and I/O"
+C#,csharp,batch_time_ms,trig_100,passed,50.4516,ms,50.4516,50.4516,50.4516,1,wall time for one stdin process evaluating 100 expressions
+C#,csharp,peak_memory_mb,trig_100,passed,20.117188,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C#,csharp,batch_correctness_pass_rate,trig_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-C#,csharp,batch_throughput_expr_per_sec,nested_100,passed,1679.850695,expr/s,1679.850695,1679.850695,1679.850695,1,"one process, 100 expressions via stdin; wall time 59.529 ms; includes process startup and I/O"
-C#,csharp,batch_time_ms,nested_100,passed,59.5291,ms,59.5291,59.5291,59.5291,1,wall time for one stdin process evaluating 100 expressions
-C#,csharp,peak_memory_mb,nested_100,passed,21.582031,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C#,csharp,batch_throughput_expr_per_sec,nested_100,passed,1681.686934,expr/s,1681.686934,1681.686934,1681.686934,1,"one process, 100 expressions via stdin; wall time 59.464 ms; includes process startup and I/O"
+C#,csharp,batch_time_ms,nested_100,passed,59.4641,ms,59.4641,59.4641,59.4641,1,wall time for one stdin process evaluating 100 expressions
+C#,csharp,peak_memory_mb,nested_100,passed,20.625,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C#,csharp,batch_correctness_pass_rate,nested_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-C#,csharp,batch_throughput_expr_per_sec,precision_50,passed,1013.331388,expr/s,1013.331388,1013.331388,1013.331388,1,"one process, 50 expressions via stdin; wall time 49.342 ms; includes process startup and I/O"
-C#,csharp,batch_time_ms,precision_50,passed,49.3422,ms,49.3422,49.3422,49.3422,1,wall time for one stdin process evaluating 50 expressions
-C#,csharp,peak_memory_mb,precision_50,passed,20.785156,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C#,csharp,batch_throughput_expr_per_sec,precision_50,passed,1062.69248,expr/s,1062.69248,1062.69248,1062.69248,1,"one process, 50 expressions via stdin; wall time 47.050 ms; includes process startup and I/O"
+C#,csharp,batch_time_ms,precision_50,passed,47.0503,ms,47.0503,47.0503,47.0503,1,wall time for one stdin process evaluating 50 expressions
+C#,csharp,peak_memory_mb,precision_50,passed,17.144531,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C#,csharp,batch_correctness_pass_rate,precision_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
-C#,csharp,batch_throughput_expr_per_sec,errors_50,passed,817.533143,expr/s,817.533143,817.533143,817.533143,1,"one process, 50 expressions via stdin; wall time 61.160 ms; includes process startup and I/O"
-C#,csharp,batch_time_ms,errors_50,passed,61.1596,ms,61.1596,61.1596,61.1596,1,wall time for one stdin process evaluating 50 expressions
-C#,csharp,peak_memory_mb,errors_50,passed,21.53125,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+C#,csharp,batch_throughput_expr_per_sec,errors_50,passed,1068.864823,expr/s,1068.864823,1068.864823,1068.864823,1,"one process, 50 expressions via stdin; wall time 46.779 ms; includes process startup and I/O"
+C#,csharp,batch_time_ms,errors_50,passed,46.7786,ms,46.7786,46.7786,46.7786,1,wall time for one stdin process evaluating 50 expressions
+C#,csharp,peak_memory_mb,errors_50,passed,18.8125,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 C#,csharp,batch_correctness_pass_rate,errors_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
-Java,java,build_time_ms,,passed,495.3587,ms,495.3587,495.3587,495.3587,1,wall time around manifest build command (depends on toolchain/OS caches)
-Java,java,cold_startup_ms,,passed,67.8634,ms,67.8634,67.8634,67.8634,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
-Java,java,warm_e2e_ms,,passed,69.5094,ms,69.5094,79.01332,80.264504,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
+Java,java,build_time_ms,,passed,462.8621,ms,462.8621,462.8621,462.8621,1,wall time around manifest build command (depends on toolchain/OS caches)
+Java,java,cold_startup_ms,,passed,85.9403,ms,85.9403,85.9403,85.9403,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
+Java,java,warm_e2e_ms,,passed,70.1334,ms,70.1334,71.99244,72.159928,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
 Java,java,in_process_computation_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
 Java,java,parsing_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
-Java,java,batch_throughput_expr_per_sec,mixed_1000,passed,8397.109379,expr/s,8397.109379,8397.109379,8397.109379,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
-Java,java,peak_memory_mb,mixed_1000,passed,46.507812,MB,37.539062,44.465234,46.099296,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 46.507812 MB (mixed_1000); single-shot processes are too short to sample reliably
+Java,java,batch_throughput_expr_per_sec,mixed_1000,passed,10285.092478,expr/s,10285.092478,10285.092478,10285.092478,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
+Java,java,peak_memory_mb,mixed_1000,passed,45.828125,MB,37.695312,43.974219,45.457344,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 45.828125 MB (mixed_1000); single-shot processes are too short to sample reliably
 Java,java,artifact_size_bytes,,passed,7309,bytes,7309.0,7309.0,7309.0,1,largest compiled artifact: Calc.class (5 candidate artifact file(s); excludes obj/ intermediates and debug symbols)
 Java,java,source_size_bytes,,passed,18562,bytes,18562.0,18562.0,18562.0,1,sum of 1 source/build file(s) listed in manifest: Calc.java
 Java,java,loc,,passed,511,lines,511.0,511.0,511.0,1,"non-empty, non-comment-ish lines across source files (heuristic)"
 Java,java,accuracy,,passed,1.0,ratio,1.0,1.0,1.0,1,accuracy from correctness report pass rate (186/186 tests passed)
 Java,java,test_pass_rate,,passed,1.0,ratio,1.0,1.0,1.0,1,"186/186 shared tests passed (correctness report); skipped=0, timeouts=0"
 Java,java,feature_coverage,,passed,1.0,ratio,1.0,1.0,1.0,1,9/9 spec categories supported; missing: none
-Java,java,batch_throughput_expr_per_sec,single,passed,12.860512,expr/s,12.860512,12.860512,12.860512,1,"one process, 1 expressions via stdin; wall time 77.757 ms; includes process startup and I/O"
-Java,java,batch_time_ms,single,passed,77.7574,ms,77.7574,77.7574,77.7574,1,wall time for one stdin process evaluating 1 expressions
-Java,java,peak_memory_mb,single,passed,36.292969,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Java,java,batch_throughput_expr_per_sec,single,passed,17.683716,expr/s,17.683716,17.683716,17.683716,1,"one process, 1 expressions via stdin; wall time 56.549 ms; includes process startup and I/O"
+Java,java,batch_time_ms,single,passed,56.5492,ms,56.5492,56.5492,56.5492,1,wall time for one stdin process evaluating 1 expressions
+Java,java,peak_memory_mb,single,passed,37.585938,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Java,java,batch_correctness_pass_rate,single,passed,1.0,ratio,,,,,verified 1/1; mismatches 0
-Java,java,batch_throughput_expr_per_sec,mixed_100,passed,1169.535928,expr/s,1169.535928,1169.535928,1169.535928,1,"one process, 100 expressions via stdin; wall time 85.504 ms; includes process startup and I/O"
-Java,java,batch_time_ms,mixed_100,passed,85.504,ms,85.504,85.504,85.504,1,wall time for one stdin process evaluating 100 expressions
-Java,java,peak_memory_mb,mixed_100,passed,37.539062,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Java,java,batch_throughput_expr_per_sec,mixed_100,passed,1346.181288,expr/s,1346.181288,1346.181288,1346.181288,1,"one process, 100 expressions via stdin; wall time 74.284 ms; includes process startup and I/O"
+Java,java,batch_time_ms,mixed_100,passed,74.2842,ms,74.2842,74.2842,74.2842,1,wall time for one stdin process evaluating 100 expressions
+Java,java,peak_memory_mb,mixed_100,passed,37.316406,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Java,java,batch_correctness_pass_rate,mixed_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-Java,java,batch_throughput_expr_per_sec,mixed_1000,passed,8397.109379,expr/s,8397.109379,8397.109379,8397.109379,1,"one process, 1000 expressions via stdin; wall time 119.089 ms; includes process startup and I/O"
-Java,java,batch_time_ms,mixed_1000,passed,119.0886,ms,119.0886,119.0886,119.0886,1,wall time for one stdin process evaluating 1000 expressions
-Java,java,peak_memory_mb,mixed_1000,passed,46.507812,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Java,java,batch_throughput_expr_per_sec,mixed_1000,passed,10285.092478,expr/s,10285.092478,10285.092478,10285.092478,1,"one process, 1000 expressions via stdin; wall time 97.228 ms; includes process startup and I/O"
+Java,java,batch_time_ms,mixed_1000,passed,97.2281,ms,97.2281,97.2281,97.2281,1,wall time for one stdin process evaluating 1000 expressions
+Java,java,peak_memory_mb,mixed_1000,passed,45.828125,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Java,java,batch_correctness_pass_rate,mixed_1000,passed,1.0,ratio,,,,,verified 1000/1000; mismatches 0
-Java,java,batch_throughput_expr_per_sec,trig_100,passed,1299.660009,expr/s,1299.660009,1299.660009,1299.660009,1,"one process, 100 expressions via stdin; wall time 76.943 ms; includes process startup and I/O"
-Java,java,batch_time_ms,trig_100,passed,76.9432,ms,76.9432,76.9432,76.9432,1,wall time for one stdin process evaluating 100 expressions
-Java,java,peak_memory_mb,trig_100,passed,38.253906,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Java,java,batch_throughput_expr_per_sec,trig_100,passed,1266.013488,expr/s,1266.013488,1266.013488,1266.013488,1,"one process, 100 expressions via stdin; wall time 78.988 ms; includes process startup and I/O"
+Java,java,batch_time_ms,trig_100,passed,78.9881,ms,78.9881,78.9881,78.9881,1,wall time for one stdin process evaluating 100 expressions
+Java,java,peak_memory_mb,trig_100,passed,38.472656,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Java,java,batch_correctness_pass_rate,trig_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-Java,java,batch_throughput_expr_per_sec,nested_100,passed,1209.647666,expr/s,1209.647666,1209.647666,1209.647666,1,"one process, 100 expressions via stdin; wall time 82.669 ms; includes process startup and I/O"
-Java,java,batch_time_ms,nested_100,passed,82.6687,ms,82.6687,82.6687,82.6687,1,wall time for one stdin process evaluating 100 expressions
-Java,java,peak_memory_mb,nested_100,passed,39.699219,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Java,java,batch_throughput_expr_per_sec,nested_100,passed,1112.780282,expr/s,1112.780282,1112.780282,1112.780282,1,"one process, 100 expressions via stdin; wall time 89.865 ms; includes process startup and I/O"
+Java,java,batch_time_ms,nested_100,passed,89.865,ms,89.865,89.865,89.865,1,wall time for one stdin process evaluating 100 expressions
+Java,java,peak_memory_mb,nested_100,passed,39.648438,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Java,java,batch_correctness_pass_rate,nested_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-Java,java,batch_throughput_expr_per_sec,precision_50,passed,751.127442,expr/s,751.127442,751.127442,751.127442,1,"one process, 50 expressions via stdin; wall time 66.567 ms; includes process startup and I/O"
-Java,java,batch_time_ms,precision_50,passed,66.5666,ms,66.5666,66.5666,66.5666,1,wall time for one stdin process evaluating 50 expressions
-Java,java,peak_memory_mb,precision_50,passed,37.0625,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Java,java,batch_throughput_expr_per_sec,precision_50,passed,785.020552,expr/s,785.020552,785.020552,785.020552,1,"one process, 50 expressions via stdin; wall time 63.693 ms; includes process startup and I/O"
+Java,java,batch_time_ms,precision_50,passed,63.6926,ms,63.6926,63.6926,63.6926,1,wall time for one stdin process evaluating 50 expressions
+Java,java,peak_memory_mb,precision_50,passed,36.464844,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Java,java,batch_correctness_pass_rate,precision_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
-Java,java,batch_throughput_expr_per_sec,errors_50,passed,764.143922,expr/s,764.143922,764.143922,764.143922,1,"one process, 50 expressions via stdin; wall time 65.433 ms; includes process startup and I/O"
-Java,java,batch_time_ms,errors_50,passed,65.4327,ms,65.4327,65.4327,65.4327,1,wall time for one stdin process evaluating 50 expressions
-Java,java,peak_memory_mb,errors_50,passed,37.136719,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Java,java,batch_throughput_expr_per_sec,errors_50,passed,727.763902,expr/s,727.763902,727.763902,727.763902,1,"one process, 50 expressions via stdin; wall time 68.704 ms; includes process startup and I/O"
+Java,java,batch_time_ms,errors_50,passed,68.7036,ms,68.7036,68.7036,68.7036,1,wall time for one stdin process evaluating 50 expressions
+Java,java,peak_memory_mb,errors_50,passed,37.695312,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Java,java,batch_correctness_pass_rate,errors_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
 JavaScript,javascript,build_time_ms,,unavailable,,ms,,,,,no build step (manifest build is null)
-JavaScript,javascript,cold_startup_ms,,passed,67.1466,ms,67.1466,67.1466,67.1466,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
-JavaScript,javascript,warm_e2e_ms,,passed,49.9961,ms,49.9961,81.68196,83.717192,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
+JavaScript,javascript,cold_startup_ms,,passed,69.4694,ms,69.4694,69.4694,69.4694,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
+JavaScript,javascript,warm_e2e_ms,,passed,54.6035,ms,54.6035,64.90408,66.262736,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
 JavaScript,javascript,in_process_computation_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
 JavaScript,javascript,parsing_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
-JavaScript,javascript,batch_throughput_expr_per_sec,mixed_1000,passed,14388.841166,expr/s,14388.841166,14388.841166,14388.841166,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
-JavaScript,javascript,peak_memory_mb,mixed_1000,passed,48.226562,MB,46.390625,48.20664,48.222578,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 48.226562 MB (mixed_1000); single-shot processes are too short to sample reliably
+JavaScript,javascript,batch_throughput_expr_per_sec,mixed_1000,passed,16270.480467,expr/s,16270.480467,16270.480467,16270.480467,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
+JavaScript,javascript,peak_memory_mb,mixed_1000,passed,48.992188,MB,47.503906,48.717969,48.937344,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 48.992188 MB (mixed_1000); single-shot processes are too short to sample reliably
 JavaScript,javascript,artifact_size_bytes,,unavailable,,bytes,,,,,no compiled artifact found (interpreted implementation or build produced no artifact)
 JavaScript,javascript,source_size_bytes,,passed,12319,bytes,12319.0,12319.0,12319.0,1,sum of 1 source/build file(s) listed in manifest: calc.js
 JavaScript,javascript,loc,,passed,442,lines,442.0,442.0,442.0,1,"non-empty, non-comment-ish lines across source files (heuristic)"
 JavaScript,javascript,accuracy,,passed,1.0,ratio,1.0,1.0,1.0,1,accuracy from correctness report pass rate (186/186 tests passed)
 JavaScript,javascript,test_pass_rate,,passed,1.0,ratio,1.0,1.0,1.0,1,"186/186 shared tests passed (correctness report); skipped=0, timeouts=0"
 JavaScript,javascript,feature_coverage,,passed,1.0,ratio,1.0,1.0,1.0,1,9/9 spec categories supported; missing: none
-JavaScript,javascript,batch_throughput_expr_per_sec,single,passed,17.1516,expr/s,17.1516,17.1516,17.1516,1,"one process, 1 expressions via stdin; wall time 58.304 ms; includes process startup and I/O"
-JavaScript,javascript,batch_time_ms,single,passed,58.3036,ms,58.3036,58.3036,58.3036,1,wall time for one stdin process evaluating 1 expressions
-JavaScript,javascript,peak_memory_mb,single,passed,38.753906,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+JavaScript,javascript,batch_throughput_expr_per_sec,single,passed,17.420176,expr/s,17.420176,17.420176,17.420176,1,"one process, 1 expressions via stdin; wall time 57.405 ms; includes process startup and I/O"
+JavaScript,javascript,batch_time_ms,single,passed,57.4047,ms,57.4047,57.4047,57.4047,1,wall time for one stdin process evaluating 1 expressions
+JavaScript,javascript,peak_memory_mb,single,passed,47.476562,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 JavaScript,javascript,batch_correctness_pass_rate,single,passed,1.0,ratio,,,,,verified 1/1; mismatches 0
-JavaScript,javascript,batch_throughput_expr_per_sec,mixed_100,passed,1673.362907,expr/s,1673.362907,1673.362907,1673.362907,1,"one process, 100 expressions via stdin; wall time 59.760 ms; includes process startup and I/O"
-JavaScript,javascript,batch_time_ms,mixed_100,passed,59.7599,ms,59.7599,59.7599,59.7599,1,wall time for one stdin process evaluating 100 expressions
-JavaScript,javascript,peak_memory_mb,mixed_100,passed,38.691406,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+JavaScript,javascript,batch_throughput_expr_per_sec,mixed_100,passed,1830.636805,expr/s,1830.636805,1830.636805,1830.636805,1,"one process, 100 expressions via stdin; wall time 54.626 ms; includes process startup and I/O"
+JavaScript,javascript,batch_time_ms,mixed_100,passed,54.6258,ms,54.6258,54.6258,54.6258,1,wall time for one stdin process evaluating 100 expressions
+JavaScript,javascript,peak_memory_mb,mixed_100,passed,38.785156,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 JavaScript,javascript,batch_correctness_pass_rate,mixed_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-JavaScript,javascript,batch_throughput_expr_per_sec,mixed_1000,passed,14388.841166,expr/s,14388.841166,14388.841166,14388.841166,1,"one process, 1000 expressions via stdin; wall time 69.498 ms; includes process startup and I/O"
-JavaScript,javascript,batch_time_ms,mixed_1000,passed,69.4983,ms,69.4983,69.4983,69.4983,1,wall time for one stdin process evaluating 1000 expressions
-JavaScript,javascript,peak_memory_mb,mixed_1000,passed,48.226562,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+JavaScript,javascript,batch_throughput_expr_per_sec,mixed_1000,passed,16270.480467,expr/s,16270.480467,16270.480467,16270.480467,1,"one process, 1000 expressions via stdin; wall time 61.461 ms; includes process startup and I/O"
+JavaScript,javascript,batch_time_ms,mixed_1000,passed,61.461,ms,61.461,61.461,61.461,1,wall time for one stdin process evaluating 1000 expressions
+JavaScript,javascript,peak_memory_mb,mixed_1000,passed,48.992188,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 JavaScript,javascript,batch_correctness_pass_rate,mixed_1000,passed,1.0,ratio,,,,,verified 1000/1000; mismatches 0
-JavaScript,javascript,batch_throughput_expr_per_sec,trig_100,passed,1701.004273,expr/s,1701.004273,1701.004273,1701.004273,1,"one process, 100 expressions via stdin; wall time 58.789 ms; includes process startup and I/O"
-JavaScript,javascript,batch_time_ms,trig_100,passed,58.7888,ms,58.7888,58.7888,58.7888,1,wall time for one stdin process evaluating 100 expressions
-JavaScript,javascript,peak_memory_mb,trig_100,passed,48.160156,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+JavaScript,javascript,batch_throughput_expr_per_sec,trig_100,passed,1403.199576,expr/s,1403.199576,1403.199576,1403.199576,1,"one process, 100 expressions via stdin; wall time 71.266 ms; includes process startup and I/O"
+JavaScript,javascript,batch_time_ms,trig_100,passed,71.2657,ms,71.2657,71.2657,71.2657,1,wall time for one stdin process evaluating 100 expressions
+JavaScript,javascript,peak_memory_mb,trig_100,passed,48.078125,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 JavaScript,javascript,batch_correctness_pass_rate,trig_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-JavaScript,javascript,batch_throughput_expr_per_sec,nested_100,passed,2369.668246,expr/s,2369.668246,2369.668246,2369.668246,1,"one process, 100 expressions via stdin; wall time 42.200 ms; includes process startup and I/O"
-JavaScript,javascript,batch_time_ms,nested_100,passed,42.2,ms,42.2,42.2,42.2,1,wall time for one stdin process evaluating 100 expressions
-JavaScript,javascript,peak_memory_mb,nested_100,passed,46.4375,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+JavaScript,javascript,batch_throughput_expr_per_sec,nested_100,passed,2209.729883,expr/s,2209.729883,2209.729883,2209.729883,1,"one process, 100 expressions via stdin; wall time 45.254 ms; includes process startup and I/O"
+JavaScript,javascript,batch_time_ms,nested_100,passed,45.2544,ms,45.2544,45.2544,45.2544,1,wall time for one stdin process evaluating 100 expressions
+JavaScript,javascript,peak_memory_mb,nested_100,passed,38.992188,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 JavaScript,javascript,batch_correctness_pass_rate,nested_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-JavaScript,javascript,batch_throughput_expr_per_sec,precision_50,passed,1287.73382,expr/s,1287.73382,1287.73382,1287.73382,1,"one process, 50 expressions via stdin; wall time 38.828 ms; includes process startup and I/O"
-JavaScript,javascript,batch_time_ms,precision_50,passed,38.8279,ms,38.8279,38.8279,38.8279,1,wall time for one stdin process evaluating 50 expressions
-JavaScript,javascript,peak_memory_mb,precision_50,passed,44.65625,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+JavaScript,javascript,batch_throughput_expr_per_sec,precision_50,passed,732.944384,expr/s,732.944384,732.944384,732.944384,1,"one process, 50 expressions via stdin; wall time 68.218 ms; includes process startup and I/O"
+JavaScript,javascript,batch_time_ms,precision_50,passed,68.218,ms,68.218,68.218,68.218,1,wall time for one stdin process evaluating 50 expressions
+JavaScript,javascript,peak_memory_mb,precision_50,passed,48.070312,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 JavaScript,javascript,batch_correctness_pass_rate,precision_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
-JavaScript,javascript,batch_throughput_expr_per_sec,errors_50,passed,902.720982,expr/s,902.720982,902.720982,902.720982,1,"one process, 50 expressions via stdin; wall time 55.388 ms; includes process startup and I/O"
-JavaScript,javascript,batch_time_ms,errors_50,passed,55.3881,ms,55.3881,55.3881,55.3881,1,wall time for one stdin process evaluating 50 expressions
-JavaScript,javascript,peak_memory_mb,errors_50,passed,46.390625,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+JavaScript,javascript,batch_throughput_expr_per_sec,errors_50,passed,743.579562,expr/s,743.579562,743.579562,743.579562,1,"one process, 50 expressions via stdin; wall time 67.242 ms; includes process startup and I/O"
+JavaScript,javascript,batch_time_ms,errors_50,passed,67.2423,ms,67.2423,67.2423,67.2423,1,wall time for one stdin process evaluating 50 expressions
+JavaScript,javascript,peak_memory_mb,errors_50,passed,47.503906,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 JavaScript,javascript,batch_correctness_pass_rate,errors_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
 PowerShell,powershell,build_time_ms,,unavailable,,ms,,,,,no build step (manifest build is null)
-PowerShell,powershell,cold_startup_ms,,passed,274.4243,ms,274.4243,274.4243,274.4243,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
-PowerShell,powershell,warm_e2e_ms,,passed,255.7755,ms,255.7755,287.89462,292.288204,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
+PowerShell,powershell,cold_startup_ms,,passed,309.4804,ms,309.4804,309.4804,309.4804,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
+PowerShell,powershell,warm_e2e_ms,,passed,266.0427,ms,266.0427,279.6103,281.18966,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
 PowerShell,powershell,in_process_computation_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
 PowerShell,powershell,parsing_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
-PowerShell,powershell,batch_throughput_expr_per_sec,mixed_1000,passed,792.351086,expr/s,792.351086,792.351086,792.351086,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
-PowerShell,powershell,peak_memory_mb,mixed_1000,passed,176.203125,MB,167.390625,178.772266,179.466953,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 179.640625 MB (trig_100); single-shot processes are too short to sample reliably
+PowerShell,powershell,batch_throughput_expr_per_sec,mixed_1000,passed,793.617348,expr/s,793.617348,793.617348,793.617348,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
+PowerShell,powershell,peak_memory_mb,mixed_1000,passed,176.3125,MB,176.203125,187.063281,190.593906,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 191.476562 MB (trig_100); single-shot processes are too short to sample reliably
 PowerShell,powershell,artifact_size_bytes,,unavailable,,bytes,,,,,no compiled artifact found (interpreted implementation or build produced no artifact)
 PowerShell,powershell,source_size_bytes,,passed,17763,bytes,17763.0,17763.0,17763.0,1,sum of 1 source/build file(s) listed in manifest: calc.ps1
 PowerShell,powershell,loc,,passed,549,lines,549.0,549.0,549.0,1,"non-empty, non-comment-ish lines across source files (heuristic)"
 PowerShell,powershell,accuracy,,passed,1.0,ratio,1.0,1.0,1.0,1,accuracy from correctness report pass rate (186/186 tests passed)
 PowerShell,powershell,test_pass_rate,,passed,1.0,ratio,1.0,1.0,1.0,1,"186/186 shared tests passed (correctness report); skipped=0, timeouts=0"
 PowerShell,powershell,feature_coverage,,passed,1.0,ratio,1.0,1.0,1.0,1,9/9 spec categories supported; missing: none
-PowerShell,powershell,batch_throughput_expr_per_sec,single,passed,3.723163,expr/s,3.723163,3.723163,3.723163,1,"one process, 1 expressions via stdin; wall time 268.589 ms; includes process startup and I/O"
-PowerShell,powershell,batch_time_ms,single,passed,268.5888,ms,268.5888,268.5888,268.5888,1,wall time for one stdin process evaluating 1 expressions
-PowerShell,powershell,peak_memory_mb,single,passed,77.679688,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+PowerShell,powershell,batch_throughput_expr_per_sec,single,passed,3.564183,expr/s,3.564183,3.564183,3.564183,1,"one process, 1 expressions via stdin; wall time 280.569 ms; includes process startup and I/O"
+PowerShell,powershell,batch_time_ms,single,passed,280.5692,ms,280.5692,280.5692,280.5692,1,wall time for one stdin process evaluating 1 expressions
+PowerShell,powershell,peak_memory_mb,single,passed,78.558594,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 PowerShell,powershell,batch_correctness_pass_rate,single,passed,1.0,ratio,,,,,verified 1/1; mismatches 0
-PowerShell,powershell,batch_throughput_expr_per_sec,mixed_100,passed,211.004875,expr/s,211.004875,211.004875,211.004875,1,"one process, 100 expressions via stdin; wall time 473.923 ms; includes process startup and I/O"
-PowerShell,powershell,batch_time_ms,mixed_100,passed,473.9227,ms,473.9227,473.9227,473.9227,1,wall time for one stdin process evaluating 100 expressions
-PowerShell,powershell,peak_memory_mb,mixed_100,passed,167.054688,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+PowerShell,powershell,batch_throughput_expr_per_sec,mixed_100,passed,211.055465,expr/s,211.055465,211.055465,211.055465,1,"one process, 100 expressions via stdin; wall time 473.809 ms; includes process startup and I/O"
+PowerShell,powershell,batch_time_ms,mixed_100,passed,473.8091,ms,473.8091,473.8091,473.8091,1,wall time for one stdin process evaluating 100 expressions
+PowerShell,powershell,peak_memory_mb,mixed_100,passed,176.203125,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 PowerShell,powershell,batch_correctness_pass_rate,mixed_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-PowerShell,powershell,batch_throughput_expr_per_sec,mixed_1000,passed,792.351086,expr/s,792.351086,792.351086,792.351086,1,"one process, 1000 expressions via stdin; wall time 1262.067 ms; includes process startup and I/O"
-PowerShell,powershell,batch_time_ms,mixed_1000,passed,1262.0668,ms,1262.0668,1262.0668,1262.0668,1,wall time for one stdin process evaluating 1000 expressions
-PowerShell,powershell,peak_memory_mb,mixed_1000,passed,176.203125,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+PowerShell,powershell,batch_throughput_expr_per_sec,mixed_1000,passed,793.617348,expr/s,793.617348,793.617348,793.617348,1,"one process, 1000 expressions via stdin; wall time 1260.053 ms; includes process startup and I/O"
+PowerShell,powershell,batch_time_ms,mixed_1000,passed,1260.0531,ms,1260.0531,1260.0531,1260.0531,1,wall time for one stdin process evaluating 1000 expressions
+PowerShell,powershell,peak_memory_mb,mixed_1000,passed,176.3125,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 PowerShell,powershell,batch_correctness_pass_rate,mixed_1000,passed,1.0,ratio,,,,,verified 1000/1000; mismatches 0
-PowerShell,powershell,batch_throughput_expr_per_sec,trig_100,passed,215.341627,expr/s,215.341627,215.341627,215.341627,1,"one process, 100 expressions via stdin; wall time 464.378 ms; includes process startup and I/O"
-PowerShell,powershell,batch_time_ms,trig_100,passed,464.3784,ms,464.3784,464.3784,464.3784,1,wall time for one stdin process evaluating 100 expressions
-PowerShell,powershell,peak_memory_mb,trig_100,passed,179.640625,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+PowerShell,powershell,batch_throughput_expr_per_sec,trig_100,passed,233.360683,expr/s,233.360683,233.360683,233.360683,1,"one process, 100 expressions via stdin; wall time 428.521 ms; includes process startup and I/O"
+PowerShell,powershell,batch_time_ms,trig_100,passed,428.5212,ms,428.5212,428.5212,428.5212,1,wall time for one stdin process evaluating 100 expressions
+PowerShell,powershell,peak_memory_mb,trig_100,passed,191.476562,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 PowerShell,powershell,batch_correctness_pass_rate,trig_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-PowerShell,powershell,batch_throughput_expr_per_sec,nested_100,passed,169.031559,expr/s,169.031559,169.031559,169.031559,1,"one process, 100 expressions via stdin; wall time 591.605 ms; includes process startup and I/O"
-PowerShell,powershell,batch_time_ms,nested_100,passed,591.6055,ms,591.6055,591.6055,591.6055,1,wall time for one stdin process evaluating 100 expressions
-PowerShell,powershell,peak_memory_mb,nested_100,passed,162.460938,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+PowerShell,powershell,batch_throughput_expr_per_sec,nested_100,passed,175.764872,expr/s,175.764872,175.764872,175.764872,1,"one process, 100 expressions via stdin; wall time 568.942 ms; includes process startup and I/O"
+PowerShell,powershell,batch_time_ms,nested_100,passed,568.9419,ms,568.9419,568.9419,568.9419,1,wall time for one stdin process evaluating 100 expressions
+PowerShell,powershell,peak_memory_mb,nested_100,passed,161.628906,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 PowerShell,powershell,batch_correctness_pass_rate,nested_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-PowerShell,powershell,batch_throughput_expr_per_sec,precision_50,passed,131.979714,expr/s,131.979714,131.979714,131.979714,1,"one process, 50 expressions via stdin; wall time 378.846 ms; includes process startup and I/O"
-PowerShell,powershell,batch_time_ms,precision_50,passed,378.8461,ms,378.8461,378.8461,378.8461,1,wall time for one stdin process evaluating 50 expressions
-PowerShell,powershell,peak_memory_mb,precision_50,passed,167.390625,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+PowerShell,powershell,batch_throughput_expr_per_sec,precision_50,passed,123.512722,expr/s,123.512722,123.512722,123.512722,1,"one process, 50 expressions via stdin; wall time 404.817 ms; includes process startup and I/O"
+PowerShell,powershell,batch_time_ms,precision_50,passed,404.8166,ms,404.8166,404.8166,404.8166,1,wall time for one stdin process evaluating 50 expressions
+PowerShell,powershell,peak_memory_mb,precision_50,passed,157.730469,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 PowerShell,powershell,batch_correctness_pass_rate,precision_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
-PowerShell,powershell,batch_throughput_expr_per_sec,errors_50,passed,123.829287,expr/s,123.829287,123.829287,123.829287,1,"one process, 50 expressions via stdin; wall time 403.782 ms; includes process startup and I/O"
-PowerShell,powershell,batch_time_ms,errors_50,passed,403.7817,ms,403.7817,403.7817,403.7817,1,wall time for one stdin process evaluating 50 expressions
-PowerShell,powershell,peak_memory_mb,errors_50,passed,176.746094,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+PowerShell,powershell,batch_throughput_expr_per_sec,errors_50,passed,118.540407,expr/s,118.540407,118.540407,118.540407,1,"one process, 50 expressions via stdin; wall time 421.797 ms; includes process startup and I/O"
+PowerShell,powershell,batch_time_ms,errors_50,passed,421.7971,ms,421.7971,421.7971,421.7971,1,wall time for one stdin process evaluating 50 expressions
+PowerShell,powershell,peak_memory_mb,errors_50,passed,176.765625,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 PowerShell,powershell,batch_correctness_pass_rate,errors_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
 Python,python,build_time_ms,,unavailable,,ms,,,,,no build step (manifest build is null)
-Python,python,cold_startup_ms,,passed,47.7958,ms,47.7958,47.7958,47.7958,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
-Python,python,warm_e2e_ms,,passed,49.0777,ms,49.0777,50.0918,50.13684,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
+Python,python,cold_startup_ms,,passed,50.2409,ms,50.2409,50.2409,50.2409,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
+Python,python,warm_e2e_ms,,passed,55.6096,ms,55.6096,67.1262,68.88012,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
 Python,python,in_process_computation_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
 Python,python,parsing_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
-Python,python,batch_throughput_expr_per_sec,mixed_1000,passed,12321.158386,expr/s,12321.158386,12321.158386,12321.158386,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
-Python,python,peak_memory_mb,mixed_1000,passed,21.558594,MB,9.386719,21.272657,21.501406,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 21.558594 MB (mixed_1000); single-shot processes are too short to sample reliably
+Python,python,batch_throughput_expr_per_sec,mixed_1000,passed,15522.743924,expr/s,15522.743924,15522.743924,15522.743924,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
+Python,python,peak_memory_mb,mixed_1000,passed,21.394531,MB,13.128906,21.086328,21.33289,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 21.394531 MB (mixed_1000); single-shot processes are too short to sample reliably
 Python,python,artifact_size_bytes,,unavailable,,bytes,,,,,no compiled artifact found (interpreted implementation or build produced no artifact)
 Python,python,source_size_bytes,,passed,13423,bytes,13423.0,13423.0,13423.0,1,sum of 1 source/build file(s) listed in manifest: calc.py
 Python,python,loc,,passed,386,lines,386.0,386.0,386.0,1,"non-empty, non-comment-ish lines across source files (heuristic)"
 Python,python,accuracy,,passed,1.0,ratio,1.0,1.0,1.0,1,accuracy from correctness report pass rate (186/186 tests passed)
 Python,python,test_pass_rate,,passed,1.0,ratio,1.0,1.0,1.0,1,"186/186 shared tests passed (correctness report); skipped=0, timeouts=0"
 Python,python,feature_coverage,,passed,1.0,ratio,1.0,1.0,1.0,1,9/9 spec categories supported; missing: none
-Python,python,batch_throughput_expr_per_sec,single,passed,15.797813,expr/s,15.797813,15.797813,15.797813,1,"one process, 1 expressions via stdin; wall time 63.300 ms; includes process startup and I/O"
-Python,python,batch_time_ms,single,passed,63.2999,ms,63.2999,63.2999,63.2999,1,wall time for one stdin process evaluating 1 expressions
-Python,python,peak_memory_mb,single,passed,19.546875,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Python,python,batch_throughput_expr_per_sec,single,passed,18.268377,expr/s,18.268377,18.268377,18.268377,1,"one process, 1 expressions via stdin; wall time 54.739 ms; includes process startup and I/O"
+Python,python,batch_time_ms,single,passed,54.7394,ms,54.7394,54.7394,54.7394,1,wall time for one stdin process evaluating 1 expressions
+Python,python,peak_memory_mb,single,passed,19.21875,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Python,python,batch_correctness_pass_rate,single,passed,1.0,ratio,,,,,verified 1/1; mismatches 0
-Python,python,batch_throughput_expr_per_sec,mixed_100,passed,2009.56957,expr/s,2009.56957,2009.56957,2009.56957,1,"one process, 100 expressions via stdin; wall time 49.762 ms; includes process startup and I/O"
-Python,python,batch_time_ms,mixed_100,passed,49.7619,ms,49.7619,49.7619,49.7619,1,wall time for one stdin process evaluating 100 expressions
-Python,python,peak_memory_mb,mixed_100,passed,8.835938,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Python,python,batch_throughput_expr_per_sec,mixed_100,passed,1966.007726,expr/s,1966.007726,1966.007726,1966.007726,1,"one process, 100 expressions via stdin; wall time 50.865 ms; includes process startup and I/O"
+Python,python,batch_time_ms,mixed_100,passed,50.8645,ms,50.8645,50.8645,50.8645,1,wall time for one stdin process evaluating 100 expressions
+Python,python,peak_memory_mb,mixed_100,passed,12.707031,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Python,python,batch_correctness_pass_rate,mixed_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-Python,python,batch_throughput_expr_per_sec,mixed_1000,passed,12321.158386,expr/s,12321.158386,12321.158386,12321.158386,1,"one process, 1000 expressions via stdin; wall time 81.161 ms; includes process startup and I/O"
-Python,python,batch_time_ms,mixed_1000,passed,81.1612,ms,81.1612,81.1612,81.1612,1,wall time for one stdin process evaluating 1000 expressions
-Python,python,peak_memory_mb,mixed_1000,passed,21.558594,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Python,python,batch_throughput_expr_per_sec,mixed_1000,passed,15522.743924,expr/s,15522.743924,15522.743924,15522.743924,1,"one process, 1000 expressions via stdin; wall time 64.422 ms; includes process startup and I/O"
+Python,python,batch_time_ms,mixed_1000,passed,64.4216,ms,64.4216,64.4216,64.4216,1,wall time for one stdin process evaluating 1000 expressions
+Python,python,peak_memory_mb,mixed_1000,passed,21.394531,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Python,python,batch_correctness_pass_rate,mixed_1000,passed,1.0,ratio,,,,,verified 1000/1000; mismatches 0
-Python,python,batch_throughput_expr_per_sec,trig_100,passed,1943.324873,expr/s,1943.324873,1943.324873,1943.324873,1,"one process, 100 expressions via stdin; wall time 51.458 ms; includes process startup and I/O"
-Python,python,batch_time_ms,trig_100,passed,51.4582,ms,51.4582,51.4582,51.4582,1,wall time for one stdin process evaluating 100 expressions
-Python,python,peak_memory_mb,trig_100,passed,20.605469,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Python,python,batch_throughput_expr_per_sec,trig_100,passed,1712.349292,expr/s,1712.349292,1712.349292,1712.349292,1,"one process, 100 expressions via stdin; wall time 58.399 ms; includes process startup and I/O"
+Python,python,batch_time_ms,trig_100,passed,58.3993,ms,58.3993,58.3993,58.3993,1,wall time for one stdin process evaluating 100 expressions
+Python,python,peak_memory_mb,trig_100,passed,20.367188,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Python,python,batch_correctness_pass_rate,trig_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-Python,python,batch_throughput_expr_per_sec,nested_100,passed,2157.0738,expr/s,2157.0738,2157.0738,2157.0738,1,"one process, 100 expressions via stdin; wall time 46.359 ms; includes process startup and I/O"
-Python,python,batch_time_ms,nested_100,passed,46.3591,ms,46.3591,46.3591,46.3591,1,wall time for one stdin process evaluating 100 expressions
-Python,python,peak_memory_mb,nested_100,passed,8.847656,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Python,python,batch_throughput_expr_per_sec,nested_100,passed,2007.951488,expr/s,2007.951488,2007.951488,2007.951488,1,"one process, 100 expressions via stdin; wall time 49.802 ms; includes process startup and I/O"
+Python,python,batch_time_ms,nested_100,passed,49.802,ms,49.802,49.802,49.802,1,wall time for one stdin process evaluating 100 expressions
+Python,python,peak_memory_mb,nested_100,passed,10.871094,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Python,python,batch_correctness_pass_rate,nested_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-Python,python,batch_throughput_expr_per_sec,precision_50,passed,1003.445833,expr/s,1003.445833,1003.445833,1003.445833,1,"one process, 50 expressions via stdin; wall time 49.828 ms; includes process startup and I/O"
-Python,python,batch_time_ms,precision_50,passed,49.8283,ms,49.8283,49.8283,49.8283,1,wall time for one stdin process evaluating 50 expressions
-Python,python,peak_memory_mb,precision_50,passed,8.835938,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Python,python,batch_throughput_expr_per_sec,precision_50,passed,974.003838,expr/s,974.003838,974.003838,974.003838,1,"one process, 50 expressions via stdin; wall time 51.334 ms; includes process startup and I/O"
+Python,python,batch_time_ms,precision_50,passed,51.3345,ms,51.3345,51.3345,51.3345,1,wall time for one stdin process evaluating 50 expressions
+Python,python,peak_memory_mb,precision_50,passed,13.128906,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Python,python,batch_correctness_pass_rate,precision_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
-Python,python,batch_throughput_expr_per_sec,errors_50,passed,1045.13084,expr/s,1045.13084,1045.13084,1045.13084,1,"one process, 50 expressions via stdin; wall time 47.841 ms; includes process startup and I/O"
-Python,python,batch_time_ms,errors_50,passed,47.8409,ms,47.8409,47.8409,47.8409,1,wall time for one stdin process evaluating 50 expressions
-Python,python,peak_memory_mb,errors_50,passed,9.386719,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Python,python,batch_throughput_expr_per_sec,errors_50,passed,997.514195,expr/s,997.514195,997.514195,997.514195,1,"one process, 50 expressions via stdin; wall time 50.125 ms; includes process startup and I/O"
+Python,python,batch_time_ms,errors_50,passed,50.1246,ms,50.1246,50.1246,50.1246,1,wall time for one stdin process evaluating 50 expressions
+Python,python,peak_memory_mb,errors_50,passed,12.867188,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Python,python,batch_correctness_pass_rate,errors_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
-Rust,rust,build_time_ms,,passed,479.3943,ms,479.3943,479.3943,479.3943,1,wall time around manifest build command (depends on toolchain/OS caches)
-Rust,rust,cold_startup_ms,,passed,79.8327,ms,79.8327,79.8327,79.8327,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
-Rust,rust,warm_e2e_ms,,passed,8.0736,ms,8.0736,8.31332,8.317544,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
+Rust,rust,build_time_ms,,passed,525.7793,ms,525.7793,525.7793,525.7793,1,wall time around manifest build command (depends on toolchain/OS caches)
+Rust,rust,cold_startup_ms,,passed,74.4231,ms,74.4231,74.4231,74.4231,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
+Rust,rust,warm_e2e_ms,,passed,8.2697,ms,8.2697,19.91508,22.044616,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
 Rust,rust,in_process_computation_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
 Rust,rust,parsing_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
-Rust,rust,batch_throughput_expr_per_sec,mixed_1000,passed,40665.780151,expr/s,40665.780151,40665.780151,40665.780151,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
-Rust,rust,peak_memory_mb,mixed_1000,passed,3.101562,MB,3.101562,3.701562,3.868437,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 3.910156 MB (trig_100); single-shot processes are too short to sample reliably
+Rust,rust,batch_throughput_expr_per_sec,mixed_1000,passed,27654.484866,expr/s,27654.484866,27654.484866,27654.484866,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
+Rust,rust,peak_memory_mb,mixed_1000,passed,3.929688,MB,3.214844,3.925,3.92875,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 3.929688 MB (mixed_1000); single-shot processes are too short to sample reliably
 Rust,rust,artifact_size_bytes,,passed,209408,bytes,209408.0,209408.0,209408.0,1,largest compiled artifact: calc.exe (1 candidate artifact file(s); excludes obj/ intermediates and debug symbols)
 Rust,rust,source_size_bytes,,passed,17790,bytes,17790.0,17790.0,17790.0,1,"sum of 2 source/build file(s) listed in manifest: calc.rs, build.cmd"
 Rust,rust,loc,,passed,598,lines,598.0,598.0,598.0,1,"non-empty, non-comment-ish lines across source files (heuristic)"
 Rust,rust,accuracy,,passed,1.0,ratio,1.0,1.0,1.0,1,accuracy from correctness report pass rate (186/186 tests passed)
 Rust,rust,test_pass_rate,,passed,1.0,ratio,1.0,1.0,1.0,1,"186/186 shared tests passed (correctness report); skipped=0, timeouts=0"
 Rust,rust,feature_coverage,,passed,1.0,ratio,1.0,1.0,1.0,1,9/9 spec categories supported; missing: none
-Rust,rust,batch_throughput_expr_per_sec,single,passed,39.790068,expr/s,39.790068,39.790068,39.790068,1,"one process, 1 expressions via stdin; wall time 25.132 ms; includes process startup and I/O"
-Rust,rust,batch_time_ms,single,passed,25.1319,ms,25.1319,25.1319,25.1319,1,wall time for one stdin process evaluating 1 expressions
-Rust,rust,peak_memory_mb,single,passed,3.171875,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Rust,rust,batch_throughput_expr_per_sec,single,passed,32.495808,expr/s,32.495808,32.495808,32.495808,1,"one process, 1 expressions via stdin; wall time 30.773 ms; includes process startup and I/O"
+Rust,rust,batch_time_ms,single,passed,30.7732,ms,30.7732,30.7732,30.7732,1,wall time for one stdin process evaluating 1 expressions
+Rust,rust,peak_memory_mb,single,passed,3.214844,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Rust,rust,batch_correctness_pass_rate,single,passed,1.0,ratio,,,,,verified 1/1; mismatches 0
-Rust,rust,batch_throughput_expr_per_sec,mixed_100,passed,4628.322557,expr/s,4628.322557,4628.322557,4628.322557,1,"one process, 100 expressions via stdin; wall time 21.606 ms; includes process startup and I/O"
-Rust,rust,batch_time_ms,mixed_100,passed,21.6061,ms,21.6061,21.6061,21.6061,1,wall time for one stdin process evaluating 100 expressions
-Rust,rust,peak_memory_mb,mixed_100,passed,3.039062,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Rust,rust,batch_throughput_expr_per_sec,mixed_100,passed,4068.480667,expr/s,4068.480667,4068.480667,4068.480667,1,"one process, 100 expressions via stdin; wall time 24.579 ms; includes process startup and I/O"
+Rust,rust,batch_time_ms,mixed_100,passed,24.5792,ms,24.5792,24.5792,24.5792,1,wall time for one stdin process evaluating 100 expressions
+Rust,rust,peak_memory_mb,mixed_100,passed,3.914062,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Rust,rust,batch_correctness_pass_rate,mixed_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-Rust,rust,batch_throughput_expr_per_sec,mixed_1000,passed,40665.780151,expr/s,40665.780151,40665.780151,40665.780151,1,"one process, 1000 expressions via stdin; wall time 24.591 ms; includes process startup and I/O"
-Rust,rust,batch_time_ms,mixed_1000,passed,24.5907,ms,24.5907,24.5907,24.5907,1,wall time for one stdin process evaluating 1000 expressions
-Rust,rust,peak_memory_mb,mixed_1000,passed,3.101562,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Rust,rust,batch_throughput_expr_per_sec,mixed_1000,passed,27654.484866,expr/s,27654.484866,27654.484866,27654.484866,1,"one process, 1000 expressions via stdin; wall time 36.160 ms; includes process startup and I/O"
+Rust,rust,batch_time_ms,mixed_1000,passed,36.1605,ms,36.1605,36.1605,36.1605,1,wall time for one stdin process evaluating 1000 expressions
+Rust,rust,peak_memory_mb,mixed_1000,passed,3.929688,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Rust,rust,batch_correctness_pass_rate,mixed_1000,passed,1.0,ratio,,,,,verified 1000/1000; mismatches 0
-Rust,rust,batch_throughput_expr_per_sec,trig_100,passed,4507.225082,expr/s,4507.225082,4507.225082,4507.225082,1,"one process, 100 expressions via stdin; wall time 22.187 ms; includes process startup and I/O"
-Rust,rust,batch_time_ms,trig_100,passed,22.1866,ms,22.1866,22.1866,22.1866,1,wall time for one stdin process evaluating 100 expressions
-Rust,rust,peak_memory_mb,trig_100,passed,3.910156,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Rust,rust,batch_throughput_expr_per_sec,trig_100,passed,4700.838629,expr/s,4700.838629,4700.838629,4700.838629,1,"one process, 100 expressions via stdin; wall time 21.273 ms; includes process startup and I/O"
+Rust,rust,batch_time_ms,trig_100,passed,21.2728,ms,21.2728,21.2728,21.2728,1,wall time for one stdin process evaluating 100 expressions
+Rust,rust,peak_memory_mb,trig_100,passed,2.636719,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Rust,rust,batch_correctness_pass_rate,trig_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-Rust,rust,batch_throughput_expr_per_sec,nested_100,passed,5884.672194,expr/s,5884.672194,5884.672194,5884.672194,1,"one process, 100 expressions via stdin; wall time 16.993 ms; includes process startup and I/O"
-Rust,rust,batch_time_ms,nested_100,passed,16.9933,ms,16.9933,16.9933,16.9933,1,wall time for one stdin process evaluating 100 expressions
-Rust,rust,peak_memory_mb,nested_100,passed,3.019531,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Rust,rust,batch_throughput_expr_per_sec,nested_100,passed,4307.058839,expr/s,4307.058839,4307.058839,4307.058839,1,"one process, 100 expressions via stdin; wall time 23.218 ms; includes process startup and I/O"
+Rust,rust,batch_time_ms,nested_100,passed,23.2177,ms,23.2177,23.2177,23.2177,1,wall time for one stdin process evaluating 100 expressions
+Rust,rust,peak_memory_mb,nested_100,passed,2.558594,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Rust,rust,batch_correctness_pass_rate,nested_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-Rust,rust,batch_throughput_expr_per_sec,precision_50,passed,2772.740632,expr/s,2772.740632,2772.740632,2772.740632,1,"one process, 50 expressions via stdin; wall time 18.033 ms; includes process startup and I/O"
-Rust,rust,batch_time_ms,precision_50,passed,18.0327,ms,18.0327,18.0327,18.0327,1,wall time for one stdin process evaluating 50 expressions
-Rust,rust,peak_memory_mb,precision_50,passed,2.714844,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Rust,rust,batch_throughput_expr_per_sec,precision_50,passed,1965.710152,expr/s,1965.710152,1965.710152,1965.710152,1,"one process, 50 expressions via stdin; wall time 25.436 ms; includes process startup and I/O"
+Rust,rust,batch_time_ms,precision_50,passed,25.4361,ms,25.4361,25.4361,25.4361,1,wall time for one stdin process evaluating 50 expressions
+Rust,rust,peak_memory_mb,precision_50,passed,3.125,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Rust,rust,batch_correctness_pass_rate,precision_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
-Rust,rust,batch_throughput_expr_per_sec,errors_50,passed,2119.955566,expr/s,2119.955566,2119.955566,2119.955566,1,"one process, 50 expressions via stdin; wall time 23.585 ms; includes process startup and I/O"
-Rust,rust,batch_time_ms,errors_50,passed,23.5854,ms,23.5854,23.5854,23.5854,1,wall time for one stdin process evaluating 50 expressions
-Rust,rust,peak_memory_mb,errors_50,passed,3.214844,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+Rust,rust,batch_throughput_expr_per_sec,errors_50,passed,2206.326863,expr/s,2206.326863,2206.326863,2206.326863,1,"one process, 50 expressions via stdin; wall time 22.662 ms; includes process startup and I/O"
+Rust,rust,batch_time_ms,errors_50,passed,22.6621,ms,22.6621,22.6621,22.6621,1,wall time for one stdin process evaluating 50 expressions
+Rust,rust,peak_memory_mb,errors_50,passed,3.523438,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 Rust,rust,batch_correctness_pass_rate,errors_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
 TypeScript,typescript,build_time_ms,,unavailable,,ms,,,,,no build step (manifest build is null)
-TypeScript,typescript,cold_startup_ms,,passed,78.3995,ms,78.3995,78.3995,78.3995,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
-TypeScript,typescript,warm_e2e_ms,,passed,72.4283,ms,72.4283,74.14706,74.270692,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
+TypeScript,typescript,cold_startup_ms,,passed,108.8993,ms,108.8993,108.8993,108.8993,1,first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation
+TypeScript,typescript,warm_e2e_ms,,passed,100.2265,ms,100.2265,104.32882,104.898884,5,5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50
 TypeScript,typescript,in_process_computation_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
 TypeScript,typescript,parsing_ms,,unavailable,,ms,,,,,CLI process boundary; not separately measurable
-TypeScript,typescript,batch_throughput_expr_per_sec,mixed_1000,passed,10835.010954,expr/s,10835.010954,10835.010954,10835.010954,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
-TypeScript,typescript,peak_memory_mb,mixed_1000,passed,62.691406,MB,61.085938,63.244141,63.408203,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 63.449219 MB (errors_50); single-shot processes are too short to sample reliably
+TypeScript,typescript,batch_throughput_expr_per_sec,mixed_1000,passed,12501.109473,expr/s,12501.109473,12501.109473,12501.109473,1,representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)
+TypeScript,typescript,peak_memory_mb,mixed_1000,passed,62.335938,MB,61.332031,64.094922,64.112735,7,representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 64.117188 MB (mixed_100); single-shot processes are too short to sample reliably
 TypeScript,typescript,artifact_size_bytes,,unavailable,,bytes,,,,,no compiled artifact found (interpreted implementation or build produced no artifact)
 TypeScript,typescript,source_size_bytes,,passed,13293,bytes,13293.0,13293.0,13293.0,1,sum of 1 source/build file(s) listed in manifest: calc.ts
 TypeScript,typescript,loc,,passed,518,lines,518.0,518.0,518.0,1,"non-empty, non-comment-ish lines across source files (heuristic)"
 TypeScript,typescript,accuracy,,passed,1.0,ratio,1.0,1.0,1.0,1,accuracy from correctness report pass rate (186/186 tests passed)
 TypeScript,typescript,test_pass_rate,,passed,1.0,ratio,1.0,1.0,1.0,1,"186/186 shared tests passed (correctness report); skipped=0, timeouts=0"
 TypeScript,typescript,feature_coverage,,passed,1.0,ratio,1.0,1.0,1.0,1,9/9 spec categories supported; missing: none
-TypeScript,typescript,batch_throughput_expr_per_sec,single,passed,13.451129,expr/s,13.451129,13.451129,13.451129,1,"one process, 1 expressions via stdin; wall time 74.343 ms; includes process startup and I/O"
-TypeScript,typescript,batch_time_ms,single,passed,74.3432,ms,74.3432,74.3432,74.3432,1,wall time for one stdin process evaluating 1 expressions
-TypeScript,typescript,peak_memory_mb,single,passed,60.890625,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+TypeScript,typescript,batch_throughput_expr_per_sec,single,passed,9.827846,expr/s,9.827846,9.827846,9.827846,1,"one process, 1 expressions via stdin; wall time 101.752 ms; includes process startup and I/O"
+TypeScript,typescript,batch_time_ms,single,passed,101.7517,ms,101.7517,101.7517,101.7517,1,wall time for one stdin process evaluating 1 expressions
+TypeScript,typescript,peak_memory_mb,single,passed,61.332031,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 TypeScript,typescript,batch_correctness_pass_rate,single,passed,1.0,ratio,,,,,verified 1/1; mismatches 0
-TypeScript,typescript,batch_throughput_expr_per_sec,mixed_100,passed,1299.614404,expr/s,1299.614404,1299.614404,1299.614404,1,"one process, 100 expressions via stdin; wall time 76.946 ms; includes process startup and I/O"
-TypeScript,typescript,batch_time_ms,mixed_100,passed,76.9459,ms,76.9459,76.9459,76.9459,1,wall time for one stdin process evaluating 100 expressions
-TypeScript,typescript,peak_memory_mb,mixed_100,passed,62.765625,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+TypeScript,typescript,batch_throughput_expr_per_sec,mixed_100,passed,1117.98298,expr/s,1117.98298,1117.98298,1117.98298,1,"one process, 100 expressions via stdin; wall time 89.447 ms; includes process startup and I/O"
+TypeScript,typescript,batch_time_ms,mixed_100,passed,89.4468,ms,89.4468,89.4468,89.4468,1,wall time for one stdin process evaluating 100 expressions
+TypeScript,typescript,peak_memory_mb,mixed_100,passed,64.117188,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 TypeScript,typescript,batch_correctness_pass_rate,mixed_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-TypeScript,typescript,batch_throughput_expr_per_sec,mixed_1000,passed,10835.010954,expr/s,10835.010954,10835.010954,10835.010954,1,"one process, 1000 expressions via stdin; wall time 92.293 ms; includes process startup and I/O"
-TypeScript,typescript,batch_time_ms,mixed_1000,passed,92.2934,ms,92.2934,92.2934,92.2934,1,wall time for one stdin process evaluating 1000 expressions
-TypeScript,typescript,peak_memory_mb,mixed_1000,passed,62.691406,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+TypeScript,typescript,batch_throughput_expr_per_sec,mixed_1000,passed,12501.109473,expr/s,12501.109473,12501.109473,12501.109473,1,"one process, 1000 expressions via stdin; wall time 79.993 ms; includes process startup and I/O"
+TypeScript,typescript,batch_time_ms,mixed_1000,passed,79.9929,ms,79.9929,79.9929,79.9929,1,wall time for one stdin process evaluating 1000 expressions
+TypeScript,typescript,peak_memory_mb,mixed_1000,passed,62.335938,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 TypeScript,typescript,batch_correctness_pass_rate,mixed_1000,passed,1.0,ratio,,,,,verified 1000/1000; mismatches 0
-TypeScript,typescript,batch_throughput_expr_per_sec,trig_100,passed,1230.51177,expr/s,1230.51177,1230.51177,1230.51177,1,"one process, 100 expressions via stdin; wall time 81.267 ms; includes process startup and I/O"
-TypeScript,typescript,batch_time_ms,trig_100,passed,81.267,ms,81.267,81.267,81.267,1,wall time for one stdin process evaluating 100 expressions
-TypeScript,typescript,peak_memory_mb,trig_100,passed,61.085938,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+TypeScript,typescript,batch_throughput_expr_per_sec,trig_100,passed,1584.823728,expr/s,1584.823728,1584.823728,1584.823728,1,"one process, 100 expressions via stdin; wall time 63.098 ms; includes process startup and I/O"
+TypeScript,typescript,batch_time_ms,trig_100,passed,63.0985,ms,63.0985,63.0985,63.0985,1,wall time for one stdin process evaluating 100 expressions
+TypeScript,typescript,peak_memory_mb,trig_100,passed,60.582031,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 TypeScript,typescript,batch_correctness_pass_rate,trig_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-TypeScript,typescript,batch_throughput_expr_per_sec,nested_100,passed,1156.072037,expr/s,1156.072037,1156.072037,1156.072037,1,"one process, 100 expressions via stdin; wall time 86.500 ms; includes process startup and I/O"
-TypeScript,typescript,batch_time_ms,nested_100,passed,86.4998,ms,86.4998,86.4998,86.4998,1,wall time for one stdin process evaluating 100 expressions
-TypeScript,typescript,peak_memory_mb,nested_100,passed,60.710938,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+TypeScript,typescript,batch_throughput_expr_per_sec,nested_100,passed,1224.609258,expr/s,1224.609258,1224.609258,1224.609258,1,"one process, 100 expressions via stdin; wall time 81.659 ms; includes process startup and I/O"
+TypeScript,typescript,batch_time_ms,nested_100,passed,81.6587,ms,81.6587,81.6587,81.6587,1,wall time for one stdin process evaluating 100 expressions
+TypeScript,typescript,peak_memory_mb,nested_100,passed,64.042969,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 TypeScript,typescript,batch_correctness_pass_rate,nested_100,passed,1.0,ratio,,,,,verified 100/100; mismatches 0
-TypeScript,typescript,batch_throughput_expr_per_sec,precision_50,passed,649.584331,expr/s,649.584331,649.584331,649.584331,1,"one process, 50 expressions via stdin; wall time 76.972 ms; includes process startup and I/O"
-TypeScript,typescript,batch_time_ms,precision_50,passed,76.9723,ms,76.9723,76.9723,76.9723,1,wall time for one stdin process evaluating 50 expressions
-TypeScript,typescript,peak_memory_mb,precision_50,passed,60.777344,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+TypeScript,typescript,batch_throughput_expr_per_sec,precision_50,passed,784.981113,expr/s,784.981113,784.981113,784.981113,1,"one process, 50 expressions via stdin; wall time 63.696 ms; includes process startup and I/O"
+TypeScript,typescript,batch_time_ms,precision_50,passed,63.6958,ms,63.6958,63.6958,63.6958,1,wall time for one stdin process evaluating 50 expressions
+TypeScript,typescript,peak_memory_mb,precision_50,passed,61.109375,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 TypeScript,typescript,batch_correctness_pass_rate,precision_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0
-TypeScript,typescript,batch_throughput_expr_per_sec,errors_50,passed,673.651081,expr/s,673.651081,673.651081,673.651081,1,"one process, 50 expressions via stdin; wall time 74.222 ms; includes process startup and I/O"
-TypeScript,typescript,batch_time_ms,errors_50,passed,74.2224,ms,74.2224,74.2224,74.2224,1,wall time for one stdin process evaluating 50 expressions
-TypeScript,typescript,peak_memory_mb,errors_50,passed,63.449219,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
+TypeScript,typescript,batch_throughput_expr_per_sec,errors_50,passed,564.006885,expr/s,564.006885,564.006885,564.006885,1,"one process, 50 expressions via stdin; wall time 88.651 ms; includes process startup and I/O"
+TypeScript,typescript,batch_time_ms,errors_50,passed,88.6514,ms,88.6514,88.6514,88.6514,1,wall time for one stdin process evaluating 50 expressions
+TypeScript,typescript,peak_memory_mb,errors_50,passed,61.28125,MB,,,,,peak RSS of process tree (lower bound; psutil ~5 ms polling)
 TypeScript,typescript,batch_correctness_pass_rate,errors_50,passed,1.0,ratio,,,,,verified 50/50; mismatches 0

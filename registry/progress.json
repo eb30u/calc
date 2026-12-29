@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-29T07:52:54Z",
-  "git_commit": "e89f3fe44fe4465227b412833070bceb7c8fc65d",
+  "generated_at": "2026-12-29T07:55:36Z",
+  "git_commit": "5732837eae1206304640b3b03669c7f8ed9ca11f",
   "sources": {
     "registry": "registry/languages.json",
     "implementations": "implementations/*/meta.json",
