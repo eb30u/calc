@@ -198,7 +198,7 @@ DEFAULT_POLICY = {
     "timeouts": {"build_seconds": 120, "test_seconds": 20, "benchmark_seconds": 20},
     "max_output_bytes": 1048576,
     "env_allowlist": [
-        "SystemRoot", "PATH", "PATHEXT", "TEMP", "TMP", "HOME", "USERPROFILE", "LANG", "LC_ALL",
+        "SystemRoot", "PATH", "PATHEXT", "APPDATA", "TEMP", "TMP", "HOME", "USERPROFILE", "LANG", "LC_ALL",
         "DOTNET_CLI_TELEMETRY_OPTOUT", "DOTNET_NOLOGO",
     ],
     "env_denylist": [
