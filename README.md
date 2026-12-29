@@ -116,6 +116,12 @@ vector (135/135) plus deterministic randomized tests.
 | LiveScript | `implementations/livescript/` | `calc.ls` |
 | ReScript | `implementations/rescript/` | `src/Main.res` |
 | Racket | `implementations/racket/` | `calc.rkt` |
+| Elm | `implementations/elm/` | `src/Main.elm` |
+| PureScript | `implementations/purescript/` | `src/Main.purs` |
+| Hy | `implementations/hy/` | `calc.hy` |
+| Ada | `implementations/ada/` | `calc.adb` |
+| Crystal | `implementations/crystal/` | `calc.cr` |
+| Neko | `implementations/neko/` | `calc.neko` |
 
 Progress toward 1,500 languages is tracked in
 [`registry/progress.json`](registry/progress.json) (discovered, implemented,
