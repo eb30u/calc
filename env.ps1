@@ -31,6 +31,14 @@ $localRelDirs = @(
   ".tools\portable\erlang\bin",
   ".tools\portable\gawk",
   ".tools\ghc\ghc-9.10.1-x86_64-unknown-mingw32\bin",
+  ".tools\sbcl\PFiles\Steel Bank Common Lisp",
+  ".tools\petite\bin",
+  ".tools\c3\c3",
+  ".tools\koka\bin",
+  ".tools\polyml\PFiles\Poly ML",
+  ".tools\portable\squirrel",
+  ".tools\pony\bin",
+  ".tools\portable\pforth",
 
   # Project-local toolchains in .tools
   ".tools\kotlin\kotlinc\bin",
