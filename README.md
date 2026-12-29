@@ -1,221 +1,166 @@
-# Polycalc — an engineering calculator in every programming language
+# Polycalc / Calculator1500 — an engineering calculator in every programming language
 
-Polycalc is an engineering/scientific calculator implemented in as many
-programming languages as possible, added incrementally over time in one
-repository. It is a long-running, for-fun project: one shared calculator
-specification, one shared test suite, and one real implementation per
-language under `langs/<slug>/`.
+Polycalc is an engineering/scientific calculator implemented independently in
+as many programming languages as possible, added incrementally over time in one
+repository. The long-term goal is **1,500 distinct programming languages** plus
+a reproducible, open-source programming-language benchmark platform.
+
+> **[📊 Benchmarks & rankings →](benchmarks/README.md)** · **[🏗 Architecture →](docs/ARCHITECTURE.md)** ·
+> **[📐 Calculator spec →](spec/SPEC.md)** · **[📋 Language registry →](registry/README.md)**
 
 The original x86-64 assembly calculator (`calc.asm`, `build.ps1`, `test.ps1`)
 still lives at the repository root and is left untouched for now. It can later
-be registered as one more language under `langs/`.
+be registered as one more language under `implementations/`.
 
 ## The shared calculator spec
 
 Every implementation targets the contract in [`spec/SPEC.md`](spec/SPEC.md);
-the shared test vectors in `spec/tests/*.json` are normative alongside it.
+the shared static test vectors in [`tests/vectors/`](tests/vectors/) are
+normative alongside it.
 
-### Expression language
-
-- **Numbers:** decimal with optional fraction and exponent (`12`, `.5`, `3.14`,
-  `1.5e-3`, `2E+4`). No hex/octal in v1. An `e`/`E` only starts an exponent when
-  followed by an optional sign and at least one digit; otherwise it is the
-  constant `e` (`2e` = `2 * e`).
-- **Precedence** (lowest to highest):
-  1. `+`, `-` binary (left-associative)
-  2. `*`, `/`, `mod` (left-associative; `mod` is floating-point remainder with
-     the sign of the dividend)
-  3. unary `+`, `-` (`-2^2 = -(2^2) = -4`)
-  4. `^` (right-associative; right operand may start with unary signs, e.g.
-     `2^-3`; `2^3^2 = 512`)
-  5. postfix `!` (factorial) and `%` (percent, divide by 100); e.g. `3! = 6`,
-     `50% = 0.5`, `2^3! = 64`
-  6. primary: number, constant, function call, parenthesized expression
-- **Implicit multiplication** between a number/constant/closing paren and a
-  constant/function/opening paren: `2pi`, `2(3+4)`, `(1+2)(3+4)`,
-  `2sin(pi/2)`. Two numbers side by side (`2 3`) are a syntax error.
-- `%` is percent postfix, **not** modulo; modulo is the `mod` keyword.
+- **Expression language:** decimal numbers with exponent, `+ - * / mod ^`,
+  unary `+ -`, postfix `!` (factorial) and `%` (percent), implicit
+  multiplication, parentheses, right-associative `^`.
 - **Constants:** `pi`, `e`, `tau`, `phi`.
-- **Functions** (one argument, parentheses required): `sqrt`, `cbrt`, `abs`,
-  `ln`, `log` (base 10), `log2`, `exp`, `sin`, `cos`, `tan`, `asin`, `acos`,
-  `atan`, `sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh`, `floor`, `ceil`,
-  `round`.
-- **Angle mode:** RAD by default; in DEG mode `sin`/`cos`/`tan` take degrees
-  and `asin`/`acos`/`atan` return degrees.
-- **`ans`:** holds the previous result (`0` when not provided).
-- **Errors:** exact one-line form `Error: syntax`,
-  `Error: division by zero`, `Error: domain`, or `Error: overflow`.
-  Errors go to stderr with exit code 1; success goes to stdout with exit code 0.
-  `0^0 = 1`; overflow means a non-finite (infinite/NaN) result.
-- **Result formatting:** any decimal representation parseable by standard float
-  parsers (scientific notation allowed); negative zero prints as `0`.
-
-### CLI contract
-
-- `<run> "<expr>"` — evaluate and print one line.
-- `<run> --deg "<expr>"` — DEG mode.
-- `<run> --ans <number> "<expr>"` — set `ans`.
-- Flags may appear before or after the expression; `--help` is optional.
-- `<run>` with no expression enters **stdin mode**: read lines until EOF or a
-  blank line, print one line per non-blank line (result or `Error: <kind>` on
-  stdout so streaming runners capture it), update `ans` after each success, and
-  exit 0. Lines starting with `#` are directives and produce no output:
-  `#deg`, `#rad`, `#ans <number>`.
+- **Functions:** `sqrt`, `cbrt`, `abs`, `ln`, `log` (base 10), `log2`, `exp`,
+  `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `tanh`,
+  `asinh`, `acosh`, `atanh`, `floor`, `ceil`, `round`.
+- **Modes and state:** RAD by default, DEG mode (`--deg`), `ans` (`--ans`).
+- **Errors:** `Error: syntax`, `Error: division by zero`, `Error: domain`,
+  `Error: overflow` (stderr + exit 1 in single-shot mode).
+- **CLI + stdin protocol:** `<run> "<expr>"`, flags before/after, and stdin
+  mode with `#deg` / `#rad` / `#ans <n>` directives used by the web playground
+  and benchmark engine.
+- **Feature tiers:** mandatory core features vs optional advanced features
+  (complex numbers, matrix/unit/symbolic/arbitrary-precision are declared
+  unsupported where not implemented — never falsely reported).
 
 ## Repository layout
 
 ```
-spec/
-  SPEC.md                  # shared calculator contract
-  tests/*.json             # shared test vectors, one file per category
-langs/
-  <slug>/                  # one implementation per language
-    meta.json              # language metadata and run/build config
-    <source files>
-tools/
-  run_tests.py             # discovers languages, runs tests, updates gallery
-web/
-  index.html               # static playground (no build step)
-  app.js, calc-core.js, runner.js, config.js, style.css
-  languages.js             # generated by the test runner
-  languages.json           # generated by the test runner
-docs/
-  superpowers/specs/       # design documents
+implementations/<slug>/   # independent calculator implementations + meta.json manifest
+spec/                     # SPEC.md, manifest.schema.json, execution protocol
+tests/                    # universal correctness engine + vectors/
+benchmarks/
+  runner/                 # benchmark engine, reference evaluator, report generator
+  workloads/              # deterministic versioned workloads
+  results/                # raw benchmark + correctness results (JSON/CSV)
+  reports/                # generated rankings, comparisons, per-language reports
+  README.md               # generated benchmark overview
+registry/                 # language registry, classification policy, progress.json
+runtimes/                 # runtime isolation policy and container configuration
+website/                  # static playground (calculator UI + live source/output)
+scripts/                  # validation, progress and CI automation utilities
+docs/                     # architecture, decisions, methodology, limitations, security
+.github/workflows/        # automated validation, tests, benchmarks, reports
+tools/run_tests.py        # thin wrapper around tests/engine.py
 calc.asm, build.ps1, test.ps1   # original x86-64 assembly calculator
 ```
 
 ## Languages implemented so far
 
-Each language lives in `langs/<slug>/` with its source and `meta.json`. All of
-the implementations below pass every shared test vector (135/135).
+Each language lives in `implementations/<slug>/` with its source and a
+versioned `meta.json` manifest (schema v1.0.0, validated by
+`scripts/validate_manifests.py`). All implementations below pass every static
+vector (135/135) plus deterministic randomized tests.
 
 | Language | Folder | Entry point |
 |----------|--------|-------------|
-| Python | `langs/python/` | `calc.py` |
-| Rust | `langs/rust/` | `calc.rs` |
-| C | `langs/c/` | `calc.c` (+ `build.cmd`) |
-| C++ | `langs/cpp/` | `calc.cpp` (+ `build.cmd`) |
-| C# | `langs/csharp/` | `Program.cs` (`calc.csproj`) |
-| Java | `langs/java/` | `Calc.java` |
-| JavaScript | `langs/javascript/` | `calc.js` |
-| TypeScript | `langs/typescript/` | `calc.ts` |
-| PowerShell | `langs/powershell/` | `calc.ps1` |
+| Python | `implementations/python/` | `calc.py` |
+| Rust | `implementations/rust/` | `calc.rs` |
+| C | `implementations/c/` | `calc.c` (+ `build.cmd`) |
+| C++ | `implementations/cpp/` | `calc.cpp` (+ `build.cmd`) |
+| C# | `implementations/csharp/` | `Program.cs` (`calc.csproj`) |
+| Java | `implementations/java/` | `Calc.java` |
+| JavaScript | `implementations/javascript/` | `calc.js` |
+| TypeScript | `implementations/typescript/` | `calc.ts` |
+| PowerShell | `implementations/powershell/` | `calc.ps1` |
 
-More languages are coming incrementally; the list above is derived from
-`langs/*/meta.json`.
+Progress toward 1,500 languages is tracked in
+[`registry/progress.json`](registry/progress.json) (discovered, implemented,
+executable, test-verified, benchmarked, failed, awaiting runtime).
 
-## Running the tests
+## Running correctness tests
 
-The shared runner is Python 3 (`py` on Windows, `python3`/`python` elsewhere)
-and uses the standard library only:
+The centralized test engine is Python 3 (stdlib only; `py` on Windows,
+`python3` elsewhere). It runs the static vectors in supported categories plus
+deterministic randomized tests validated against an independent high-precision
+`decimal` reference implementation, and writes a structured report to
+`benchmarks/results/correctness.json`.
 
 ```powershell
-py tools/run_tests.py
-py tools/run_tests.py --lang python   # only one language (repeatable)
-py tools/run_tests.py --all           # all languages (default)
-py tools/run_tests.py --no-gallery    # skip writing web data
+py tests/engine.py                    # all languages, 50 random cases
+py tests/engine.py --lang python      # one language (repeatable)
+py tests/engine.py --random 200 --seed 20261229
+py tests/engine.py --no-gallery --no-report
+py tools/run_tests.py                 # compatibility wrapper
 ```
 
-For each language the runner picks the first available `run` command (after an
-optional `build` step), runs every test case in the categories listed in
-`supported`, and prints one summary line:
+Statuses: `passed`, `failed`, `unavailable` (missing toolchain/build failure),
+`not_implemented`. Compilation alone is never enough — every implementation
+must execute and pass its correctness tests.
 
+## Benchmarks
+
+The centralized benchmark engine discovers implementations from the registry /
+manifests, builds them, verifies outputs against the reference, and measures
+cold startup, warm single-expression end-to-end latency, batch throughput,
+percentiles (p50/p95/p99), build time, peak memory, artifact/source size, LOC,
+accuracy, coverage and test pass rate. Raw samples are stored alongside
+aggregates; unavailable metrics are explicit statuses, never zero. In-process
+computation and parsing latency are marked unavailable for CLI implementations
+because they cannot be separated from process overhead.
+
+```powershell
+py benchmarks/runner/bench.py --mode dev --quick
+py benchmarks/runner/bench.py --lang python --mode dev
+py benchmarks/runner/report.py
+py scripts/update_progress.py
 ```
-[OK]   Python       passed=… failed=0 skipped=…
-[FAIL] <Language>   passed=… failed=… skipped=…
-[SKIP] <Language>   <reason>          # todo, missing toolchain, or build failure
-```
 
-`passed`/`failed` count cases in supported categories; `skipped` counts cases in
-unsupported categories plus cases skipped for todo/missing toolchains. Failures
-in supported categories make the runner exit non-zero; unsupported categories
-are reported as coverage gaps. Detailed failure lines (`FAIL <slug>/<id>: …`)
-are printed for the first few failures per language.
-
-Unless `--no-gallery` is passed, the runner regenerates `web/languages.json`
-and `web/languages.js` with the gallery data (source text, coverage, pass
-counts, adapter mappings).
+See [`benchmarks/README.md`](benchmarks/README.md) for the latest generated
+tables and [`docs/BENCHMARK_METHODOLOGY.md`](docs/BENCHMARK_METHODOLOGY.md) for
+methodology. Dev measurements are indicative; official rankings require
+controlled hardware and `--mode official`.
 
 ## Adding a new language
 
-1. Create `langs/<slug>/` and implement the calculator there (any language,
-   stdlib/preinstalled tools preferred).
-2. Add `langs/<slug>/meta.json` following the schema in
-   [`spec/SPEC.md`](spec/SPEC.md):
-
-```json
-{
-  "language": "Python",
-  "slug": "python",
-  "source": "calc.py",
-  "run": [
-    ["py", "-3", "calc.py"],
-    ["python3", "calc.py"],
-    ["python", "calc.py"]
-  ],
-  "build": null,
-  "toolchain": ["py"],
-  "status": "done",
-  "supported": [
-    "arithmetic", "precedence", "implicit", "postfix", "functions",
-    "trigonometry", "constants", "errors", "ans"
-  ],
-  "notes": "",
-  "web": {
-    "browser": null,
-    "piston": "python",
-    "tio": "python3",
-    "local": "python"
-  }
-}
-```
-
-   - `run`: alternative commands tried in order; the first whose executable is
-     available wins. Executables are looked up on `PATH`, or relative to the
-     language folder when the token contains a path separator or ends with
-     `.exe`/`.bat`/`.cmd`.
-   - `build`: optional alternatives run once in the language folder before
-     tests.
-   - `toolchain`: executables required to run.
-   - `status`: `done` (all categories), `partial` (some), or `todo` (skipped).
-   - `supported`: categories this implementation claims; only those must pass,
-     the rest are coverage gaps.
-   - `source`: main source file shown in the web playground.
-   - `web`: adapter → service language identifier (`null` = unsupported).
-
-3. Run `py tools/run_tests.py` (or `--lang <slug>`) and make sure the supported
-   categories pass. The runner also adds the new language to the web gallery.
+1. Create `implementations/<slug>/` and implement the calculator there (no
+   delegation to another language or shared engine).
+2. Add `implementations/<slug>/meta.json` following
+   [`spec/manifest.schema.json`](spec/manifest.schema.json) (see
+   [`docs/MANIFEST.md`](docs/MANIFEST.md) and `spec/SPEC.md` for the full
+   schema). Existing `meta.json` files are the reference examples.
+3. Run `py scripts/validate_manifests.py` and
+   `py tests/engine.py --lang <slug>`; then register the language in
+   `registry/languages.json` (see [`registry/POLICY.md`](registry/POLICY.md)).
+4. Run `py scripts/update_progress.py` to refresh progress tracking.
 
 ## Web playground
 
-`web/` is a static site with no build step and no dependencies. Open
-`web/index.html` directly from disk (`file://`), or serve the folder with any
-static host (e.g. GitHub Pages).
+`website/` is a static site with no build step and no dependencies. Open
+`website/index.html` directly or serve the folder with any static host.
 
 - **Left:** engineering calculator UI — display, expression input, keypad,
   DEG/RAD toggle, engineering-notation toggle, `ans`, and history.
 - **Right:** the real source code of the selected language's implementation
   (not a reimplementation) plus a live output log showing each expression sent
   and the raw result returned by that language's code.
-- **Execution adapters (`web/runner.js`):** each language's `meta.json` declares
-  which adapters can run it; the runner picks the first available in the
-  configured order:
-  - `piston` — Piston API (public instance currently whitelist-only / HTTP 401;
-    point `pistonBase` at a self-hosted Piston to use it)
-  - `tio` — public TIO API (works now; used as the live fallback)
-  - `local` — your own future server: `POST <apiBase>/run` with
-    `{lang, files, stdin}`
-  - `browser` — in-page runtimes (WASM, Pyodide, plain JS, etc.) where available
+- **Execution adapters (`website/runner.js`):** `piston` (public instance
+  currently whitelist-only; point `pistonBase` at a self-hosted Piston),
+  `tio` (live fallback), `local` (future own server: `POST <apiBase>/run`),
+  `browser` (WASM/Pyodide where available). No shared JS fallback pretends to
+  run another language.
+- **Security:** the public playground and benchmark execution are kept
+  separate; do not expose an unrestricted public execution API. See
+  [`docs/SECURITY.md`](docs/SECURITY.md) and [`runtimes/`](runtimes/README.md).
 
-  `web/config.js` defines the default configuration, including `apiBase` for a
-  future own server (also overridable with `?api=`). If no adapter can run a
-  language yet, the calculator stays visible but disabled with a clear "not
-  runnable in browser yet" badge, while the source pane still works. The UI
-  never silently falls back to the shared JS engine while claiming to run
-  another language.
+## More documentation
 
-## Status / roadmap
-
-Python is the first language; more languages are being added incrementally.
-The web playground is static-first, and deployment on a dedicated server
-(with real local toolchains behind the `local` adapter) is planned for later.
+- [Architecture](docs/ARCHITECTURE.md)
+- [Architectural decisions](docs/DECISIONS.md)
+- [Benchmark methodology](docs/BENCHMARK_METHODOLOGY.md)
+- [Manifest reference](docs/MANIFEST.md)
+- [Limitations](docs/LIMITATIONS.md)
+- [Security & runtime isolation](docs/SECURITY.md)
+- [Future AI benchmark compatibility](docs/AI_BENCHMARK.md)

@@ -1,0 +1,65 @@
+name: Setup toolchains
+description: >-
+  Install the toolchains required by Polycalc implementations on ubuntu-latest
+  (Node.js, Rust, Java, .NET). PowerShell (pwsh) and gcc/g++ ship with the
+  ubuntu-latest runner image and are only verified here.
+
+inputs:
+  node-version:
+    description: >-
+      Node.js version. 22.x (>= 22.18) can execute erasable TypeScript files
+      directly via `node calc.ts`, which the typescript implementation uses.
+    required: false
+    default: '22'
+  java-version:
+    description: Temurin JDK version used to compile/run the Java implementation.
+    required: false
+    default: '17'
+  dotnet-version:
+    description: .NET SDK version used to build/run the C# implementation.
+    required: false
+    default: '8.0.x'
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Setup Rust (stable)
+      uses: dtolnay/rust-toolchain@stable
+
+    - name: Setup Java (Temurin)
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: ${{ inputs.java-version }}
+
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: ${{ inputs.dotnet-version }}
+
+    - name: Ensure PowerShell (pwsh) is available
+      shell: bash
+      run: |
+        if ! command -v pwsh >/dev/null 2>&1; then
+          echo "pwsh not found on PATH; installing PowerShell via snap"
+          sudo snap install powershell --classic
+        fi
+        pwsh --version
+
+    - name: Show toolchain versions
+      shell: bash
+      run: |
+        echo "python3: $(python3 --version 2>&1 || echo missing)"
+        echo "node:    $(node --version 2>&1 || echo missing)"
+        echo "rustc:   $(rustc --version 2>&1 || echo missing)"
+        echo "java:    $(java -version 2>&1 | head -n 1 || echo missing)"
+        echo "javac:   $(javac -version 2>&1 || echo missing)"
+        echo "dotnet:  $(dotnet --version 2>&1 || echo missing)"
+        echo "pwsh:    $(pwsh --version 2>&1 || echo missing)"
+        echo "gcc:     $(gcc --version 2>&1 | head -n 1 || echo missing)"
+        echo "g++:     $(g++ --version 2>&1 | head -n 1 || echo missing)"
