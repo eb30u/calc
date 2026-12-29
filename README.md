@@ -200,8 +200,9 @@ static host (e.g. GitHub Pages).
 - **Execution adapters (`web/runner.js`):** each language's `meta.json` declares
   which adapters can run it; the runner picks the first available in the
   configured order:
-  - `piston` — public Piston API (~87 languages, CORS `*`)
-  - `tio` — public TIO API (hundreds of languages, CORS `*`)
+  - `piston` — Piston API (public instance currently whitelist-only / HTTP 401;
+    point `pistonBase` at a self-hosted Piston to use it)
+  - `tio` — public TIO API (works now; used as the live fallback)
   - `local` — your own future server: `POST <apiBase>/run` with
     `{lang, files, stdin}`
   - `browser` — in-page runtimes (WASM, Pyodide, plain JS, etc.) where available
