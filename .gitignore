@@ -1,3 +1,5 @@
 .tools/
 *.obj
 *.exe
+*.pdb
+__pycache__/

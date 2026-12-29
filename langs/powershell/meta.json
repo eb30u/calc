@@ -1,0 +1,22 @@
+{
+  "language": "PowerShell",
+  "slug": "powershell",
+  "source": "calc.ps1",
+  "run": [
+    ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "calc.ps1"]
+  ],
+  "build": null,
+  "toolchain": ["powershell"],
+  "status": "done",
+  "supported": [
+    "arithmetic", "precedence", "implicit", "postfix", "functions",
+    "trigonometry", "constants", "errors", "ans"
+  ],
+  "notes": "",
+  "web": {
+    "browser": null,
+    "piston": null,
+    "tio": "powershell-core",
+    "local": "powershell"
+  }
+}

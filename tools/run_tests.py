@@ -59,6 +59,19 @@ def is_available(argv: list[str], cwd: Path) -> bool:
     return shutil.which(first) is not None
 
 
+def resolve_command(argv: list[str], cwd: Path) -> list[str]:
+    """Resolve a relative executable path against cwd so Windows does not
+    accidentally pick an unrelated binary from the parent working directory."""
+    first = argv[0]
+    if "/" in first or "\\" in first or first.lower().endswith((".exe", ".bat", ".cmd")):
+        candidate = Path(first)
+        if not candidate.is_absolute():
+            candidate = cwd / candidate
+        if candidate.exists():
+            return [str(candidate)] + list(argv[1:])
+    return list(argv)
+
+
 def pick_command(alternatives, cwd: Path) -> list[str] | None:
     if not alternatives:
         return None
@@ -66,7 +79,7 @@ def pick_command(alternatives, cwd: Path) -> list[str] | None:
         alternatives = [alternatives]
     for alt in alternatives:
         if is_available(alt, cwd):
-            return list(alt)
+            return resolve_command(list(alt), cwd)
     return None
 
 

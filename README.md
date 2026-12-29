@@ -86,9 +86,23 @@ calc.asm, build.ps1, test.ps1   # original x86-64 assembly calculator
 
 ## Languages implemented so far
 
-No `langs/<slug>/meta.json` entries are present yet — Python is the first
-implementation and is being added, with more languages coming incrementally.
-The list below is derived from `langs/*/meta.json` as implementations land.
+Each language lives in `langs/<slug>/` with its source and `meta.json`. All of
+the implementations below pass every shared test vector (135/135).
+
+| Language | Folder | Entry point |
+|----------|--------|-------------|
+| Python | `langs/python/` | `calc.py` |
+| Rust | `langs/rust/` | `calc.rs` |
+| C | `langs/c/` | `calc.c` (+ `build.cmd`) |
+| C++ | `langs/cpp/` | `calc.cpp` (+ `build.cmd`) |
+| C# | `langs/csharp/` | `Program.cs` (`calc.csproj`) |
+| Java | `langs/java/` | `Calc.java` |
+| JavaScript | `langs/javascript/` | `calc.js` |
+| TypeScript | `langs/typescript/` | `calc.ts` |
+| PowerShell | `langs/powershell/` | `calc.ps1` |
+
+More languages are coming incrementally; the list above is derived from
+`langs/*/meta.json`.
 
 ## Running the tests
 
