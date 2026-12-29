@@ -72,6 +72,10 @@ non-positive numbers, `asin`/`acos` outside `[-1, 1]`, `acosh(<1)`, `atanh`
 outside `(-1, 1)`, factorial of a negative or non-integer number, `0` to a
 negative power. `mod` by zero is `Error: division by zero`. `0^0 = 1`.
 Overflow: result is infinite or NaN (e.g. `1e308 * 10`, `exp(1000)`).
+A negative base with a non-integer exponent (e.g. `(-2)^0.5`) is `Error: domain`.
+`round` rounds halves away from zero (`round(2.5) = 3`, `round(-2.5) = -3`).
+An empty expression argument (`calc ""`) is `Error: syntax` in single-shot
+mode (in stdin mode a blank line just exits).
 
 Errors print to **stderr** and exit code **1**. Success prints the result to
 **stdout** and exits **0**.
@@ -115,8 +119,10 @@ ans + 2
 stdout:
 ```
 0.5
-7
+2.5
 ```
+
+(`ans` becomes `0.5` after the `sin(30)` line, so `ans + 2` is `2.5`.)
 
 ## `langs/<slug>/meta.json`
 

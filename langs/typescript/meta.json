@@ -1,0 +1,22 @@
+{
+  "language": "TypeScript",
+  "slug": "typescript",
+  "source": "calc.ts",
+  "run": [
+    ["node", "calc.ts"]
+  ],
+  "build": null,
+  "toolchain": ["node"],
+  "status": "done",
+  "supported": [
+    "arithmetic", "precedence", "implicit", "postfix", "functions",
+    "trigonometry", "constants", "errors", "ans"
+  ],
+  "notes": "",
+  "web": {
+    "browser": null,
+    "piston": "typescript",
+    "tio": "typescript",
+    "local": "typescript"
+  }
+}

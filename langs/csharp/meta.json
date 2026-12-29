@@ -1,0 +1,32 @@
+{
+  "language": "C#",
+  "slug": "csharp",
+  "source": "Program.cs",
+  "run": [
+    ["out/calc.exe"],
+    ["dotnet", "out/calc.dll"]
+  ],
+  "build": [
+    ["dotnet", "build", "-c", "Release", "-o", "out", "--nologo", "-v", "q"]
+  ],
+  "toolchain": ["dotnet"],
+  "status": "done",
+  "supported": [
+    "arithmetic",
+    "precedence",
+    "implicit",
+    "postfix",
+    "functions",
+    "trigonometry",
+    "constants",
+    "errors",
+    "ans"
+  ],
+  "notes": "",
+  "web": {
+    "browser": null,
+    "piston": "csharp",
+    "tio": "cs-core",
+    "local": "csharp"
+  }
+}
