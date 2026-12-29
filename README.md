@@ -12,6 +12,13 @@ The original x86-64 assembly calculator (`calc.asm`, `build.ps1`, `test.ps1`)
 still lives at the repository root and is left untouched for now. It can later
 be registered as one more language under `implementations/`.
 
+## Self-contained local environment (`D:\Polycalc`)
+
+The project and its toolchains/caches are kept together in one folder. To work
+without touching global Windows `PATH`, npm or Python package installs, run
+**`start.cmd`** (double-click) or dot-source **`env.ps1`** (` . .\env.ps1 `) and
+then run the test/benchmark commands. See [`ENVIRONMENT.md`](ENVIRONMENT.md).
+
 ## The shared calculator spec
 
 Every implementation targets the contract in [`spec/SPEC.md`](spec/SPEC.md);
@@ -62,7 +69,7 @@ calc.asm, build.ps1, test.ps1   # original x86-64 assembly calculator
 Each language lives in `implementations/<slug>/` with its source and a
 versioned `meta.json` manifest (schema v1.0.0, validated by
 `scripts/validate_manifests.py`). All implementations below pass every static
-vector (135/135) plus deterministic randomized tests.
+vector (136/136) plus deterministic randomized tests.
 
 | Language | Folder | Entry point |
 |----------|--------|-------------|

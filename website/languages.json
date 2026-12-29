@@ -24,7 +24,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\ada\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\ada\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -336,7 +336,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\c\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\c\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -544,7 +544,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\cobol\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\cobol\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -752,7 +752,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\cpp\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\cpp\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -856,7 +856,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\crystal\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\crystal\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -1064,7 +1064,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\d\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\d\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -1168,7 +1168,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\dart\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\dart\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -1688,7 +1688,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\fortran\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\fortran\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -1792,7 +1792,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\freebasic\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\freebasic\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -2104,7 +2104,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\go\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\go\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -3560,7 +3560,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\nim\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\nim\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -3664,7 +3664,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\odin\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\odin\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -3768,7 +3768,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\pascal\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\pascal\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -5016,7 +5016,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\rust\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\rust\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -5432,7 +5432,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\v\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\v\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
@@ -5848,7 +5848,7 @@
       "ans"
     ],
     "runnable": true,
-    "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\zig\\calc.exe",
+    "command": "D:\\Polycalc\\implementations\\zig\\calc.exe",
     "reason": "",
     "passed": 186,
     "failed": 0,
