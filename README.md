@@ -113,6 +113,9 @@ vector (135/135) plus deterministic randomized tests.
 | J | `implementations/j/` | `calc.ijs` |
 | JScript | `implementations/jscript/` | `calc.js` |
 | AutoHotkey | `implementations/autohotkey/` | `calc.ahk` |
+| LiveScript | `implementations/livescript/` | `calc.ls` |
+| ReScript | `implementations/rescript/` | `src/Main.res` |
+| Racket | `implementations/racket/` | `calc.rkt` |
 
 Progress toward 1,500 languages is tracked in
 [`registry/progress.json`](registry/progress.json) (discovered, implemented,
