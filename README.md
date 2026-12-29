@@ -83,6 +83,16 @@ vector (135/135) plus deterministic randomized tests.
 | Groovy | `implementations/groovy/` | `calc.groovy` |
 | F# | `implementations/fsharp/` | `Calc.fs` (`calc.fsproj`) |
 | VB.NET | `implementations/vbnet/` | `Program.vb` (`calc.vbproj`) |
+| Julia | `implementations/julia/` | `calc.jl` |
+| Dart | `implementations/dart/` | `calc.dart` |
+| Scala | `implementations/scala/` | `calc.scala` |
+| Pascal | `implementations/pascal/` | `calc.pas` |
+| Fortran | `implementations/fortran/` | `calc.f90` |
+| Elixir | `implementations/elixir/` | `calc.exs` |
+| Gleam | `implementations/gleam/` | `src/calc.gleam` |
+| Clojure | `implementations/clojure/` | `calc.clj` |
+| Kotlin | `implementations/kotlin/` | `Calc.kt` |
+| Zig | `implementations/zig/` | `calc.zig` |
 
 Progress toward 1,500 languages is tracked in
 [`registry/progress.json`](registry/progress.json) (discovered, implemented,

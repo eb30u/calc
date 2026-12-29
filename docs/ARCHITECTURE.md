@@ -3,8 +3,10 @@
 Polycalc is an engineering calculator implemented independently in many
 programming languages, backed by one shared specification, one shared test
 suite, and a reproducible benchmark platform. The long-term target is 1,500
-languages; today nine are implemented (`python`, `rust`, `c`, `cpp`, `csharp`,
-`java`, `javascript`, `typescript`, `powershell`).
+languages; today 27 are implemented (`c`, `clojure`, `cpp`, `csharp`, `dart`,
+`elixir`, `fortran`, `fsharp`, `gleam`, `go`, `groovy`, `java`, `javascript`,
+`julia`, `kotlin`, `lua`, `pascal`, `perl`, `php`, `powershell`, `python`,
+`ruby`, `rust`, `scala`, `typescript`, `vbnet`, `zig`).
 
 ## Principles
 
