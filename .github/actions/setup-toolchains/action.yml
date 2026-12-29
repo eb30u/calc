@@ -56,7 +56,8 @@ runs:
       run: |
         sudo apt-get update
         sudo apt-get install -y --no-install-recommends golang-go ruby lua5.4 php-cli groovy perl julia fp-compiler gfortran elixir erlang nim swi-prolog r-base rakudo tcl haxe
-        npm install -g coffeescript || true
+        npm install -g coffeescript livescript elm rescript purs spago || true
+        python3 -m pip install --user hy || true
         go version
         ruby --version
         lua5.4 -v || lua -v || true
@@ -67,6 +68,24 @@ runs:
         fpc -iV || true
         gfortran --version | head -n 1 || true
         elixir --version | tail -n 1 || true
+
+    - name: Install additional apt toolchains (best effort)
+      shell: bash
+      run: |
+        for pkg in gnucobol gnat racket neko crystal; do
+          sudo apt-get install -y --no-install-recommends "$pkg" || true
+        done
+        command -v cobc || true
+        command -v gnatmake || true
+        command -v racket || true
+        command -v neko || true
+        command -v crystal || true
+        command -v hy || true
+        command -v lsc || true
+        command -v elm || true
+        command -v rescript || true
+        command -v purs || true
+        command -v spago || true
 
     - name: Install extra toolchains (Dart, Scala CLI, Gleam, Babashka, Kotlin)
       shell: bash
