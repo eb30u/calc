@@ -122,6 +122,7 @@ vector (135/135) plus deterministic randomized tests.
 | Ada | `implementations/ada/` | `calc.adb` |
 | Crystal | `implementations/crystal/` | `calc.cr` |
 | Neko | `implementations/neko/` | `calc.neko` |
+| COBOL | `implementations/cobol/` | `calc.cob` |
 
 Progress toward 1,500 languages is tracked in
 [`registry/progress.json`](registry/progress.json) (discovered, implemented,
