@@ -2,7 +2,7 @@
 
 > **Development-mode results (indicative only).** This run used dev-mode sample counts and is **not an official record**. Rankings in dev mode are development indicators only. Only official-mode runs on documented, dedicated hardware may be cited as official results.
 
-Run `2026-12-29T07:55:18Z` · mode `dev` · engine `1.0.0` · schema `1.0.0` · workloads `workloads.v1` · git `5732837eae12`
+Run `2026-12-29T09:16:42Z` · mode `dev` · engine `1.0.0` · schema `1.0.0` · workloads `workloads.v1` · git `5a94e303c132`
 
 [Back to overview](../README.md) · [Methodology](../../docs/BENCHMARK_METHODOLOGY.md) · [Limitations](../../docs/LIMITATIONS.md) · [Security model](../../docs/SECURITY.md) · [Latest JSON](../results/latest.json) · [Correctness JSON](../results/correctness.json)
 
@@ -17,29 +17,45 @@ Run `2026-12-29T07:55:18Z` · mode `dev` · engine `1.0.0` · schema `1.0.0` · 
 
 | Rank | Language | Warm p50 (ms) | p95 (ms) | p99 (ms) | Cold startup (ms) | Samples (warm) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [C](languages/c.md) | 4.49 | 4.64 | 4.66 | 101.4 | 5 |
-| 2 | [Rust](languages/rust.md) | 8.27 | 19.92 | 22.04 | 74.42 | 5 |
-| 3 | [C++](languages/cpp.md) | 10.06 | 18.44 | 19.42 | 117.6 | 5 |
-| 4 | [JavaScript](languages/javascript.md) | 54.60 | 64.90 | 66.26 | 69.47 | 5 |
-| 5 | [Python](languages/python.md) | 55.61 | 67.13 | 68.88 | 50.24 | 5 |
-| 6 | [C#](languages/csharp.md) | 61.04 | 70.95 | 72.54 | 56.23 | 5 |
-| 7 | [Java](languages/java.md) | 70.13 | 71.99 | 72.16 | 85.94 | 5 |
-| 8 | [TypeScript](languages/typescript.md) | 100.2 | 104.3 | 104.9 | 108.9 | 5 |
-| 9 | [PowerShell](languages/powershell.md) | 266.0 | 279.6 | 281.2 | 309.5 | 5 |
+| 1 | [C](languages/c.md) | 4.20 | 4.29 | 4.29 | 63.02 | 5 |
+| 2 | [C++](languages/cpp.md) | 6.25 | 16.39 | 18.05 | 114.5 | 5 |
+| 3 | [Go](languages/go.md) | 7.99 | 9.33 | 9.39 | 22.68 | 5 |
+| 4 | [Rust](languages/rust.md) | 8.14 | 10.15 | 10.20 | 82.52 | 5 |
+| 5 | [Lua](languages/lua.md) | 14.44 | 18.48 | 18.64 | 15.85 | 5 |
+| 6 | [Perl](languages/perl.md) | 33.34 | 45.78 | 48.01 | 42.80 | 5 |
+| 7 | [JavaScript](languages/javascript.md) | 37.18 | 71.50 | 74.30 | 35.13 | 5 |
+| 8 | [C#](languages/csharp.md) | 41.64 | 55.90 | 58.56 | 41.88 | 5 |
+| 9 | [Python](languages/python.md) | 51.49 | 57.84 | 58.18 | 54.29 | 5 |
+| 10 | [VB.NET](languages/vbnet.md) | 57.60 | 64.70 | 65.81 | 61.36 | 5 |
+| 11 | [PHP](languages/php.md) | 61.15 | 70.22 | 71.04 | 57.60 | 5 |
+| 12 | [TypeScript](languages/typescript.md) | 65.04 | 87.90 | 88.25 | 93.43 | 5 |
+| 13 | [F#](languages/fsharp.md) | 68.93 | 71.16 | 71.17 | 75.41 | 5 |
+| 14 | [Java](languages/java.md) | 76.60 | 89.17 | 91.21 | 77.91 | 5 |
+| 15 | [Ruby](languages/ruby.md) | 152.2 | 160.5 | 161.9 | 159.5 | 5 |
+| 16 | [PowerShell](languages/powershell.md) | 262.8 | 278.5 | 280.9 | 281.8 | 5 |
+| 17 | [Groovy](languages/groovy.md) | 1,886.0 | 1,980.5 | 1,989.9 | 1,940.8 | 5 |
 
 ## Cold startup latency (ms, lower is better)
 
 | Rank | Language | Cold startup (ms) | Warm p50 (ms) |
 | --- | --- | --- | --- |
-| 1 | [Python](languages/python.md) | 50.24 | 55.61 |
-| 2 | [C#](languages/csharp.md) | 56.23 | 61.04 |
-| 3 | [JavaScript](languages/javascript.md) | 69.47 | 54.60 |
-| 4 | [Rust](languages/rust.md) | 74.42 | 8.27 |
-| 5 | [Java](languages/java.md) | 85.94 | 70.13 |
-| 6 | [C](languages/c.md) | 101.4 | 4.49 |
-| 7 | [TypeScript](languages/typescript.md) | 108.9 | 100.2 |
-| 8 | [C++](languages/cpp.md) | 117.6 | 10.06 |
-| 9 | [PowerShell](languages/powershell.md) | 309.5 | 266.0 |
+| 1 | [Lua](languages/lua.md) | 15.85 | 14.44 |
+| 2 | [Go](languages/go.md) | 22.68 | 7.99 |
+| 3 | [JavaScript](languages/javascript.md) | 35.13 | 37.18 |
+| 4 | [C#](languages/csharp.md) | 41.88 | 41.64 |
+| 5 | [Perl](languages/perl.md) | 42.80 | 33.34 |
+| 6 | [Python](languages/python.md) | 54.29 | 51.49 |
+| 7 | [PHP](languages/php.md) | 57.60 | 61.15 |
+| 8 | [VB.NET](languages/vbnet.md) | 61.36 | 57.60 |
+| 9 | [C](languages/c.md) | 63.02 | 4.20 |
+| 10 | [F#](languages/fsharp.md) | 75.41 | 68.93 |
+| 11 | [Java](languages/java.md) | 77.91 | 76.60 |
+| 12 | [Rust](languages/rust.md) | 82.52 | 8.14 |
+| 13 | [TypeScript](languages/typescript.md) | 93.43 | 65.04 |
+| 14 | [C++](languages/cpp.md) | 114.5 | 6.25 |
+| 15 | [Ruby](languages/ruby.md) | 159.5 | 152.2 |
+| 16 | [PowerShell](languages/powershell.md) | 281.8 | 262.8 |
+| 17 | [Groovy](languages/groovy.md) | 1,940.8 | 1,886.0 |
 
 ## Excluded from latency ranking
 

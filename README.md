@@ -75,6 +75,14 @@ vector (135/135) plus deterministic randomized tests.
 | JavaScript | `implementations/javascript/` | `calc.js` |
 | TypeScript | `implementations/typescript/` | `calc.ts` |
 | PowerShell | `implementations/powershell/` | `calc.ps1` |
+| Go | `implementations/go/` | `calc.go` |
+| Ruby | `implementations/ruby/` | `calc.rb` |
+| Lua | `implementations/lua/` | `calc.lua` |
+| PHP | `implementations/php/` | `calc.php` |
+| Perl | `implementations/perl/` | `calc.pl` |
+| Groovy | `implementations/groovy/` | `calc.groovy` |
+| F# | `implementations/fsharp/` | `Calc.fs` (`calc.fsproj`) |
+| VB.NET | `implementations/vbnet/` | `Program.vb` (`calc.vbproj`) |
 
 Progress toward 1,500 languages is tracked in
 [`registry/progress.json`](registry/progress.json) (discovered, implemented,

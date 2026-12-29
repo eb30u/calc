@@ -1,0 +1,1007 @@
+{
+  "schema_version": "1.0.0",
+  "engine_version": "1.0.0",
+  "mode": "dev",
+  "workload_version": "workloads.v1",
+  "timestamp_utc": "2026-12-29T09:16:37Z",
+  "git_commit": "5a94e303c1327aa8a8462597cf97e2ac4a9584eb",
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "os_version": "10.0.26300",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 24,
+    "cpu_count_physical": 16,
+    "cpu_freq_max_mhz": 2200.0,
+    "total_ram_gb": 15.8
+  },
+  "environment": {
+    "python_version": "3.14.2",
+    "python_implementation": "CPython",
+    "python_executable": "C:\\Users\\LENOVO\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "psutil_version": "7.2.2",
+    "engine_version": "1.0.0",
+    "schema_version": "1.0.0",
+    "workload_version": "workloads.v1",
+    "workload_ids": [
+      "single",
+      "mixed_100",
+      "mixed_1000",
+      "trig_100",
+      "nested_100",
+      "precision_50",
+      "errors_50"
+    ],
+    "mode": "dev",
+    "quick": false,
+    "samples_requested": 5,
+    "timeout_seconds": 20.0,
+    "build_timeout_seconds": 120.0,
+    "max_output_bytes": 1048576,
+    "env_policy": {
+      "policy_file": "runtimes/policy.json",
+      "run_env": "policy allowlist; denylist stripped",
+      "build_env": "policy allowlist + essential non-secret Windows toolchain variables; denylist stripped",
+      "denied_env_vars_present": [
+        "APIFY_TOKEN",
+        "GAPGPT_API_KEY",
+        "GIMI_API_KEY",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "OPENAI_API_KEY",
+        "XINGCHI_API_KEY"
+      ],
+      "note": "secret-like variable values are never passed to subprocesses or recorded"
+    },
+    "working_dir_policy": "subprocesses run in each implementation directory with a sanitized environment; no temp copy and no OS-level filesystem/network sandbox",
+    "network_isolation": false,
+    "reference": "benchmarks/runner/reference.py",
+    "notes": [
+      "cold_startup_ms = first process launch + eval after build (one sample); OS caches are not forcibly flushed.",
+      "warm_e2e_ms = subsequent separate process launches + eval (p50 headline).",
+      "Single-expression metrics are end-to-end process wall times, not pure computation.",
+      "in_process_computation_ms and parsing_ms are unavailable across the CLI process boundary.",
+      "peak_memory_mb is a lower bound from psutil process-tree RSS polling (~5 ms).",
+      "Dev-mode results are indicative only and are not official records."
+    ]
+  },
+  "languages": {
+    "perl": {
+      "language": "Perl",
+      "slug": "perl",
+      "implementation_version": "1.0.0",
+      "runtime": {
+        "resolved_run_argv": [
+          "perl",
+          "calc.pl"
+        ],
+        "resolved_build_argv": null,
+        "run_command": "perl calc.pl",
+        "build_command": null,
+        "toolchain": [
+          "perl"
+        ],
+        "compiler": {
+          "name": "perl",
+          "version": null,
+          "kind": "interpreter"
+        },
+        "dependencies": [],
+        "manifest_schema_version": "1.0.0",
+        "manifest_status": "done",
+        "manifest_notes": ""
+      },
+      "build_command": null,
+      "run_command": "perl calc.pl",
+      "status": "passed",
+      "error": null,
+      "metrics": {
+        "build_time_ms": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "no build step (manifest build is null)",
+          "unit": "ms"
+        },
+        "cold_startup_ms": {
+          "status": "passed",
+          "value": 25.524,
+          "unit": "ms",
+          "aggregate": "value",
+          "samples": [
+            25.524
+          ],
+          "stats": {
+            "n": 1,
+            "mean": 25.524,
+            "median": 25.524,
+            "min": 25.524,
+            "max": 25.524,
+            "stdev": 0.0,
+            "p50": 25.524,
+            "p95": 25.524,
+            "p99": 25.524
+          },
+          "notes": "first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation"
+        },
+        "warm_e2e_ms": {
+          "status": "passed",
+          "value": 26.2269,
+          "unit": "ms",
+          "aggregate": "p50",
+          "samples": [
+            23.3665,
+            29.152,
+            26.2269,
+            26.3731,
+            24.9197
+          ],
+          "stats": {
+            "n": 5,
+            "mean": 26.00764,
+            "median": 26.2269,
+            "min": 23.3665,
+            "max": 29.152,
+            "stdev": 2.134705,
+            "p50": 26.2269,
+            "p95": 28.59622,
+            "p99": 29.040844
+          },
+          "notes": "5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50"
+        },
+        "in_process_computation_ms": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "CLI process boundary; not separately measurable",
+          "unit": "ms"
+        },
+        "parsing_ms": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "CLI process boundary; not separately measurable",
+          "unit": "ms"
+        },
+        "batch_throughput_expr_per_sec": {
+          "status": "passed",
+          "value": 19593.205859,
+          "unit": "expr/s",
+          "aggregate": "value",
+          "samples": [
+            19593.205859
+          ],
+          "stats": {
+            "n": 1,
+            "mean": 19593.205859,
+            "median": 19593.205859,
+            "min": 19593.205859,
+            "max": 19593.205859,
+            "stdev": 0.0,
+            "p50": 19593.205859,
+            "p95": 19593.205859,
+            "p99": 19593.205859
+          },
+          "notes": "representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O)",
+          "workload": "mixed_1000"
+        },
+        "peak_memory_mb": {
+          "status": "passed",
+          "value": 11.078125,
+          "unit": "MB",
+          "aggregate": "value",
+          "samples": [
+            9.1875,
+            9.117188,
+            11.078125,
+            9.023438,
+            11.0,
+            9.535156,
+            10.699219
+          ],
+          "stats": {
+            "n": 7,
+            "mean": 9.948661,
+            "median": 9.535156,
+            "min": 9.023438,
+            "max": 11.078125,
+            "stdev": 0.934708,
+            "p50": 9.535156,
+            "p95": 11.054688,
+            "p99": 11.073438
+          },
+          "notes": "representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 11.078125 MB (mixed_1000); single-shot processes are too short to sample reliably",
+          "workload": "mixed_1000",
+          "method": "psutil process-tree RSS polled every ~5 ms in a monitor thread",
+          "limitations": "lower bound: peaks between samples can be missed; includes interpreter/runtime and child process tree",
+          "by_workload": {
+            "single": 9.1875,
+            "mixed_100": 9.117188,
+            "mixed_1000": 11.078125,
+            "trig_100": 9.023438,
+            "nested_100": 11.0,
+            "precision_50": 9.535156,
+            "errors_50": 10.699219
+          },
+          "max_across_workloads_mb": 11.078125,
+          "max_workload": "mixed_1000"
+        },
+        "artifact_size_bytes": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "no compiled artifact found (interpreted implementation or build produced no artifact)",
+          "unit": "bytes"
+        },
+        "source_size_bytes": {
+          "status": "passed",
+          "value": 13683,
+          "unit": "bytes",
+          "aggregate": "value",
+          "samples": [
+            13683
+          ],
+          "stats": {
+            "n": 1,
+            "mean": 13683.0,
+            "median": 13683.0,
+            "min": 13683.0,
+            "max": 13683.0,
+            "stdev": 0.0,
+            "p50": 13683.0,
+            "p95": 13683.0,
+            "p99": 13683.0
+          },
+          "notes": "sum of 1 source/build file(s) listed in manifest: calc.pl",
+          "files": [
+            "calc.pl"
+          ]
+        },
+        "loc": {
+          "status": "passed",
+          "value": 442,
+          "unit": "lines",
+          "aggregate": "value",
+          "samples": [
+            442
+          ],
+          "stats": {
+            "n": 1,
+            "mean": 442.0,
+            "median": 442.0,
+            "min": 442.0,
+            "max": 442.0,
+            "stdev": 0.0,
+            "p50": 442.0,
+            "p95": 442.0,
+            "p99": 442.0
+          },
+          "notes": "non-empty, non-comment-ish lines across source files (heuristic)",
+          "files": [
+            "calc.pl"
+          ]
+        },
+        "accuracy": {
+          "status": "passed",
+          "value": 1.0,
+          "unit": "ratio",
+          "aggregate": "value",
+          "samples": [
+            1.0
+          ],
+          "stats": {
+            "n": 1,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "stdev": 0.0,
+            "p50": 1.0,
+            "p95": 1.0,
+            "p99": 1.0
+          },
+          "notes": "accuracy from correctness report pass rate (186/186 tests passed)",
+          "source": "benchmarks/results/correctness.json",
+          "correctness_status": "passed",
+          "tests_passed": 186,
+          "tests_failed": 0,
+          "tests_skipped": 0,
+          "tests_timeouts": 0,
+          "tests_total": 186
+        },
+        "test_pass_rate": {
+          "status": "passed",
+          "value": 1.0,
+          "unit": "ratio",
+          "aggregate": "value",
+          "samples": [
+            1.0
+          ],
+          "stats": {
+            "n": 1,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "stdev": 0.0,
+            "p50": 1.0,
+            "p95": 1.0,
+            "p99": 1.0
+          },
+          "notes": "186/186 shared tests passed (correctness report); skipped=0, timeouts=0",
+          "source": "benchmarks/results/correctness.json",
+          "correctness_status": "passed",
+          "tests_passed": 186,
+          "tests_failed": 0,
+          "tests_skipped": 0,
+          "tests_timeouts": 0,
+          "tests_total": 186
+        },
+        "feature_coverage": {
+          "status": "passed",
+          "value": 1.0,
+          "unit": "ratio",
+          "aggregate": "value",
+          "samples": [
+            1.0
+          ],
+          "stats": {
+            "n": 1,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "stdev": 0.0,
+            "p50": 1.0,
+            "p95": 1.0,
+            "p99": 1.0
+          },
+          "notes": "9/9 spec categories supported; missing: none",
+          "supported": [
+            "arithmetic",
+            "precedence",
+            "implicit",
+            "postfix",
+            "functions",
+            "trigonometry",
+            "constants",
+            "errors",
+            "ans"
+          ],
+          "covered": [
+            "arithmetic",
+            "precedence",
+            "implicit",
+            "postfix",
+            "functions",
+            "trigonometry",
+            "constants",
+            "errors",
+            "ans"
+          ],
+          "missing": [],
+          "total_categories": 9
+        }
+      },
+      "workloads": {
+        "single": {
+          "workload_id": "single",
+          "kind": "single",
+          "count": 1,
+          "status": "passed",
+          "error": null,
+          "batch_time_ms": {
+            "status": "passed",
+            "value": 35.4287,
+            "unit": "ms",
+            "aggregate": "value",
+            "samples": [
+              35.4287
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 35.4287,
+              "median": 35.4287,
+              "min": 35.4287,
+              "max": 35.4287,
+              "stdev": 0.0,
+              "p50": 35.4287,
+              "p95": 35.4287,
+              "p99": 35.4287
+            },
+            "notes": "wall time for one stdin process evaluating 1 expressions"
+          },
+          "throughput_expr_per_sec": {
+            "status": "passed",
+            "value": 28.225704,
+            "unit": "expr/s",
+            "aggregate": "value",
+            "samples": [
+              28.225704
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 28.225704,
+              "median": 28.225704,
+              "min": 28.225704,
+              "max": 28.225704,
+              "stdev": 0.0,
+              "p50": 28.225704,
+              "p95": 28.225704,
+              "p99": 28.225704
+            },
+            "notes": "one process, 1 expressions via stdin; wall time 35.429 ms; includes process startup and I/O"
+          },
+          "correctness": {
+            "status": "passed",
+            "verified_outputs": 1,
+            "total": 1,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0,
+            "output_lines": 1,
+            "stdout_truncated": false,
+            "stderr_preview": ""
+          },
+          "memory": {
+            "status": "passed",
+            "peak_memory_mb": 9.1875,
+            "peak_rss_bytes": 9633792,
+            "polls": 3,
+            "method": "psutil process-tree RSS sampled every ~5 ms in a monitor thread",
+            "limitations": "lower bound: short-lived peaks between polls may be missed; includes runtime and child process tree"
+          },
+          "output_lines": 1
+        },
+        "mixed_100": {
+          "workload_id": "mixed_100",
+          "kind": "mixed",
+          "count": 100,
+          "status": "passed",
+          "error": null,
+          "batch_time_ms": {
+            "status": "passed",
+            "value": 30.068,
+            "unit": "ms",
+            "aggregate": "value",
+            "samples": [
+              30.068
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 30.068,
+              "median": 30.068,
+              "min": 30.068,
+              "max": 30.068,
+              "stdev": 0.0,
+              "p50": 30.068,
+              "p95": 30.068,
+              "p99": 30.068
+            },
+            "notes": "wall time for one stdin process evaluating 100 expressions"
+          },
+          "throughput_expr_per_sec": {
+            "status": "passed",
+            "value": 3325.794865,
+            "unit": "expr/s",
+            "aggregate": "value",
+            "samples": [
+              3325.794865
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 3325.794865,
+              "median": 3325.794865,
+              "min": 3325.794865,
+              "max": 3325.794865,
+              "stdev": 0.0,
+              "p50": 3325.794865,
+              "p95": 3325.794865,
+              "p99": 3325.794865
+            },
+            "notes": "one process, 100 expressions via stdin; wall time 30.068 ms; includes process startup and I/O"
+          },
+          "correctness": {
+            "status": "passed",
+            "verified_outputs": 100,
+            "total": 100,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0,
+            "output_lines": 100,
+            "stdout_truncated": false,
+            "stderr_preview": ""
+          },
+          "memory": {
+            "status": "passed",
+            "peak_memory_mb": 9.117188,
+            "peak_rss_bytes": 9560064,
+            "polls": 3,
+            "method": "psutil process-tree RSS sampled every ~5 ms in a monitor thread",
+            "limitations": "lower bound: short-lived peaks between polls may be missed; includes runtime and child process tree"
+          },
+          "output_lines": 100
+        },
+        "mixed_1000": {
+          "workload_id": "mixed_1000",
+          "kind": "mixed",
+          "count": 1000,
+          "status": "passed",
+          "error": null,
+          "batch_time_ms": {
+            "status": "passed",
+            "value": 51.0381,
+            "unit": "ms",
+            "aggregate": "value",
+            "samples": [
+              51.0381
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 51.0381,
+              "median": 51.0381,
+              "min": 51.0381,
+              "max": 51.0381,
+              "stdev": 0.0,
+              "p50": 51.0381,
+              "p95": 51.0381,
+              "p99": 51.0381
+            },
+            "notes": "wall time for one stdin process evaluating 1000 expressions"
+          },
+          "throughput_expr_per_sec": {
+            "status": "passed",
+            "value": 19593.205859,
+            "unit": "expr/s",
+            "aggregate": "value",
+            "samples": [
+              19593.205859
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 19593.205859,
+              "median": 19593.205859,
+              "min": 19593.205859,
+              "max": 19593.205859,
+              "stdev": 0.0,
+              "p50": 19593.205859,
+              "p95": 19593.205859,
+              "p99": 19593.205859
+            },
+            "notes": "one process, 1000 expressions via stdin; wall time 51.038 ms; includes process startup and I/O"
+          },
+          "correctness": {
+            "status": "passed",
+            "verified_outputs": 1000,
+            "total": 1000,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0,
+            "output_lines": 1000,
+            "stdout_truncated": false,
+            "stderr_preview": ""
+          },
+          "memory": {
+            "status": "passed",
+            "peak_memory_mb": 11.078125,
+            "peak_rss_bytes": 11616256,
+            "polls": 5,
+            "method": "psutil process-tree RSS sampled every ~5 ms in a monitor thread",
+            "limitations": "lower bound: short-lived peaks between polls may be missed; includes runtime and child process tree"
+          },
+          "output_lines": 1000
+        },
+        "trig_100": {
+          "workload_id": "trig_100",
+          "kind": "trig",
+          "count": 100,
+          "status": "passed",
+          "error": null,
+          "batch_time_ms": {
+            "status": "passed",
+            "value": 29.9018,
+            "unit": "ms",
+            "aggregate": "value",
+            "samples": [
+              29.9018
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 29.9018,
+              "median": 29.9018,
+              "min": 29.9018,
+              "max": 29.9018,
+              "stdev": 0.0,
+              "p50": 29.9018,
+              "p95": 29.9018,
+              "p99": 29.9018
+            },
+            "notes": "wall time for one stdin process evaluating 100 expressions"
+          },
+          "throughput_expr_per_sec": {
+            "status": "passed",
+            "value": 3344.280277,
+            "unit": "expr/s",
+            "aggregate": "value",
+            "samples": [
+              3344.280277
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 3344.280277,
+              "median": 3344.280277,
+              "min": 3344.280277,
+              "max": 3344.280277,
+              "stdev": 0.0,
+              "p50": 3344.280277,
+              "p95": 3344.280277,
+              "p99": 3344.280277
+            },
+            "notes": "one process, 100 expressions via stdin; wall time 29.902 ms; includes process startup and I/O"
+          },
+          "correctness": {
+            "status": "passed",
+            "verified_outputs": 100,
+            "total": 100,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0,
+            "output_lines": 100,
+            "stdout_truncated": false,
+            "stderr_preview": ""
+          },
+          "memory": {
+            "status": "passed",
+            "peak_memory_mb": 9.023438,
+            "peak_rss_bytes": 9461760,
+            "polls": 3,
+            "method": "psutil process-tree RSS sampled every ~5 ms in a monitor thread",
+            "limitations": "lower bound: short-lived peaks between polls may be missed; includes runtime and child process tree"
+          },
+          "output_lines": 100
+        },
+        "nested_100": {
+          "workload_id": "nested_100",
+          "kind": "nested",
+          "count": 100,
+          "status": "passed",
+          "error": null,
+          "batch_time_ms": {
+            "status": "passed",
+            "value": 30.4705,
+            "unit": "ms",
+            "aggregate": "value",
+            "samples": [
+              30.4705
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 30.4705,
+              "median": 30.4705,
+              "min": 30.4705,
+              "max": 30.4705,
+              "stdev": 0.0,
+              "p50": 30.4705,
+              "p95": 30.4705,
+              "p99": 30.4705
+            },
+            "notes": "wall time for one stdin process evaluating 100 expressions"
+          },
+          "throughput_expr_per_sec": {
+            "status": "passed",
+            "value": 3281.862785,
+            "unit": "expr/s",
+            "aggregate": "value",
+            "samples": [
+              3281.862785
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 3281.862785,
+              "median": 3281.862785,
+              "min": 3281.862785,
+              "max": 3281.862785,
+              "stdev": 0.0,
+              "p50": 3281.862785,
+              "p95": 3281.862785,
+              "p99": 3281.862785
+            },
+            "notes": "one process, 100 expressions via stdin; wall time 30.471 ms; includes process startup and I/O"
+          },
+          "correctness": {
+            "status": "passed",
+            "verified_outputs": 100,
+            "total": 100,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0,
+            "output_lines": 100,
+            "stdout_truncated": false,
+            "stderr_preview": ""
+          },
+          "memory": {
+            "status": "passed",
+            "peak_memory_mb": 11.0,
+            "peak_rss_bytes": 11534336,
+            "polls": 3,
+            "method": "psutil process-tree RSS sampled every ~5 ms in a monitor thread",
+            "limitations": "lower bound: short-lived peaks between polls may be missed; includes runtime and child process tree"
+          },
+          "output_lines": 100
+        },
+        "precision_50": {
+          "workload_id": "precision_50",
+          "kind": "precision",
+          "count": 50,
+          "status": "passed",
+          "error": null,
+          "batch_time_ms": {
+            "status": "passed",
+            "value": 25.1388,
+            "unit": "ms",
+            "aggregate": "value",
+            "samples": [
+              25.1388
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 25.1388,
+              "median": 25.1388,
+              "min": 25.1388,
+              "max": 25.1388,
+              "stdev": 0.0,
+              "p50": 25.1388,
+              "p95": 25.1388,
+              "p99": 25.1388
+            },
+            "notes": "wall time for one stdin process evaluating 50 expressions"
+          },
+          "throughput_expr_per_sec": {
+            "status": "passed",
+            "value": 1988.957309,
+            "unit": "expr/s",
+            "aggregate": "value",
+            "samples": [
+              1988.957309
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 1988.957309,
+              "median": 1988.957309,
+              "min": 1988.957309,
+              "max": 1988.957309,
+              "stdev": 0.0,
+              "p50": 1988.957309,
+              "p95": 1988.957309,
+              "p99": 1988.957309
+            },
+            "notes": "one process, 50 expressions via stdin; wall time 25.139 ms; includes process startup and I/O"
+          },
+          "correctness": {
+            "status": "passed",
+            "verified_outputs": 50,
+            "total": 50,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0,
+            "output_lines": 50,
+            "stdout_truncated": false,
+            "stderr_preview": ""
+          },
+          "memory": {
+            "status": "passed",
+            "peak_memory_mb": 9.535156,
+            "peak_rss_bytes": 9998336,
+            "polls": 2,
+            "method": "psutil process-tree RSS sampled every ~5 ms in a monitor thread",
+            "limitations": "lower bound: short-lived peaks between polls may be missed; includes runtime and child process tree"
+          },
+          "output_lines": 50
+        },
+        "errors_50": {
+          "workload_id": "errors_50",
+          "kind": "errors",
+          "count": 50,
+          "status": "passed",
+          "error": null,
+          "batch_time_ms": {
+            "status": "passed",
+            "value": 25.2798,
+            "unit": "ms",
+            "aggregate": "value",
+            "samples": [
+              25.2798
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 25.2798,
+              "median": 25.2798,
+              "min": 25.2798,
+              "max": 25.2798,
+              "stdev": 0.0,
+              "p50": 25.2798,
+              "p95": 25.2798,
+              "p99": 25.2798
+            },
+            "notes": "wall time for one stdin process evaluating 50 expressions"
+          },
+          "throughput_expr_per_sec": {
+            "status": "passed",
+            "value": 1977.863749,
+            "unit": "expr/s",
+            "aggregate": "value",
+            "samples": [
+              1977.863749
+            ],
+            "stats": {
+              "n": 1,
+              "mean": 1977.863749,
+              "median": 1977.863749,
+              "min": 1977.863749,
+              "max": 1977.863749,
+              "stdev": 0.0,
+              "p50": 1977.863749,
+              "p95": 1977.863749,
+              "p99": 1977.863749
+            },
+            "notes": "one process, 50 expressions via stdin; wall time 25.280 ms; includes process startup and I/O"
+          },
+          "correctness": {
+            "status": "passed",
+            "verified_outputs": 50,
+            "total": 50,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0,
+            "output_lines": 50,
+            "stdout_truncated": false,
+            "stderr_preview": ""
+          },
+          "memory": {
+            "status": "passed",
+            "peak_memory_mb": 10.699219,
+            "peak_rss_bytes": 11218944,
+            "polls": 2,
+            "method": "psutil process-tree RSS sampled every ~5 ms in a monitor thread",
+            "limitations": "lower bound: short-lived peaks between polls may be missed; includes runtime and child process tree"
+          },
+          "output_lines": 50
+        }
+      },
+      "source": {
+        "status": "passed",
+        "files": [
+          {
+            "path": "calc.pl",
+            "bytes": 13683,
+            "loc": 442
+          }
+        ],
+        "source_size_bytes": 13683,
+        "loc": 442
+      },
+      "correctness": {
+        "status": "passed",
+        "workload_verified_outputs": 1401,
+        "workload_total_outputs": 1401,
+        "workload_pass_rate": 1.0,
+        "cold_single": {
+          "status": "passed",
+          "verified": 1,
+          "total": 1,
+          "error": null
+        },
+        "warm_single": {
+          "status": "passed",
+          "verified": 5,
+          "total": 5,
+          "errors": []
+        },
+        "workloads": {
+          "single": {
+            "status": "passed",
+            "verified_outputs": 1,
+            "total": 1,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0
+          },
+          "mixed_100": {
+            "status": "passed",
+            "verified_outputs": 100,
+            "total": 100,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0
+          },
+          "mixed_1000": {
+            "status": "passed",
+            "verified_outputs": 1000,
+            "total": 1000,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0
+          },
+          "trig_100": {
+            "status": "passed",
+            "verified_outputs": 100,
+            "total": 100,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0
+          },
+          "nested_100": {
+            "status": "passed",
+            "verified_outputs": 100,
+            "total": 100,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0
+          },
+          "precision_50": {
+            "status": "passed",
+            "verified_outputs": 50,
+            "total": 50,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0
+          },
+          "errors_50": {
+            "status": "passed",
+            "verified_outputs": 50,
+            "total": 50,
+            "pass_rate": 1.0,
+            "mismatches": [],
+            "mismatches_total": 0,
+            "exit_code": 0
+          }
+        },
+        "notes": "batch outputs verified against the high-precision reference; tolerance 1e-9 (abs(actual-expected) <= 1e-9 * max(1, abs(expected))); stdin mode must exit 0 and print one line per expression"
+      },
+      "feature_coverage": {
+        "status": "passed",
+        "value": 1.0,
+        "ratio": 1.0,
+        "supported": [
+          "arithmetic",
+          "precedence",
+          "implicit",
+          "postfix",
+          "functions",
+          "trigonometry",
+          "constants",
+          "errors",
+          "ans"
+        ],
+        "covered": [
+          "arithmetic",
+          "precedence",
+          "implicit",
+          "postfix",
+          "functions",
+          "trigonometry",
+          "constants",
+          "errors",
+          "ans"
+        ],
+        "missing": [],
+        "total_categories": 9,
+        "features_total": 35,
+        "features_true": 30,
+        "mandatory_total": 17,
+        "optional_total": 18
+      },
+      "notes": ""
+    }
+  }
+}
