@@ -4,7 +4,7 @@ Source: `../results/correctness.json`
 
 [Back to overview](../README.md) · [Accuracy report](accuracy.md) · [Latest JSON](../results/latest.json) · [Methodology](../../docs/BENCHMARK_METHODOLOGY.md)
 
-Generated at `2026-12-29T14:54:03Z` · engine `1.0.0` · schema `1.0.0` · git `ba5803d279fb` · seed `20261229` · random cases `50`
+Generated at `2026-12-29T18:31:19Z` · engine `1.0.0` · schema `1.0.0` · git `c297b116d1a3` · seed `20261229` · random cases `50`
 
 ## Summary
 
@@ -13,9 +13,11 @@ Generated at `2026-12-29T14:54:03Z` · engine `1.0.0` · schema `1.0.0` · git `
 | [Ada](languages/ada.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [AutoHotkey](languages/autohotkey.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [AutoIt](languages/autoit.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [AWK](languages/awk.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [C](languages/c.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [C#](languages/csharp.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [C++](languages/cpp.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Civet](languages/civet.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [Clojure](languages/clojure.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [COBOL](languages/cobol.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [CoffeeScript](languages/coffeescript.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
@@ -32,6 +34,7 @@ Generated at `2026-12-29T14:54:03Z` · engine `1.0.0` · schema `1.0.0` · git `
 | [Gleam](languages/gleam.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [Go](languages/go.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [Groovy](languages/groovy.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
+| [Haskell](languages/haskell.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [Haxe](languages/haxe.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [Hy](languages/hy.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
 | [J](languages/j.md) | passed | 186 | 0 | 0 | 0 | 186 | 100.0% | 10/10 | 0 |
@@ -72,14 +75,14 @@ Generated at `2026-12-29T14:54:03Z` · engine `1.0.0` · schema `1.0.0` · git `
 
 | Field | Value |
 | --- | --- |
-| languages_total | 57 |
-| runnable | 57 |
-| passed_languages | 57 |
+| languages_total | 60 |
+| runnable | 60 |
+| passed_languages | 60 |
 | failed_languages | 0 |
 | unavailable | 0 |
 | not_implemented | 0 |
-| tests_total | 10602 |
-| passed | 10602 |
+| tests_total | 11160 |
+| passed | 11160 |
 | failed | 0 |
 | skipped | 0 |
 | timeouts | 0 |
@@ -88,7 +91,7 @@ Generated at `2026-12-29T14:54:03Z` · engine `1.0.0` · schema `1.0.0` · git `
 
 ### Ada (`ada`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\ada\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\ada\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -143,9 +146,28 @@ No failures recorded.
 
 No failures recorded.
 
+### AWK (`awk`)
+
+- Status: `passed` · implementation version `1.0.0` · command `gawk -f calc.awk --` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
 ### C (`c`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\c\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\c\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -183,7 +205,26 @@ No failures recorded.
 
 ### C++ (`cpp`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\cpp\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\cpp\calc.exe` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### Civet (`civet`)
+
+- Status: `passed` · implementation version `1.0.0` · command `node calc.js` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -221,7 +262,7 @@ No failures recorded.
 
 ### COBOL (`cobol`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\cobol\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\cobol\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -259,7 +300,7 @@ No failures recorded.
 
 ### Crystal (`crystal`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\crystal\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\crystal\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -278,7 +319,7 @@ No failures recorded.
 
 ### D (`d`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\d\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\d\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -297,7 +338,7 @@ No failures recorded.
 
 ### Dart (`dart`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\dart\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\dart\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -411,7 +452,7 @@ No failures recorded.
 
 ### Fortran (`fortran`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\fortran\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\fortran\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -430,7 +471,7 @@ No failures recorded.
 
 ### FreeBASIC (`freebasic`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\freebasic\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\freebasic\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -468,7 +509,7 @@ No failures recorded.
 
 ### Go (`go`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\go\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\go\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -488,6 +529,25 @@ No failures recorded.
 ### Groovy (`groovy`)
 
 - Status: `passed` · implementation version `1.0.0` · command `py -3 run.py` · feature coverage `1.0`
+
+| Category | Supported | Total | Passed | Failed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| arithmetic | yes | 16 | 16 | 0 | 0 |
+| precedence | yes | 14 | 14 | 0 | 0 |
+| implicit | yes | 10 | 10 | 0 | 0 |
+| postfix | yes | 9 | 9 | 0 | 0 |
+| functions | yes | 28 | 28 | 0 | 0 |
+| trigonometry | yes | 17 | 17 | 0 | 0 |
+| constants | yes | 7 | 7 | 0 | 0 |
+| errors | yes | 29 | 29 | 0 | 0 |
+| ans | yes | 6 | 6 | 0 | 0 |
+| randomized | yes | 50 | 50 | 0 | 0 |
+
+No failures recorded.
+
+### Haskell (`haskell`)
+
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\haskell\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -734,7 +794,7 @@ No failures recorded.
 
 ### Nim (`nim`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\nim\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\nim\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -753,7 +813,7 @@ No failures recorded.
 
 ### Odin (`odin`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\odin\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\odin\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -772,7 +832,7 @@ No failures recorded.
 
 ### Pascal (`pascal`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\pascal\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\pascal\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -1000,7 +1060,7 @@ No failures recorded.
 
 ### Rust (`rust`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\rust\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\rust\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -1076,7 +1136,7 @@ No failures recorded.
 
 ### V (`v`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\v\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\v\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |
@@ -1152,7 +1212,7 @@ No failures recorded.
 
 ### Zig (`zig`)
 
-- Status: `passed` · implementation version `1.0.0` · command `C:\Users\LENOVO\Documents\Default Project\implementations\zig\calc.exe` · feature coverage `1.0`
+- Status: `passed` · implementation version `1.0.0` · command `D:\Polycalc\implementations\zig\calc.exe` · feature coverage `1.0`
 
 | Category | Supported | Total | Passed | Failed | Skipped |
 | --- | --- | --- | --- | --- | --- |

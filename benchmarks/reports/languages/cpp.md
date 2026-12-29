@@ -2,7 +2,7 @@
 
 > **Development-mode results (indicative only).** This run used dev-mode sample counts and is **not an official record**. Rankings in dev mode are development indicators only. Only official-mode runs on documented, dedicated hardware may be cited as official results.
 
-Run `2026-12-29T15:00:36Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · workloads `workloads.v1` · git `ffc1c30c2b76`
+Run `2026-12-29T18:31:30Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · workloads `workloads.v1` · git `c297b116d1a3`
 
 [Back to overview](../../README.md) · [Latency](../ranking_latency.md) · [Throughput](../ranking_throughput.md) · [Memory](../memory.md) · [Accuracy](../accuracy.md) · [Coverage](../coverage.md) · [Tests](../tests.md) · [Methodology](../../../docs/BENCHMARK_METHODOLOGY.md) · [Limitations](../../../docs/LIMITATIONS.md) · [Security model](../../../docs/SECURITY.md) · [Latest JSON](../../results/latest.json) · [Correctness JSON](../../results/correctness.json)
 
@@ -12,7 +12,7 @@ Run `2026-12-29T15:00:36Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · 
 - **Error:** —
 - **Implementation version:** `1.0.0`
 - **Manifest status:** `done` · manifest schema `1.0.0`
-- **Run command:** `"C:\Users\LENOVO\Documents\Default Project\implementations\cpp\calc.exe"`
+- **Run command:** `D:\Polycalc\implementations\cpp\calc.exe`
 - **Run flags:** []
 - **Build command:** `g++ -O2 -std=c++17 calc.cpp -o calc`
 - **Build flags:** ["-O2", "-std=c++17", "calc.cpp", "-o", "calc"]
@@ -28,7 +28,7 @@ Run `2026-12-29T15:00:36Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · 
 | Executable | Version | Status | Command | Reason |
 | --- | --- | --- | --- | --- |
 | cl | — | unavailable | — | executable not found on PATH or in the implementation directory |
-| g++ | g++.EXE (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0 | passed | C:\Strawberry\c\bin\g++.EXE --version |  |
+| g++ | g++.EXE (MinGW-W64 x86_64-ucrt-mcf-seh, built by Brecht Sanders, r3) 16.2.0 | passed | D:\Polycalc\.tools\portable\winlibs\mingw64\bin\g++.EXE --version |  |
 
 ## Measurement context
 
@@ -57,19 +57,19 @@ Run `2026-12-29T15:00:36Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · 
 
 | Field | Value |
 | --- | --- |
-| Run timestamp (UTC) | 2026-12-29T15:00:36Z |
+| Run timestamp (UTC) | 2026-12-29T18:31:30Z |
 | Mode | dev |
 | Engine / schema / workloads | 1.1.0 / 1.0.0 / workloads.v1 |
-| Git commit | ffc1c30c2b760a71a8fb95b3aa05615e8e364fa6 |
+| Git commit | c297b116d1a32a77845fb084d46b0e8765ad87ab |
 | Git branch | main |
 | Platform | Windows-11-10.0.26300-SP0 |
 | OS build | 10.0.26300 |
 | CPU model | Intel(R) Core(TM) i7-14650HX |
 | CPU logical / physical | 24 / 16 |
-| CPU freq current / max (MHz) | 1466.0 / 2200.0 |
-| Total / available RAM (GB) | 15.8 / 4.8 |
-| Swap total / used (GB) | 24.0 / 3.21 |
-| Disk free / total (GB) | 5.73 / 400.28 (C:\) |
+| CPU freq current / max (MHz) | 2200.0 / 2200.0 |
+| Total / available RAM (GB) | 15.8 / 4.93 |
+| Swap total / used (GB) | 24.0 / 3.97 |
+| Disk free / total (GB) | 5.43 / 551.37 (D:\) |
 | Locale / timezone | Persian_Iran.1252 / Iran Standard Time |
 | perf_counter resolution (ns) | 100.0 |
 | Python / psutil | 3.14.2 / 7.2.2 |
@@ -81,19 +81,19 @@ Run `2026-12-29T15:00:36Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · 
 
 | Metric | Status | Value | Unit | p50 | CI95 low | CI95 high | p95 | p99 | n | Notes / reason |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Build time (ms) | passed | 761.5 | ms | 761.487 | — | — | 761.487 | 761.487 | 1 | wall time around manifest build command (depends on toolchain/OS caches) |
-| Cold startup (ms) | passed | 67.04 | ms | 67.0364 | — | — | 67.0364 | 67.0364 | 1 | first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation |
-| Warm e2e single (ms) | passed | 20.58 | ms | 20.5818 | 16.894681 | 23.746599 | 23.14858 | 23.405316 | 5 | 5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50 |
-| CPU time, total (ms) | unavailable | — | ms | — | — | — | — | — | — | total CPU time not sampled (psutil unavailable or process exited before first poll) |
-| CPU time, user (ms) | unavailable | — | ms | — | — | — | — | — | — | user CPU time not sampled (psutil unavailable or process exited before first poll) |
-| CPU time, system (ms) | unavailable | — | ms | — | — | — | — | — | — | system CPU time not sampled (psutil unavailable or process exited before first poll) |
+| Build time (ms) | passed | 882.9 | ms | 882.9171 | — | — | 882.9171 | 882.9171 | 1 | wall time around manifest build command (depends on toolchain/OS caches) |
+| Cold startup (ms) | passed | 84.59 | ms | 84.5907 | — | — | 84.5907 | 84.5907 | 1 | first process launch + eval of '2 + 3 * 4' after build; includes runtime startup; OS caches not forcibly flushed; not pure computation |
+| Warm e2e single (ms) | passed | 6.88 | ms | 6.8808 | 6.29197 | 8.18623 | 8.23964 | 8.360328 | 5 | 5 subsequent separate process launches + eval of '2 + 3 * 4'; includes process spawn and I/O; not pure computation; headline aggregate is p50 |
+| CPU time, total (ms) | passed | 0.000 | ms | 0.0 | — | — | 0.0 | 0.0 | 1 | total CPU time: CPU time (user+system) of the psutil process tree sampled every ~5 ms; lower bound (process exit between polls may be missed); includes child processes; utilization may exceed 100% on multi-core runs |
+| CPU time, user (ms) | passed | 0.000 | ms | 0.0 | — | — | 0.0 | 0.0 | 1 | user CPU time: CPU time (user+system) of the psutil process tree sampled every ~5 ms; lower bound (process exit between polls may be missed); includes child processes; utilization may exceed 100% on multi-core runs |
+| CPU time, system (ms) | passed | 0.000 | ms | 0.0 | — | — | 0.0 | 0.0 | 1 | system CPU time: CPU time (user+system) of the psutil process tree sampled every ~5 ms; lower bound (process exit between polls may be missed); includes child processes; utilization may exceed 100% on multi-core runs |
 | Startup only (ms) | unavailable | — | ms | — | — | — | — | — | — | CLI process boundary; runtime/process startup cannot be isolated from expression evaluation without in-process instrumentation |
 | IPC overhead (ms) | unavailable | — | ms | — | — | — | — | — | — | CLI process boundary; spawn/pipe/stdin-stdout IPC overhead cannot be separated from total wall time |
 | In-process computation (ms) | unavailable | — | ms | — | — | — | — | — | — | CLI process boundary; not separately measurable |
 | Parsing (ms) | unavailable | — | ms | — | — | — | — | — | — | CLI process boundary; not separately measurable |
-| Batch throughput (expr/s) | passed | 21,619.4 | expr/s | 21619.390807 | 17436.437301 | 25802.344314 | 21915.67583 | 21942.012276 | 2 | representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O; 2 repeat(s) completed); workload: mixed_1000; repeats: 2/2 |
-| Peak memory (MB) | passed | 4.7 | MB | 4.683594 | — | — | 4.683594 | 4.683594 | 1 | representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 4.683594 MB (mixed_1000); single-shot processes are too short to sample reliably; repeat-level stats for mixed_1000 stored in workloads.mixed_1000.memory; workload: mixed_1000 |
-| Artifact size (bytes) | passed | 143.2 KiB | bytes | 146614.0 | — | — | 146614.0 | 146614.0 | 1 | largest compiled artifact: calc.exe (1 candidate artifact file(s); excludes obj/ intermediates and debug symbols); artifact: calc.exe |
+| Batch throughput (expr/s) | passed | 48,343.9 | expr/s | 48343.905793 | -155191.498928 | 251879.310514 | 62760.631169 | 64042.117869 | 2 | representative workload 'mixed_1000' (1000 expressions in one process via stdin; includes process startup and I/O; 2 repeat(s) completed); workload: mixed_1000; repeats: 2/2 |
+| Peak memory (MB) | passed | 4.9 | MB | 4.925781 | — | — | 4.925781 | 4.925781 | 1 | representative batch workload 'mixed_1000': peak RSS of process tree sampled via psutil every ~5 ms; lower bound (short-lived peaks may be missed); max across measured workloads 4.925781 MB (mixed_1000); single-shot processes are too short to sample reliably; repeat-level stats for mixed_1000 stored in workloads.mixed_1000.memory; workload: mixed_1000 |
+| Artifact size (bytes) | passed | 128.5 KiB | bytes | 131557.0 | — | — | 131557.0 | 131557.0 | 1 | largest compiled artifact: calc.exe (1 candidate artifact file(s); excludes obj/ intermediates and debug symbols); artifact: calc.exe |
 | Source size (bytes) | passed | 18.2 KiB | bytes | 18652.0 | — | — | 18652.0 | 18652.0 | 1 | sum of 2 source/build file(s) listed in manifest: calc.cpp, build.cmd |
 | Source LOC (lines) | passed | 543 | lines | 543.0 | — | — | 543.0 | 543.0 | 1 | non-empty, non-comment-ish lines across source files (heuristic) |
 | Accuracy (ratio) | passed | 1.0000 (100.0%) | ratio | 1.0 | — | — | 1.0 | 1.0 | 1 | accuracy from correctness report pass rate (186/186 tests passed); source: benchmarks/results/correctness.json |
@@ -104,19 +104,19 @@ Run `2026-12-29T15:00:36Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · 
 
 | Metric | Status | n | mean | median | min | max | stdev | variance | p50 | p95 | p99 | Samples |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| build_time_ms | passed | 1 | 761.487 | 761.487 | 761.487 | 761.487 | — | — | 761.487 | 761.487 | 761.487 | 761.487 |
-| cold_startup_ms | passed | 1 | 67.0364 | 67.0364 | 67.0364 | 67.0364 | — | — | 67.0364 | 67.0364 | 67.0364 | 67.0364 |
-| warm_e2e_ms | passed | 5 | 20.32064 | 20.5818 | 16.1389 | 23.4695 | 2.759168 | 7.613008 | 20.5818 | 23.14858 | 23.405316 | 20.5818, 23.4695, 16.1389, 19.5481, 21.8649 |
-| cpu_time_ms | unavailable | — | — | — | — | — | — | — | — | — | — | — |
-| cpu_user_ms | unavailable | — | — | — | — | — | — | — | — | — | — | — |
-| cpu_system_ms | unavailable | — | — | — | — | — | — | — | — | — | — | — |
+| build_time_ms | passed | 1 | 882.9171 | 882.9171 | 882.9171 | 882.9171 | — | — | 882.9171 | 882.9171 | 882.9171 | 882.9171 |
+| cold_startup_ms | passed | 1 | 84.5907 | 84.5907 | 84.5907 | 84.5907 | — | — | 84.5907 | 84.5907 | 84.5907 | 84.5907 |
+| warm_e2e_ms | passed | 5 | 7.2391 | 6.8808 | 6.5835 | 8.3905 | 0.762791 | 0.581849 | 6.8808 | 8.23964 | 8.360328 | 6.8808, 7.6362, 6.5835, 6.7045, 8.3905 |
+| cpu_time_ms | passed | 1 | 0.0 | 0.0 | 0.0 | 0.0 | — | — | 0.0 | 0.0 | 0.0 | 0.0 |
+| cpu_user_ms | passed | 1 | 0.0 | 0.0 | 0.0 | 0.0 | — | — | 0.0 | 0.0 | 0.0 | 0.0 |
+| cpu_system_ms | passed | 1 | 0.0 | 0.0 | 0.0 | 0.0 | — | — | 0.0 | 0.0 | 0.0 | 0.0 |
 | startup_only_ms | unavailable | — | — | — | — | — | — | — | — | — | — | — |
 | ipc_overhead_ms | unavailable | — | — | — | — | — | — | — | — | — | — | — |
 | in_process_computation_ms | unavailable | — | — | — | — | — | — | — | — | — | — | — |
 | parsing_ms | unavailable | — | — | — | — | — | — | — | — | — | — | — |
-| batch_throughput_expr_per_sec | passed | 2 | 21619.390807 | 21619.390807 | 21290.185227 | 21948.596388 | 465.566997 | 216752.628465 | 21619.390807 | 21915.67583 | 21942.012276 | 21290.185227, 21948.596388 |
-| peak_memory_mb | passed | 1 | 4.683594 | 4.683594 | 4.683594 | 4.683594 | — | — | 4.683594 | 4.683594 | 4.683594 | 4.683594 |
-| artifact_size_bytes | passed | 1 | 146614.0 | 146614.0 | 146614.0 | 146614.0 | — | — | 146614.0 | 146614.0 | 146614.0 | 146614 |
+| batch_throughput_expr_per_sec | passed | 2 | 48343.905793 | 48343.905793 | 32325.322042 | 64362.489544 | 22653.698391 | 513190050.775602 | 48343.905793 | 62760.631169 | 64042.117869 | 32325.322042, 64362.489544 |
+| peak_memory_mb | passed | 1 | 4.925781 | 4.925781 | 4.925781 | 4.925781 | — | — | 4.925781 | 4.925781 | 4.925781 | 4.925781 |
+| artifact_size_bytes | passed | 1 | 131557.0 | 131557.0 | 131557.0 | 131557.0 | — | — | 131557.0 | 131557.0 | 131557.0 | 131557 |
 | source_size_bytes | passed | 1 | 18652.0 | 18652.0 | 18652.0 | 18652.0 | — | — | 18652.0 | 18652.0 | 18652.0 | 18652 |
 | loc | passed | 1 | 543.0 | 543.0 | 543.0 | 543.0 | — | — | 543.0 | 543.0 | 543.0 | 543 |
 | accuracy | passed | 1 | 1.0 | 1.0 | 1.0 | 1.0 | — | — | 1.0 | 1.0 | 1.0 | 1.0 |
@@ -127,19 +127,19 @@ Run `2026-12-29T15:00:36Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · 
 
 | Metric | p25 | p50 | p75 | p90 | p95 | p99 | IQR | CV% | SEM | CI95 low | CI95 high | CI95 method |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| build_time_ms | 761.487 | 761.487 | 761.487 | 761.487 | 761.487 | 761.487 | 0.0 | — | — | — | — | undefined (n=1) |
-| cold_startup_ms | 67.0364 | 67.0364 | 67.0364 | 67.0364 | 67.0364 | 67.0364 | 0.0 | — | — | — | — | undefined (n=1) |
-| warm_e2e_ms | 19.5481 | 20.5818 | 21.8649 | 22.82766 | 23.14858 | 23.405316 | 2.3168 | 13.578155 | 1.233937 | 16.894681 | 23.746599 | t-distribution df=n-1 (two-sided 95%) |
-| cpu_time_ms | — | — | — | — | — | — | — | — | — | — | — | — |
-| cpu_user_ms | — | — | — | — | — | — | — | — | — | — | — | — |
-| cpu_system_ms | — | — | — | — | — | — | — | — | — | — | — | — |
+| build_time_ms | 882.9171 | 882.9171 | 882.9171 | 882.9171 | 882.9171 | 882.9171 | 0.0 | — | — | — | — | undefined (n=1) |
+| cold_startup_ms | 84.5907 | 84.5907 | 84.5907 | 84.5907 | 84.5907 | 84.5907 | 0.0 | — | — | — | — | undefined (n=1) |
+| warm_e2e_ms | 6.7045 | 6.8808 | 7.6362 | 8.08878 | 8.23964 | 8.360328 | 0.9317 | 10.537091 | 0.34113 | 6.29197 | 8.18623 | t-distribution df=n-1 (two-sided 95%) |
+| cpu_time_ms | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | — | — | — | — | undefined (n=1) |
+| cpu_user_ms | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | — | — | — | — | undefined (n=1) |
+| cpu_system_ms | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | — | — | — | — | undefined (n=1) |
 | startup_only_ms | — | — | — | — | — | — | — | — | — | — | — | — |
 | ipc_overhead_ms | — | — | — | — | — | — | — | — | — | — | — | — |
 | in_process_computation_ms | — | — | — | — | — | — | — | — | — | — | — | — |
 | parsing_ms | — | — | — | — | — | — | — | — | — | — | — | — |
-| batch_throughput_expr_per_sec | 21454.788017 | 21619.390807 | 21783.993598 | 21882.755272 | 21915.67583 | 21942.012276 | 329.205581 | 2.15347 | 329.20558 | 17436.437301 | 25802.344314 | t-distribution df=n-1 (two-sided 95%) |
-| peak_memory_mb | 4.683594 | 4.683594 | 4.683594 | 4.683594 | 4.683594 | 4.683594 | 0.0 | — | — | — | — | undefined (n=1) |
-| artifact_size_bytes | 146614.0 | 146614.0 | 146614.0 | 146614.0 | 146614.0 | 146614.0 | 0.0 | — | — | — | — | undefined (n=1) |
+| batch_throughput_expr_per_sec | 40334.613917 | 48343.905793 | 56353.197668 | 61158.772794 | 62760.631169 | 64042.117869 | 16018.583751 | 46.859471 | 16018.583751 | -155191.498928 | 251879.310514 | t-distribution df=n-1 (two-sided 95%) |
+| peak_memory_mb | 4.925781 | 4.925781 | 4.925781 | 4.925781 | 4.925781 | 4.925781 | 0.0 | — | — | — | — | undefined (n=1) |
+| artifact_size_bytes | 131557.0 | 131557.0 | 131557.0 | 131557.0 | 131557.0 | 131557.0 | 0.0 | — | — | — | — | undefined (n=1) |
 | source_size_bytes | 18652.0 | 18652.0 | 18652.0 | 18652.0 | 18652.0 | 18652.0 | 0.0 | — | — | — | — | undefined (n=1) |
 | loc | 543.0 | 543.0 | 543.0 | 543.0 | 543.0 | 543.0 | 0.0 | — | — | — | — | undefined (n=1) |
 | accuracy | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 0.0 | — | — | — | — | undefined (n=1) |
@@ -150,9 +150,6 @@ Run `2026-12-29T15:00:36Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · 
 
 | Metric | Key | Status | Reason |
 | --- | --- | --- | --- |
-| CPU time, total (ms) | cpu_time_ms | unavailable | total CPU time not sampled (psutil unavailable or process exited before first poll) |
-| CPU time, user (ms) | cpu_user_ms | unavailable | user CPU time not sampled (psutil unavailable or process exited before first poll) |
-| CPU time, system (ms) | cpu_system_ms | unavailable | system CPU time not sampled (psutil unavailable or process exited before first poll) |
 | Startup only (ms) | startup_only_ms | unavailable | CLI process boundary; runtime/process startup cannot be isolated from expression evaluation without in-process instrumentation |
 | IPC overhead (ms) | ipc_overhead_ms | unavailable | CLI process boundary; spawn/pipe/stdin-stdout IPC overhead cannot be separated from total wall time |
 | In-process computation (ms) | in_process_computation_ms | unavailable | CLI process boundary; not separately measurable |
@@ -160,15 +157,15 @@ Run `2026-12-29T15:00:36Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · 
 
 ## Startup sequence (first launches after build)
 
-- Durations (ms): 67.0364, 20.5818, 23.4695, 16.1389, 19.5481
+- Durations (ms): 84.5907, 6.8808, 7.6362, 6.5835, 6.7045
 
 | # | Expression | Phase | Duration (ms) | Status | Exit | CPU total (ms) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | simple | cold | 67.04 | passed | 0 | — |
-| 2 | simple | warm_sample_1 | 20.58 | passed | 0 | — |
-| 3 | simple | warm_sample_2 | 23.47 | passed | 0 | — |
-| 4 | simple | warm_sample_3 | 16.14 | passed | 0 | — |
-| 5 | simple | warm_sample_4 | 19.55 | passed | 0 | — |
+| 1 | simple | cold | 84.59 | passed | 0 | 0.000 |
+| 2 | simple | warm_sample_1 | 6.88 | passed | 0 | — |
+| 3 | simple | warm_sample_2 | 7.64 | passed | 0 | — |
+| 4 | simple | warm_sample_3 | 6.58 | passed | 0 | — |
+| 5 | simple | warm_sample_4 | 6.70 | passed | 0 | — |
 
 ## Single-expression latency (separate processes)
 
@@ -176,21 +173,21 @@ Each expression is launched in separate processes; timings include process spawn
 
 | ID | Expression | Kind | Status | n | p50 (ms) | CI95 low | CI95 high | p95 (ms) | min (ms) | max (ms) | CPU p50 (ms) | Verified | Expected | Reason / errors |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| simple | 2 + 3 * 4 | numeric | passed | 5 | 20.58 | 16.89 | 23.75 | 23.15 | 16.14 | 23.47 | — | 5/5 | 14.0 |  |
-| trig | sin(pi/2) + log(100) | numeric | passed | 5 | 16.81 | 14.01 | 23.54 | 23.74 | 15.42 | 24.41 | — | 5/5 | 3.0 |  |
-| nested | ((2 + 3) * (4 - 1)) ^ 2 / 3 | numeric | passed | 5 | 19.39 | 15.86 | 21.07 | 20.27 | 15.56 | 20.31 | — | 5/5 | 75.0 |  |
+| simple | 2 + 3 * 4 | numeric | passed | 5 | 6.88 | 6.29 | 8.19 | 8.24 | 6.58 | 8.39 | 0.000 | 5/5 | 14.0 |  |
+| trig | sin(pi/2) + log(100) | numeric | passed | 5 | 6.41 | 4.10 | 11.23 | 11.58 | 6.14 | 12.78 | — | 5/5 | 3.0 |  |
+| nested | ((2 + 3) * (4 - 1)) ^ 2 / 3 | numeric | passed | 5 | 6.50 | 1.05 | 20.81 | 21.95 | 6.10 | 24.66 | 0.000 | 5/5 | 75.0 |  |
 
 ## Workloads
 
 | Workload | Kind | Count | Status | Verified | Pass rate | Batch time (ms) | Throughput (expr/s) | Peak RAM (MB) | Repeats | CPU (ms) | Max abs err | Max rel err | Error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| single | single | 1 | passed | 1/1 | 100.0% | 20.18 | 49.80 | — | 2/2 | — | 0.0 | 0.0 |  |
-| mixed_100 | mixed | 100 | passed | 100/100 | 100.0% | 18.99 | 5,267.2 | — | 2/2 | — | 5.68434188608e-14 | 2.56395024851e-16 |  |
-| mixed_1000 | mixed | 1000 | passed | 1000/1000 | 100.0% | 46.27 | 21,619.4 | 4.7 | 2/2 | 7.81 | 2.84217094304e-14 | 8.881784197e-16 |  |
-| trig_100 | trig | 100 | passed | 100/100 | 100.0% | 19.25 | 5,197.2 | — | 2/2 | — | 7.1054273576e-15 | 2.11877655631e-15 |  |
-| nested_100 | nested | 100 | passed | 100/100 | 100.0% | 20.30 | 4,938.5 | — | 2/2 | — | 1.42108547152e-13 | 7.1054273576e-16 |  |
-| precision_50 | precision | 50 | passed | 50/50 | 100.0% | 17.93 | 2,801.8 | — | 2/2 | — | 7.1054273576e-15 | 2.22044604925e-16 |  |
-| errors_50 | errors | 50 | passed | 50/50 | 100.0% | 16.74 | 2,989.4 | — | 2/2 | — | — | — |  |
+| single | single | 1 | passed | 1/1 | 100.0% | 9.52 | 118.83 | — | 2/2 | 0.000 | 0.0 | 0.0 |  |
+| mixed_100 | mixed | 100 | passed | 100/100 | 100.0% | 7.83 | 13,239.6 | — | 2/2 | 0.000 | 5.68434188608e-14 | 2.56395024851e-16 |  |
+| mixed_1000 | mixed | 1000 | passed | 1000/1000 | 100.0% | 23.24 | 48,343.9 | 4.9 | 2/2 | 0.000 | 2.84217094304e-14 | 8.881784197e-16 |  |
+| trig_100 | trig | 100 | passed | 100/100 | 100.0% | 6.60 | 15,145.9 | — | 2/2 | — | 7.1054273576e-15 | 2.11877655631e-15 |  |
+| nested_100 | nested | 100 | passed | 100/100 | 100.0% | 9.30 | 10,754.2 | — | 2/2 | 0.000 | 1.42108547152e-13 | 7.1054273576e-16 |  |
+| precision_50 | precision | 50 | passed | 50/50 | 100.0% | 6.71 | 7,452.3 | — | 2/2 | — | 7.1054273576e-15 | 2.22044604925e-16 |  |
+| errors_50 | errors | 50 | passed | 50/50 | 100.0% | 8.62 | 6,248.4 | — | 2/2 | — | — | — |  |
 
 ### Workload details
 
@@ -200,58 +197,58 @@ Each expression is launched in separate processes; timings include process spawn
 
 | Repeat | Status | Duration (ms) | Throughput (expr/s) | Verified | Pass rate | Peak RSS (MB) | CPU total (ms) | CPU util % | Exit | Correctness | Max abs err | Max rel err | Error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | passed | 21.63 | 46.24 | 1/1 | 100.0% | — | — | — | 0 | passed | 0.0 | 0.0 |  |
-| 2 | passed | 18.74 | 53.36 | 1/1 | 100.0% | — | — | — | 0 | passed | 0.0 | 0.0 |  |
+| 1 | passed | 12.76 | 78.40 | 1/1 | 100.0% | — | 0.000 | 0.0 | 0 | passed | 0.0 | 0.0 |  |
+| 2 | passed | 6.28 | 159.26 | 1/1 | 100.0% | — | — | — | 0 | passed | 0.0 | 0.0 |  |
 
 - **single memory:** — MB · status `unavailable` · polls 0 · repeats 0 · repeat min/max/mean —/—/— MB · psutil process-tree RSS sampled every ~5 ms in a monitor thread · process exited before RSS could be sampled
-- **mixed_100 accuracy errors:** numeric cases 100 (compared 100), error cases 0 · max abs 5.68434188608e-14 · max rel 2.56395024851e-16 · mean abs 9.01084762361e-16 · mean rel 2.76505366305e-17 · RMSE 5.82048400857e-15 · aggregate verified 200/200
+- **mixed_100 accuracy errors:** numeric cases 100 (compared 100), error cases 0 · max abs 5.68434188608e-14 · max rel 2.56395024851e-16 · mean abs 8.99974539337e-16 · mean rel 2.60804441718e-17 · RMSE 5.82047342014e-15 · aggregate verified 200/200
 
 #### mixed_100 repeats (2 completed of 2 requested)
 
 | Repeat | Status | Duration (ms) | Throughput (expr/s) | Verified | Pass rate | Peak RSS (MB) | CPU total (ms) | CPU util % | Exit | Correctness | Max abs err | Max rel err | Error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | passed | 18.77 | 5,328.0 | 100/100 | 100.0% | — | — | — | 0 | passed | 5.68434188608e-14 | 2.56395024851e-16 |  |
-| 2 | passed | 19.21 | 5,206.4 | 100/100 | 100.0% | — | — | — | 0 | passed | 5.68434188608e-14 | 2.56395024851e-16 |  |
+| 1 | passed | 9.30 | 10,758.2 | 100/100 | 100.0% | — | 0.000 | 0.0 | 0 | passed | 5.68434188608e-14 | 2.56395024851e-16 |  |
+| 2 | passed | 6.36 | 15,721.0 | 100/100 | 100.0% | — | — | — | 0 | passed | 5.68434188608e-14 | 2.56395024851e-16 |  |
 
 - **mixed_100 memory:** — MB · status `unavailable` · polls 0 · repeats 0 · repeat min/max/mean —/—/— MB · psutil process-tree RSS sampled every ~5 ms in a monitor thread · process exited before RSS could be sampled
-- **mixed_1000 accuracy errors:** numeric cases 1000 (compared 1000), error cases 0 · max abs 2.84217094304e-14 · max rel 8.881784197e-16 · mean abs 3.39414919197e-16 · mean rel 2.48265379438e-17 · RMSE 1.82760565097e-15 · aggregate verified 2000/2000
+- **mixed_1000 accuracy errors:** numeric cases 1000 (compared 1000), error cases 0 · max abs 2.84217094304e-14 · max rel 8.881784197e-16 · mean abs 3.43161929994e-16 · mean rel 2.47798069258e-17 · RMSE 1.82855403631e-15 · aggregate verified 2000/2000
 
 #### mixed_1000 repeats (2 completed of 2 requested)
 
 | Repeat | Status | Duration (ms) | Throughput (expr/s) | Verified | Pass rate | Peak RSS (MB) | CPU total (ms) | CPU util % | Exit | Correctness | Max abs err | Max rel err | Error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | passed | 46.97 | 21,290.2 | 1000/1000 | 100.0% | 4.7 | 15.62 | 33.265914 | 0 | passed | 2.84217094304e-14 | 8.881784197e-16 |  |
-| 2 | passed | 45.56 | 21,948.6 | 1000/1000 | 100.0% | 4.7 | 0.000 | 0.0 | 0 | passed | 2.84217094304e-14 | 8.881784197e-16 |  |
+| 1 | passed | 30.94 | 32,325.3 | 1000/1000 | 100.0% | 4.9 | 0.000 | 0.0 | 0 | passed | 2.84217094304e-14 | 8.881784197e-16 |  |
+| 2 | passed | 15.54 | 64,362.5 | 1000/1000 | 100.0% | 4.5 | 0.000 | 0.0 | 0 | passed | 2.84217094304e-14 | 8.881784197e-16 |  |
 
-- **mixed_1000 memory:** 4.7 MB · status `passed` · polls 2 · repeats 2 · repeat min/max/mean 4.667969/4.683594/4.675782 MB · psutil process-tree RSS sampled every ~5 ms in a monitor thread
-- **trig_100 accuracy errors:** numeric cases 100 (compared 100), error cases 0 · max abs 7.1054273576e-15 · max rel 2.11877655631e-15 · mean abs 2.13057653117e-16 · mean rel 1.82844385289e-16 · RMSE 7.68692078168e-16 · aggregate verified 200/200
+- **mixed_1000 memory:** 4.9 MB · status `passed` · polls 3 · repeats 2 · repeat min/max/mean 4.480469/4.925781/4.703125 MB · psutil process-tree RSS sampled every ~5 ms in a monitor thread
+- **trig_100 accuracy errors:** numeric cases 100 (compared 100), error cases 0 · max abs 7.1054273576e-15 · max rel 2.11877655631e-15 · mean abs 2.11392723034e-16 · mean rel 1.77322268268e-16 · RMSE 7.68431594699e-16 · aggregate verified 200/200
 
 #### trig_100 repeats (2 completed of 2 requested)
 
 | Repeat | Status | Duration (ms) | Throughput (expr/s) | Verified | Pass rate | Peak RSS (MB) | CPU total (ms) | CPU util % | Exit | Correctness | Max abs err | Max rel err | Error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | passed | 18.92 | 5,284.8 | 100/100 | 100.0% | — | — | — | 0 | passed | 7.1054273576e-15 | 2.11877655631e-15 |  |
-| 2 | passed | 19.57 | 5,109.7 | 100/100 | 100.0% | — | — | — | 0 | passed | 7.1054273576e-15 | 2.11877655631e-15 |  |
+| 1 | passed | 6.63 | 15,090.0 | 100/100 | 100.0% | — | — | — | 0 | passed | 7.1054273576e-15 | 2.11877655631e-15 |  |
+| 2 | passed | 6.58 | 15,201.7 | 100/100 | 100.0% | — | — | — | 0 | passed | 7.1054273576e-15 | 2.11877655631e-15 |  |
 
 - **trig_100 memory:** — MB · status `unavailable` · polls 0 · repeats 0 · repeat min/max/mean —/—/— MB · psutil process-tree RSS sampled every ~5 ms in a monitor thread · process exited before RSS could be sampled
-- **nested_100 accuracy errors:** numeric cases 100 (compared 100), error cases 0 · max abs 1.42108547152e-13 · max rel 7.1054273576e-16 · mean abs 4.0225288378e-15 · mean rel 5.378687983e-17 · RMSE 1.8283600292e-14 · aggregate verified 200/200
+- **nested_100 accuracy errors:** numeric cases 100 (compared 100), error cases 0 · max abs 1.42108547152e-13 · max rel 7.1054273576e-16 · mean abs 4.02474928385e-15 · mean rel 5.72353968004e-17 · RMSE 1.82836070336e-14 · aggregate verified 200/200
 
 #### nested_100 repeats (2 completed of 2 requested)
 
 | Repeat | Status | Duration (ms) | Throughput (expr/s) | Verified | Pass rate | Peak RSS (MB) | CPU total (ms) | CPU util % | Exit | Correctness | Max abs err | Max rel err | Error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | passed | 21.33 | 4,687.4 | 100/100 | 100.0% | — | — | — | 0 | passed | 1.42108547152e-13 | 7.1054273576e-16 |  |
-| 2 | passed | 19.27 | 5,189.7 | 100/100 | 100.0% | — | — | — | 0 | passed | 1.42108547152e-13 | 7.1054273576e-16 |  |
+| 1 | passed | 9.21 | 10,862.6 | 100/100 | 100.0% | — | 0.000 | 0.0 | 0 | passed | 1.42108547152e-13 | 7.1054273576e-16 |  |
+| 2 | passed | 9.39 | 10,645.8 | 100/100 | 100.0% | — | 0.000 | 0.0 | 0 | passed | 1.42108547152e-13 | 7.1054273576e-16 |  |
 
 - **nested_100 memory:** — MB · status `unavailable` · polls 0 · repeats 0 · repeat min/max/mean —/—/— MB · psutil process-tree RSS sampled every ~5 ms in a monitor thread · process exited before RSS could be sampled
-- **precision_50 accuracy errors:** numeric cases 50 (compared 50), error cases 0 · max abs 7.1054273576e-15 · max rel 2.22044604925e-16 · mean abs 2.44037103893e-16 · mean rel 4.72685764951e-17 · RMSE 1.12616060521e-15 · aggregate verified 100/100
+- **precision_50 accuracy errors:** numeric cases 50 (compared 50), error cases 0 · max abs 7.1054273576e-15 · max rel 2.22044604925e-16 · mean abs 2.48478117327e-16 · mean rel 5.07934362255e-17 · RMSE 1.12659833553e-15 · aggregate verified 100/100
 
 #### precision_50 repeats (2 completed of 2 requested)
 
 | Repeat | Status | Duration (ms) | Throughput (expr/s) | Verified | Pass rate | Peak RSS (MB) | CPU total (ms) | CPU util % | Exit | Correctness | Max abs err | Max rel err | Error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | passed | 16.73 | 2,988.0 | 50/50 | 100.0% | — | — | — | 0 | passed | 7.1054273576e-15 | 2.22044604925e-16 |  |
-| 2 | passed | 19.12 | 2,615.6 | 50/50 | 100.0% | — | — | — | 0 | passed | 7.1054273576e-15 | 2.22044604925e-16 |  |
+| 1 | passed | 6.76 | 7,395.2 | 50/50 | 100.0% | — | — | — | 0 | passed | 7.1054273576e-15 | 2.22044604925e-16 |  |
+| 2 | passed | 6.66 | 7,509.4 | 50/50 | 100.0% | — | — | — | 0 | passed | 7.1054273576e-15 | 2.22044604925e-16 |  |
 
 - **precision_50 memory:** — MB · status `unavailable` · polls 0 · repeats 0 · repeat min/max/mean —/—/— MB · psutil process-tree RSS sampled every ~5 ms in a monitor thread · process exited before RSS could be sampled
 - **errors_50 accuracy errors:** numeric cases 0 (compared 0), error cases 50 · max abs None · max rel None · mean abs None · mean rel None · RMSE None · aggregate verified 100/100
@@ -260,8 +257,8 @@ Each expression is launched in separate processes; timings include process spawn
 
 | Repeat | Status | Duration (ms) | Throughput (expr/s) | Verified | Pass rate | Peak RSS (MB) | CPU total (ms) | CPU util % | Exit | Correctness | Max abs err | Max rel err | Error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | passed | 17.15 | 2,916.1 | 50/50 | 100.0% | — | — | — | 0 | passed | — | — |  |
-| 2 | passed | 16.33 | 3,062.7 | 50/50 | 100.0% | — | — | — | 0 | passed | — | — |  |
+| 1 | passed | 6.31 | 7,922.9 | 50/50 | 100.0% | — | — | — | 0 | passed | — | — |  |
+| 2 | passed | 10.93 | 4,573.9 | 50/50 | 100.0% | — | — | — | 0 | passed | — | — |  |
 
 - **errors_50 memory:** — MB · status `unavailable` · polls 0 · repeats 0 · repeat min/max/mean —/—/— MB · psutil process-tree RSS sampled every ~5 ms in a monitor thread · process exited before RSS could be sampled
 
@@ -273,7 +270,7 @@ Each expression is launched in separate processes; timings include process spawn
 - Cold single (`2 + 3 * 4`): status `passed`, verified 1/1
 - Warm single (`2 + 3 * 4`): status `passed`, verified 5/5
 - Single-expression workloads: simple: passed (5/5); trig: passed (5/5); nested: passed (5/5)
-- Accuracy error summary (max across workloads): max abs 1.42108547152e-13 · max rel 2.11877655631e-15 · max RMSE 1.8283600292e-14 · numeric cases 1351 (compared 1351) · error cases 50
+- Accuracy error summary (max across workloads): max abs 1.42108547152e-13 · max rel 2.11877655631e-15 · max RMSE 1.82836070336e-14 · numeric cases 1351 (compared 1351) · error cases 50
 - Notes: batch outputs verified against the high-precision reference; tolerance 1e-9 (abs(actual-expected) <= 1e-9 * max(1, abs(expected))); stdin mode must exit 0 and print one line per expression; every repeat is verified; per-workload correctness details are from the best repeat with aggregate verified counts across repeats
 
 ### Shared test vectors (from correctness.json)
@@ -300,11 +297,11 @@ Each expression is launched in separate processes; timings include process spawn
 | build.cmd | 884 | 27 | 0 | 3 | 30 | a8c0471b6e72510c… |
 
 
-- Artifact: `calc.exe` · 143.2 KiB · largest compiled artifact: calc.exe (1 candidate artifact file(s); excludes obj/ intermediates and debug symbols)
+- Artifact: `calc.exe` · 128.5 KiB · largest compiled artifact: calc.exe (1 candidate artifact file(s); excludes obj/ intermediates and debug symbols)
 
 | Candidate artifact | Bytes |
 | --- | --- |
-| calc.exe | 146614 |
+| calc.exe | 131557 |
 
 
 ## Limitations

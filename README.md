@@ -130,6 +130,9 @@ vector (136/136) plus deterministic randomized tests.
 | Crystal | `implementations/crystal/` | `calc.cr` |
 | Neko | `implementations/neko/` | `calc.neko` |
 | COBOL | `implementations/cobol/` | `calc.cob` |
+| Haskell | `implementations/haskell/` | `calc.hs` |
+| AWK | `implementations/awk/` | `calc.awk` |
+| Civet | `implementations/civet/` | `calc.civet` |
 
 Progress toward 1,500 languages is tracked in
 [`registry/progress.json`](registry/progress.json) (discovered, implemented,

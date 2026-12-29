@@ -3,14 +3,14 @@
 Polycalc is an engineering calculator implemented independently in many
 programming languages, backed by one shared specification, one shared test
 suite, and a reproducible benchmark platform. The long-term target is 1,500
-languages; today 57 are implemented (`ada`, `autohotkey`, `autoit`, `c`,
-`clojure`, `cobol`, `coffeescript`, `cpp`, `crystal`, `csharp`, `d`, `dart`,
-`elixir`, `elm`, `erlang`, `fennel`, `fortran`, `freebasic`, `fsharp`,
-`gleam`, `go`, `groovy`, `haxe`, `hy`, `j`, `janet`, `java`, `javascript`,
-`jscript`, `julia`, `kotlin`, `livescript`, `lua`, `neko`, `nim`, `odin`,
-`pascal`, `perl`, `php`, `powershell`, `prolog`, `purescript`, `python`, `r`,
-`racket`, `raku`, `rescript`, `ruby`, `rust`, `scala`, `tcl`, `typescript`,
-`v`, `vbnet`, `vbscript`, `wren`, `zig`).
+languages; today 60 are implemented (`ada`, `autohotkey`, `autoit`, `awk`,
+`c`, `civet`, `clojure`, `cobol`, `coffeescript`, `cpp`, `crystal`, `csharp`,
+`d`, `dart`, `elixir`, `elm`, `erlang`, `fennel`, `fortran`, `freebasic`,
+`fsharp`, `gleam`, `go`, `groovy`, `haskell`, `haxe`, `hy`, `j`, `janet`,
+`java`, `javascript`, `jscript`, `julia`, `kotlin`, `livescript`, `lua`,
+`neko`, `nim`, `odin`, `pascal`, `perl`, `php`, `powershell`, `prolog`,
+`purescript`, `python`, `r`, `racket`, `raku`, `rescript`, `ruby`, `rust`,
+`scala`, `tcl`, `typescript`, `v`, `vbnet`, `vbscript`, `wren`, `zig`).
 
 ## Principles
 

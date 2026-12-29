@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-29T17:50:58Z",
-  "git_commit": "b03bc639d5b2a77e44ec04aad86866a338ad3de9",
+  "generated_at": "2026-12-29T18:37:09Z",
+  "git_commit": "c297b116d1a32a77845fb084d46b0e8765ad87ab",
   "sources": {
     "registry": "registry/languages.json",
     "implementations": "implementations/*/meta.json",
@@ -17,18 +17,18 @@
     }
   },
   "counts": {
-    "discovered": 121,
-    "implemented": 57,
-    "executable": 57,
-    "test_verified": 57,
-    "benchmarked": 57,
+    "discovered": 122,
+    "implemented": 60,
+    "executable": 60,
+    "test_verified": 60,
+    "benchmarked": 60,
     "failed": 0,
-    "awaiting_runtime": 60,
-    "not_implemented": 64,
+    "awaiting_runtime": 58,
+    "not_implemented": 62,
     "planned": 4,
     "target_languages": 1500,
-    "coverage_percent": 3.8,
-    "coverage_percent_of_discovered": 47.1074
+    "coverage_percent": 4.0,
+    "coverage_percent_of_discovered": 49.1803
   },
   "languages": [
     {
@@ -373,14 +373,14 @@
       "id": "haskell",
       "name": "Haskell",
       "classification": "language",
-      "registry_status": "awaiting_runtime",
-      "implementation_status": null,
-      "executable": null,
-      "test_status": null,
-      "tests_passed": null,
-      "tests_total": null,
-      "benchmark_status": null,
-      "notes": "Catalog candidate; toolchain not found on the reference host at curation time."
+      "registry_status": "implemented",
+      "implementation_status": "done",
+      "executable": true,
+      "test_status": "passed",
+      "tests_passed": 186,
+      "tests_total": 186,
+      "benchmark_status": "passed",
+      "notes": "Catalog candidate; toolchain not found on the reference host at curation time. | Uses Double arithmetic and libc fmod via FFI for exact floating-point remainder. Build artifacts are placed in build/ and calc.exe."
     },
     {
       "id": "ocaml",
@@ -1322,14 +1322,14 @@
       "id": "awk",
       "name": "Awk",
       "classification": "language",
-      "registry_status": "awaiting_runtime",
-      "implementation_status": null,
-      "executable": null,
-      "test_status": null,
-      "tests_passed": null,
-      "tests_total": null,
-      "benchmark_status": null,
-      "notes": "Catalog candidate; runtime checked via gawk; toolchain not found on the reference host at curation time."
+      "registry_status": "implemented",
+      "implementation_status": "done",
+      "executable": true,
+      "test_status": "passed",
+      "tests_passed": 186,
+      "tests_total": 186,
+      "benchmark_status": "passed",
+      "notes": "Catalog candidate; runtime checked via gawk; toolchain not found on the reference host at curation time. | Runs entirely inside BEGIN with gawk -f calc.awk -- so --deg and negative-leading expressions are read from ARGV without option parsing, and ARGV is never opened as input files. Domain and range inputs to gawk exp/log/sqrt builtins are pre-checked to avoid runtime stderr warnings."
     },
     {
       "id": "sed",
@@ -1486,6 +1486,19 @@
       "tests_total": 186,
       "benchmark_status": "passed",
       "notes": "Discovered from implementations/autoit/meta.json (not listed in registry/languages.json); merged as implemented."
+    },
+    {
+      "id": "civet",
+      "name": "Civet",
+      "classification": "language",
+      "registry_status": "implemented",
+      "implementation_status": "done",
+      "executable": true,
+      "test_status": "passed",
+      "tests_passed": 186,
+      "tests_total": 186,
+      "benchmark_status": "passed",
+      "notes": "Discovered from implementations/civet/meta.json (not listed in registry/languages.json); merged as implemented. | Compiled with civet 0.11.17 (--js -c calc.civet -o calc.js) to plain JavaScript and executed with Node.js."
     },
     {
       "id": "fennel",
