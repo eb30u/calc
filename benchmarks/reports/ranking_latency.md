@@ -2,7 +2,7 @@
 
 > **Development-mode results (indicative only).** This run used dev-mode sample counts and is **not an official record**. Rankings in dev mode are development indicators only. Only official-mode runs on documented, dedicated hardware may be cited as official results.
 
-Run `2026-12-29T14:06:20Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · workloads `workloads.v1` · git `4d80db85a71a`
+Run `2026-12-29T15:00:36Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · workloads `workloads.v1` · git `ffc1c30c2b76`
 
 [Back to overview](../README.md) · [Methodology](../../docs/BENCHMARK_METHODOLOGY.md) · [Limitations](../../docs/LIMITATIONS.md) · [Security model](../../docs/SECURITY.md) · [Latest JSON](../results/latest.json) · [Correctness JSON](../results/correctness.json)
 
@@ -18,105 +18,125 @@ Run `2026-12-29T14:06:20Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · 
 
 | Rank | Language | Warm p50 (ms) | CI95 low (ms) | CI95 high (ms) | p95 (ms) | p99 (ms) | IQR (ms) | Cold startup (ms) | Samples (warm) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [V](languages/v.md) | 19.81 | 18.76 | 21.98 | 22.12 | 22.42 | 0.941 | 116.8 | 5 |
-| 2 | [Pascal](languages/pascal.md) | 23.23 | 22.35 | 24.28 | 24.34 | 24.52 | 0.677 | 99.83 | 5 |
-| 3 | [Go](languages/go.md) | 23.74 | 20.64 | 24.90 | 24.28 | 24.38 | 2.29 | 32.10 | 5 |
-| 4 | [Rust](languages/rust.md) | 23.91 | 22.83 | 24.51 | 24.39 | 24.48 | 0.922 | 100.6 | 5 |
-| 5 | [Fortran](languages/fortran.md) | 24.01 | 22.18 | 26.03 | 26.11 | 26.51 | 0.800 | 79.54 | 5 |
-| 6 | [Odin](languages/odin.md) | 24.15 | 22.04 | 27.83 | 27.83 | 28.10 | 3.30 | 78.11 | 5 |
-| 7 | [Janet](languages/janet.md) | 24.26 | 19.05 | 34.31 | 34.35 | 35.08 | 7.79 | 33.40 | 5 |
-| 8 | [Dart](languages/dart.md) | 24.30 | 20.02 | 32.10 | 32.71 | 34.26 | 1.77 | 878.7 | 5 |
-| 9 | [Nim](languages/nim.md) | 24.63 | 21.19 | 31.52 | 32.00 | 32.92 | 3.63 | 95.41 | 5 |
-| 10 | [C](languages/c.md) | 24.81 | 23.61 | 25.86 | 25.84 | 26.04 | 0.533 | 79.72 | 5 |
-| 11 | [FreeBASIC](languages/freebasic.md) | 24.83 | 21.21 | 29.31 | 28.62 | 28.63 | 6.45 | 76.38 | 5 |
-| 12 | [D](languages/d.md) | 24.89 | 20.61 | 29.86 | 30.02 | 30.89 | 2.10 | 1,322.9 | 5 |
-| 13 | [C++](languages/cpp.md) | 25.08 | 21.23 | 30.34 | 30.73 | 31.72 | 2.61 | 57.17 | 5 |
-| 14 | [Zig](languages/zig.md) | 25.08 | 6.63 | 63.76 | 66.30 | 74.31 | 1.49 | 74.98 | 5 |
-| 15 | [Lua](languages/lua.md) | 29.85 | 28.78 | 31.54 | 31.33 | 31.34 | 1.75 | 27.22 | 5 |
-| 16 | [Fennel](languages/fennel.md) | 30.98 | 28.38 | 33.12 | 32.64 | 32.75 | 2.22 | 24.94 | 5 |
-| 17 | [Tcl](languages/tcl.md) | 31.61 | 27.99 | 38.05 | 38.48 | 39.82 | 0.283 | 33.08 | 5 |
-| 18 | [Perl](languages/perl.md) | 35.01 | 31.56 | 41.57 | 42.02 | 43.37 | 0.332 | 39.94 | 5 |
-| 19 | [Clojure](languages/clojure.md) | 35.47 | 34.87 | 36.01 | 35.95 | 35.99 | 0.581 | 50.16 | 5 |
-| 20 | [PHP](languages/php.md) | 38.17 | 32.37 | 50.53 | 51.45 | 53.85 | 1.45 | 58.75 | 5 |
-| 21 | [JScript](languages/jscript.md) | 38.19 | 30.66 | 51.74 | 52.86 | 55.40 | 4.18 | 49.33 | 5 |
-| 22 | [JavaScript](languages/javascript.md) | 41.51 | 35.56 | 56.40 | 57.59 | 59.78 | 5.81 | 40.28 | 5 |
-| 23 | [VBScript](languages/vbscript.md) | 42.45 | 35.41 | 54.60 | 54.46 | 55.33 | 9.60 | 36.12 | 5 |
-| 24 | [AutoIt](languages/autoit.md) | 45.28 | 35.19 | 64.20 | 63.75 | 64.67 | 19.48 | 45.24 | 5 |
-| 25 | [Python](languages/python.md) | 46.46 | 44.53 | 50.90 | 50.86 | 51.08 | 3.87 | 49.75 | 5 |
-| 26 | [CoffeeScript](languages/coffeescript.md) | 50.39 | 38.28 | 65.33 | 65.33 | 66.90 | 14.02 | 39.24 | 5 |
-| 27 | [VB.NET](languages/vbnet.md) | 52.86 | 49.11 | 58.38 | 57.64 | 57.69 | 5.82 | 55.67 | 5 |
-| 28 | [Haxe](languages/haxe.md) | 55.29 | 45.25 | 62.45 | 59.04 | 59.25 | 3.24 | 56.71 | 5 |
-| 29 | [C#](languages/csharp.md) | 57.92 | 56.61 | 61.38 | 61.32 | 61.47 | 2.72 | 63.14 | 5 |
-| 30 | [J](languages/j.md) | 64.51 | 56.08 | 71.72 | 70.52 | 70.87 | 9.31 | 52.39 | 5 |
-| 31 | [F#](languages/fsharp.md) | 67.17 | 60.60 | 70.85 | 69.52 | 69.59 | 7.22 | 121.4 | 5 |
-| 32 | [Prolog](languages/prolog.md) | 69.63 | 61.50 | 86.76 | 87.99 | 91.39 | 1.44 | 74.62 | 5 |
-| 33 | [TypeScript](languages/typescript.md) | 75.33 | 65.04 | 87.64 | 88.25 | 90.51 | 5.65 | 69.96 | 5 |
-| 34 | [Gleam](languages/gleam.md) | 78.25 | 74.86 | 82.47 | 81.62 | 81.66 | 3.77 | 87.30 | 5 |
-| 35 | [Java](languages/java.md) | 80.18 | 71.44 | 83.94 | 82.05 | 82.23 | 6.77 | 70.76 | 5 |
-| 36 | [Kotlin](languages/kotlin.md) | 101.7 | 87.57 | 113.5 | 111.2 | 111.5 | 19.55 | 117.6 | 5 |
-| 37 | [AutoHotkey](languages/autohotkey.md) | 117.0 | 103.2 | 122.6 | 120.2 | 120.8 | 12.12 | 137.8 | 5 |
-| 38 | [Ruby](languages/ruby.md) | 169.9 | 156.9 | 177.6 | 174.8 | 175.2 | 8.53 | 188.9 | 5 |
-| 39 | [Scala](languages/scala.md) | 171.5 | 166.6 | 173.5 | 172.3 | 172.5 | 2.40 | 183.5 | 5 |
-| 40 | [R](languages/r.md) | 253.3 | 249.8 | 255.4 | 254.8 | 255.0 | 2.61 | 270.0 | 5 |
-| 41 | [PowerShell](languages/powershell.md) | 256.1 | 250.8 | 264.8 | 263.8 | 264.0 | 8.71 | 271.2 | 5 |
-| 42 | [Erlang](languages/erlang.md) | 359.7 | 349.8 | 374.9 | 375.9 | 378.1 | 10.71 | 389.3 | 5 |
-| 43 | [Elixir](languages/elixir.md) | 591.1 | 564.6 | 612.2 | 603.7 | 604.3 | 11.45 | 599.3 | 5 |
-| 44 | [Julia](languages/julia.md) | 658.9 | 652.0 | 671.3 | 672.0 | 673.7 | 6.71 | 662.8 | 5 |
-| 45 | [Wren](languages/wren.md) | 769.2 | 762.3 | 774.8 | 773.3 | 773.5 | 5.61 | 807.4 | 5 |
-| 46 | [Raku](languages/raku.md) | 842.4 | 828.8 | 860.2 | 860.8 | 864.3 | 2.34 | 848.7 | 5 |
-| 47 | [Groovy](languages/groovy.md) | 1,863.6 | 1,844.5 | 1,898.0 | 1,900.0 | 1,904.5 | 18.04 | 1,915.6 | 5 |
+| 1 | [C](languages/c.md) | 7.10 | 0.253 | 21.54 | 22.43 | 25.47 | 0.209 | 57.77 | 5 |
+| 2 | [Ada](languages/ada.md) | 7.49 | 2.30 | 18.37 | 19.05 | 21.34 | 0.193 | 10.19 | 5 |
+| 3 | [COBOL](languages/cobol.md) | 14.47 | 14.16 | 15.05 | 15.09 | 15.20 | 0.072 | 68.12 | 5 |
+| 4 | [FreeBASIC](languages/freebasic.md) | 17.18 | 13.70 | 25.95 | 25.28 | 25.34 | 8.43 | 83.09 | 5 |
+| 5 | [Zig](languages/zig.md) | 18.82 | -1.18 | 57.09 | 59.83 | 67.62 | 2.91 | 109.3 | 5 |
+| 6 | [C++](languages/cpp.md) | 20.58 | 16.89 | 23.75 | 23.15 | 23.41 | 2.32 | 67.04 | 5 |
+| 7 | [Rust](languages/rust.md) | 21.62 | 18.79 | 26.94 | 26.71 | 26.97 | 4.05 | 96.30 | 5 |
+| 8 | [Clojure](languages/clojure.md) | 23.19 | 20.64 | 28.96 | 29.24 | 29.81 | 3.89 | 34.81 | 5 |
+| 9 | [Go](languages/go.md) | 24.13 | 23.22 | 24.93 | 24.77 | 24.87 | 0.229 | 37.22 | 5 |
+| 10 | [V](languages/v.md) | 24.20 | 20.91 | 29.76 | 30.17 | 31.08 | 2.45 | 188.3 | 5 |
+| 11 | [Crystal](languages/crystal.md) | 24.25 | 19.68 | 33.83 | 33.18 | 33.33 | 10.14 | 163.5 | 5 |
+| 12 | [Nim](languages/nim.md) | 25.39 | 21.28 | 28.61 | 28.41 | 28.84 | 3.81 | 99.07 | 5 |
+| 13 | [Fortran](languages/fortran.md) | 25.48 | 17.90 | 34.08 | 34.57 | 36.37 | 3.20 | 83.51 | 5 |
+| 14 | [Pascal](languages/pascal.md) | 26.05 | 22.80 | 32.05 | 32.48 | 33.59 | 0.974 | 61.81 | 5 |
+| 15 | [Odin](languages/odin.md) | 26.53 | 24.86 | 27.85 | 27.44 | 27.48 | 1.20 | 102.7 | 5 |
+| 16 | [Fennel](languages/fennel.md) | 27.39 | 24.19 | 29.49 | 28.81 | 28.87 | 2.87 | 27.93 | 5 |
+| 17 | [Dart](languages/dart.md) | 27.94 | 21.01 | 33.03 | 31.66 | 32.10 | 3.35 | 921.4 | 5 |
+| 18 | [Lua](languages/lua.md) | 28.89 | 28.13 | 30.70 | 30.82 | 31.04 | 0.910 | 27.17 | 5 |
+| 19 | [D](languages/d.md) | 29.06 | 24.97 | 40.51 | 39.64 | 39.69 | 11.14 | 1,412.2 | 5 |
+| 20 | [Janet](languages/janet.md) | 30.04 | 23.53 | 34.37 | 33.27 | 33.49 | 6.22 | 35.02 | 5 |
+| 21 | [Neko](languages/neko.md) | 30.82 | 29.52 | 32.65 | 32.76 | 33.03 | 1.19 | 32.09 | 5 |
+| 22 | [Perl](languages/perl.md) | 32.32 | 29.11 | 35.91 | 35.17 | 35.21 | 3.51 | 37.84 | 5 |
+| 23 | [AutoHotkey](languages/autohotkey.md) | 32.89 | 31.31 | 34.98 | 34.83 | 34.94 | 2.00 | 39.74 | 5 |
+| 24 | [Tcl](languages/tcl.md) | 33.68 | 29.61 | 36.85 | 36.61 | 37.00 | 3.98 | 40.49 | 5 |
+| 25 | [AutoIt](languages/autoit.md) | 34.99 | 28.77 | 37.54 | 36.49 | 36.76 | 5.22 | 36.24 | 5 |
+| 26 | [VBScript](languages/vbscript.md) | 36.45 | 33.84 | 40.24 | 40.54 | 41.28 | 1.30 | 67.29 | 5 |
+| 27 | [JScript](languages/jscript.md) | 39.66 | 36.68 | 44.99 | 44.74 | 44.93 | 5.60 | 48.39 | 5 |
+| 28 | [JavaScript](languages/javascript.md) | 40.79 | 35.45 | 58.65 | 57.56 | 57.73 | 16.13 | 48.64 | 5 |
+| 29 | [CoffeeScript](languages/coffeescript.md) | 45.27 | 39.81 | 55.33 | 54.83 | 55.25 | 8.61 | 49.92 | 5 |
+| 30 | [PHP](languages/php.md) | 50.66 | 44.70 | 55.50 | 54.54 | 54.68 | 7.84 | 64.45 | 5 |
+| 31 | [LiveScript](languages/livescript.md) | 54.78 | 52.00 | 60.08 | 60.04 | 60.40 | 4.14 | 61.49 | 5 |
+| 32 | [ReScript](languages/rescript.md) | 55.06 | 44.59 | 60.07 | 58.42 | 58.89 | 9.06 | 43.73 | 5 |
+| 33 | [Haxe](languages/haxe.md) | 58.54 | 48.09 | 67.50 | 64.50 | 64.67 | 6.74 | 44.00 | 5 |
+| 34 | [J](languages/j.md) | 58.70 | 56.59 | 63.28 | 63.64 | 64.49 | 0.729 | 59.81 | 5 |
+| 35 | [Elm](languages/elm.md) | 59.97 | 49.47 | 64.20 | 62.53 | 63.02 | 9.08 | 54.87 | 5 |
+| 36 | [C#](languages/csharp.md) | 60.36 | 54.97 | 62.75 | 61.23 | 61.33 | 2.54 | 57.38 | 5 |
+| 37 | [Python](languages/python.md) | 61.86 | 48.43 | 70.77 | 68.41 | 68.84 | 12.79 | 67.52 | 5 |
+| 38 | [VB.NET](languages/vbnet.md) | 63.57 | 59.54 | 67.40 | 67.34 | 67.99 | 1.98 | 58.58 | 5 |
+| 39 | [F#](languages/fsharp.md) | 67.82 | 64.46 | 71.48 | 71.08 | 71.29 | 3.58 | 87.72 | 5 |
+| 40 | [Prolog](languages/prolog.md) | 70.72 | 60.87 | 81.04 | 81.34 | 83.15 | 6.30 | 68.87 | 5 |
+| 41 | [PureScript](languages/purescript.md) | 72.18 | 67.53 | 80.49 | 80.87 | 81.81 | 5.43 | 83.48 | 5 |
+| 42 | [Gleam](languages/gleam.md) | 83.10 | 75.80 | 88.99 | 87.03 | 87.10 | 5.63 | 82.11 | 5 |
+| 43 | [Java](languages/java.md) | 85.57 | 72.38 | 105.9 | 105.0 | 106.3 | 16.73 | 75.99 | 5 |
+| 44 | [TypeScript](languages/typescript.md) | 91.10 | 71.23 | 98.90 | 94.80 | 95.23 | 17.03 | 79.38 | 5 |
+| 45 | [Kotlin](languages/kotlin.md) | 103.1 | 91.76 | 121.8 | 122.8 | 125.3 | 11.67 | 92.42 | 5 |
+| 46 | [Ruby](languages/ruby.md) | 167.3 | 156.1 | 184.6 | 185.9 | 188.9 | 6.70 | 176.0 | 5 |
+| 47 | [Scala](languages/scala.md) | 176.3 | 163.3 | 186.0 | 184.2 | 185.7 | 3.48 | 169.2 | 5 |
+| 48 | [Hy](languages/hy.md) | 218.7 | 200.3 | 281.9 | 281.1 | 283.4 | 51.90 | 314.3 | 5 |
+| 49 | [Racket](languages/racket.md) | 236.7 | 226.0 | 250.6 | 251.0 | 253.5 | 3.17 | 306.3 | 5 |
+| 50 | [R](languages/r.md) | 254.3 | 249.3 | 264.2 | 264.7 | 265.9 | 6.04 | 258.0 | 5 |
+| 51 | [PowerShell](languages/powershell.md) | 270.4 | 258.2 | 275.2 | 272.9 | 273.4 | 9.69 | 297.8 | 5 |
+| 52 | [Wren](languages/wren.md) | 298.5 | 287.3 | 309.6 | 307.8 | 308.1 | 14.27 | 324.1 | 5 |
+| 53 | [Erlang](languages/erlang.md) | 348.8 | 332.5 | 391.8 | 393.4 | 397.0 | 27.65 | 508.6 | 5 |
+| 54 | [Elixir](languages/elixir.md) | 602.6 | 541.4 | 734.2 | 744.9 | 765.0 | 57.97 | 624.1 | 5 |
+| 55 | [Julia](languages/julia.md) | 680.8 | 633.0 | 766.2 | 773.2 | 789.6 | 24.68 | 781.5 | 5 |
+| 56 | [Raku](languages/raku.md) | 883.4 | 849.8 | 904.7 | 898.6 | 899.8 | 27.03 | 892.6 | 5 |
+| 57 | [Groovy](languages/groovy.md) | 1,827.4 | 1,804.0 | 1,840.2 | 1,837.3 | 1,838.7 | 20.50 | 1,841.0 | 5 |
 
 ## Cold startup latency (ms, lower is better)
 
 | Rank | Language | Cold startup (ms) | Warm p50 (ms) | Warm CI95 low (ms) | Warm CI95 high (ms) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [Fennel](languages/fennel.md) | 24.94 | 30.98 | 28.38 | 33.12 |
-| 2 | [Lua](languages/lua.md) | 27.22 | 29.85 | 28.78 | 31.54 |
-| 3 | [Go](languages/go.md) | 32.10 | 23.74 | 20.64 | 24.90 |
-| 4 | [Tcl](languages/tcl.md) | 33.08 | 31.61 | 27.99 | 38.05 |
-| 5 | [Janet](languages/janet.md) | 33.40 | 24.26 | 19.05 | 34.31 |
-| 6 | [VBScript](languages/vbscript.md) | 36.12 | 42.45 | 35.41 | 54.60 |
-| 7 | [CoffeeScript](languages/coffeescript.md) | 39.24 | 50.39 | 38.28 | 65.33 |
-| 8 | [Perl](languages/perl.md) | 39.94 | 35.01 | 31.56 | 41.57 |
-| 9 | [JavaScript](languages/javascript.md) | 40.28 | 41.51 | 35.56 | 56.40 |
-| 10 | [AutoIt](languages/autoit.md) | 45.24 | 45.28 | 35.19 | 64.20 |
-| 11 | [JScript](languages/jscript.md) | 49.33 | 38.19 | 30.66 | 51.74 |
-| 12 | [Python](languages/python.md) | 49.75 | 46.46 | 44.53 | 50.90 |
-| 13 | [Clojure](languages/clojure.md) | 50.16 | 35.47 | 34.87 | 36.01 |
-| 14 | [J](languages/j.md) | 52.39 | 64.51 | 56.08 | 71.72 |
-| 15 | [VB.NET](languages/vbnet.md) | 55.67 | 52.86 | 49.11 | 58.38 |
-| 16 | [Haxe](languages/haxe.md) | 56.71 | 55.29 | 45.25 | 62.45 |
-| 17 | [C++](languages/cpp.md) | 57.17 | 25.08 | 21.23 | 30.34 |
-| 18 | [PHP](languages/php.md) | 58.75 | 38.17 | 32.37 | 50.53 |
-| 19 | [C#](languages/csharp.md) | 63.14 | 57.92 | 56.61 | 61.38 |
-| 20 | [TypeScript](languages/typescript.md) | 69.96 | 75.33 | 65.04 | 87.64 |
-| 21 | [Java](languages/java.md) | 70.76 | 80.18 | 71.44 | 83.94 |
-| 22 | [Prolog](languages/prolog.md) | 74.62 | 69.63 | 61.50 | 86.76 |
-| 23 | [Zig](languages/zig.md) | 74.98 | 25.08 | 6.63 | 63.76 |
-| 24 | [FreeBASIC](languages/freebasic.md) | 76.38 | 24.83 | 21.21 | 29.31 |
-| 25 | [Odin](languages/odin.md) | 78.11 | 24.15 | 22.04 | 27.83 |
-| 26 | [Fortran](languages/fortran.md) | 79.54 | 24.01 | 22.18 | 26.03 |
-| 27 | [C](languages/c.md) | 79.72 | 24.81 | 23.61 | 25.86 |
-| 28 | [Gleam](languages/gleam.md) | 87.30 | 78.25 | 74.86 | 82.47 |
-| 29 | [Nim](languages/nim.md) | 95.41 | 24.63 | 21.19 | 31.52 |
-| 30 | [Pascal](languages/pascal.md) | 99.83 | 23.23 | 22.35 | 24.28 |
-| 31 | [Rust](languages/rust.md) | 100.6 | 23.91 | 22.83 | 24.51 |
-| 32 | [V](languages/v.md) | 116.8 | 19.81 | 18.76 | 21.98 |
-| 33 | [Kotlin](languages/kotlin.md) | 117.6 | 101.7 | 87.57 | 113.5 |
-| 34 | [F#](languages/fsharp.md) | 121.4 | 67.17 | 60.60 | 70.85 |
-| 35 | [AutoHotkey](languages/autohotkey.md) | 137.8 | 117.0 | 103.2 | 122.6 |
-| 36 | [Scala](languages/scala.md) | 183.5 | 171.5 | 166.6 | 173.5 |
-| 37 | [Ruby](languages/ruby.md) | 188.9 | 169.9 | 156.9 | 177.6 |
-| 38 | [R](languages/r.md) | 270.0 | 253.3 | 249.8 | 255.4 |
-| 39 | [PowerShell](languages/powershell.md) | 271.2 | 256.1 | 250.8 | 264.8 |
-| 40 | [Erlang](languages/erlang.md) | 389.3 | 359.7 | 349.8 | 374.9 |
-| 41 | [Elixir](languages/elixir.md) | 599.3 | 591.1 | 564.6 | 612.2 |
-| 42 | [Julia](languages/julia.md) | 662.8 | 658.9 | 652.0 | 671.3 |
-| 43 | [Wren](languages/wren.md) | 807.4 | 769.2 | 762.3 | 774.8 |
-| 44 | [Raku](languages/raku.md) | 848.7 | 842.4 | 828.8 | 860.2 |
-| 45 | [Dart](languages/dart.md) | 878.7 | 24.30 | 20.02 | 32.10 |
-| 46 | [D](languages/d.md) | 1,322.9 | 24.89 | 20.61 | 29.86 |
-| 47 | [Groovy](languages/groovy.md) | 1,915.6 | 1,863.6 | 1,844.5 | 1,898.0 |
+| 1 | [Ada](languages/ada.md) | 10.19 | 7.49 | 2.30 | 18.37 |
+| 2 | [Lua](languages/lua.md) | 27.17 | 28.89 | 28.13 | 30.70 |
+| 3 | [Fennel](languages/fennel.md) | 27.93 | 27.39 | 24.19 | 29.49 |
+| 4 | [Neko](languages/neko.md) | 32.09 | 30.82 | 29.52 | 32.65 |
+| 5 | [Clojure](languages/clojure.md) | 34.81 | 23.19 | 20.64 | 28.96 |
+| 6 | [Janet](languages/janet.md) | 35.02 | 30.04 | 23.53 | 34.37 |
+| 7 | [AutoIt](languages/autoit.md) | 36.24 | 34.99 | 28.77 | 37.54 |
+| 8 | [Go](languages/go.md) | 37.22 | 24.13 | 23.22 | 24.93 |
+| 9 | [Perl](languages/perl.md) | 37.84 | 32.32 | 29.11 | 35.91 |
+| 10 | [AutoHotkey](languages/autohotkey.md) | 39.74 | 32.89 | 31.31 | 34.98 |
+| 11 | [Tcl](languages/tcl.md) | 40.49 | 33.68 | 29.61 | 36.85 |
+| 12 | [ReScript](languages/rescript.md) | 43.73 | 55.06 | 44.59 | 60.07 |
+| 13 | [Haxe](languages/haxe.md) | 44.00 | 58.54 | 48.09 | 67.50 |
+| 14 | [JScript](languages/jscript.md) | 48.39 | 39.66 | 36.68 | 44.99 |
+| 15 | [JavaScript](languages/javascript.md) | 48.64 | 40.79 | 35.45 | 58.65 |
+| 16 | [CoffeeScript](languages/coffeescript.md) | 49.92 | 45.27 | 39.81 | 55.33 |
+| 17 | [Elm](languages/elm.md) | 54.87 | 59.97 | 49.47 | 64.20 |
+| 18 | [C#](languages/csharp.md) | 57.38 | 60.36 | 54.97 | 62.75 |
+| 19 | [C](languages/c.md) | 57.77 | 7.10 | 0.253 | 21.54 |
+| 20 | [VB.NET](languages/vbnet.md) | 58.58 | 63.57 | 59.54 | 67.40 |
+| 21 | [J](languages/j.md) | 59.81 | 58.70 | 56.59 | 63.28 |
+| 22 | [LiveScript](languages/livescript.md) | 61.49 | 54.78 | 52.00 | 60.08 |
+| 23 | [Pascal](languages/pascal.md) | 61.81 | 26.05 | 22.80 | 32.05 |
+| 24 | [PHP](languages/php.md) | 64.45 | 50.66 | 44.70 | 55.50 |
+| 25 | [C++](languages/cpp.md) | 67.04 | 20.58 | 16.89 | 23.75 |
+| 26 | [VBScript](languages/vbscript.md) | 67.29 | 36.45 | 33.84 | 40.24 |
+| 27 | [Python](languages/python.md) | 67.52 | 61.86 | 48.43 | 70.77 |
+| 28 | [COBOL](languages/cobol.md) | 68.12 | 14.47 | 14.16 | 15.05 |
+| 29 | [Prolog](languages/prolog.md) | 68.87 | 70.72 | 60.87 | 81.04 |
+| 30 | [Java](languages/java.md) | 75.99 | 85.57 | 72.38 | 105.9 |
+| 31 | [TypeScript](languages/typescript.md) | 79.38 | 91.10 | 71.23 | 98.90 |
+| 32 | [Gleam](languages/gleam.md) | 82.11 | 83.10 | 75.80 | 88.99 |
+| 33 | [FreeBASIC](languages/freebasic.md) | 83.09 | 17.18 | 13.70 | 25.95 |
+| 34 | [PureScript](languages/purescript.md) | 83.48 | 72.18 | 67.53 | 80.49 |
+| 35 | [Fortran](languages/fortran.md) | 83.51 | 25.48 | 17.90 | 34.08 |
+| 36 | [F#](languages/fsharp.md) | 87.72 | 67.82 | 64.46 | 71.48 |
+| 37 | [Kotlin](languages/kotlin.md) | 92.42 | 103.1 | 91.76 | 121.8 |
+| 38 | [Rust](languages/rust.md) | 96.30 | 21.62 | 18.79 | 26.94 |
+| 39 | [Nim](languages/nim.md) | 99.07 | 25.39 | 21.28 | 28.61 |
+| 40 | [Odin](languages/odin.md) | 102.7 | 26.53 | 24.86 | 27.85 |
+| 41 | [Zig](languages/zig.md) | 109.3 | 18.82 | -1.18 | 57.09 |
+| 42 | [Crystal](languages/crystal.md) | 163.5 | 24.25 | 19.68 | 33.83 |
+| 43 | [Scala](languages/scala.md) | 169.2 | 176.3 | 163.3 | 186.0 |
+| 44 | [Ruby](languages/ruby.md) | 176.0 | 167.3 | 156.1 | 184.6 |
+| 45 | [V](languages/v.md) | 188.3 | 24.20 | 20.91 | 29.76 |
+| 46 | [R](languages/r.md) | 258.0 | 254.3 | 249.3 | 264.2 |
+| 47 | [PowerShell](languages/powershell.md) | 297.8 | 270.4 | 258.2 | 275.2 |
+| 48 | [Racket](languages/racket.md) | 306.3 | 236.7 | 226.0 | 250.6 |
+| 49 | [Hy](languages/hy.md) | 314.3 | 218.7 | 200.3 | 281.9 |
+| 50 | [Wren](languages/wren.md) | 324.1 | 298.5 | 287.3 | 309.6 |
+| 51 | [Erlang](languages/erlang.md) | 508.6 | 348.8 | 332.5 | 391.8 |
+| 52 | [Elixir](languages/elixir.md) | 624.1 | 602.6 | 541.4 | 734.2 |
+| 53 | [Julia](languages/julia.md) | 781.5 | 680.8 | 633.0 | 766.2 |
+| 54 | [Raku](languages/raku.md) | 892.6 | 883.4 | 849.8 | 904.7 |
+| 55 | [Dart](languages/dart.md) | 921.4 | 27.94 | 21.01 | 33.03 |
+| 56 | [D](languages/d.md) | 1,412.2 | 29.06 | 24.97 | 40.51 |
+| 57 | [Groovy](languages/groovy.md) | 1,841.0 | 1,827.4 | 1,804.0 | 1,840.2 |
 
 ## Excluded from latency ranking
 

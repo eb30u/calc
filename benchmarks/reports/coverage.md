@@ -2,7 +2,7 @@
 
 > **Development-mode results (indicative only).** This run used dev-mode sample counts and is **not an official record**. Rankings in dev mode are development indicators only. Only official-mode runs on documented, dedicated hardware may be cited as official results.
 
-Run `2026-12-29T14:06:20Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · workloads `workloads.v1` · git `4d80db85a71a`
+Run `2026-12-29T15:00:36Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · workloads `workloads.v1` · git `ffc1c30c2b76`
 
 [Back to overview](../README.md) · [Methodology](../../docs/BENCHMARK_METHODOLOGY.md) · [Limitations](../../docs/LIMITATIONS.md) · [Security model](../../docs/SECURITY.md) · [Latest JSON](../results/latest.json) · [Correctness JSON](../results/correctness.json)
 
@@ -16,53 +16,63 @@ Run `2026-12-29T14:06:20Z` · mode `dev` · engine `1.1.0` · schema `1.0.0` · 
 
 | Rank | Language | Coverage | Supported categories | Covered categories | Missing categories | Features true/total |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [AutoHotkey](languages/autohotkey.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 2 | [AutoIt](languages/autoit.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 3 | [C](languages/c.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 4 | [C#](languages/csharp.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 5 | [C++](languages/cpp.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 6 | [Clojure](languages/clojure.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 7 | [CoffeeScript](languages/coffeescript.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 8 | [D](languages/d.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 9 | [Dart](languages/dart.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 10 | [Elixir](languages/elixir.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 11 | [Erlang](languages/erlang.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 12 | [F#](languages/fsharp.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 13 | [Fennel](languages/fennel.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 14 | [Fortran](languages/fortran.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 15 | [FreeBASIC](languages/freebasic.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 16 | [Gleam](languages/gleam.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 17 | [Go](languages/go.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 18 | [Groovy](languages/groovy.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 19 | [Haxe](languages/haxe.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 20 | [J](languages/j.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 21 | [Janet](languages/janet.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 22 | [Java](languages/java.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 23 | [JavaScript](languages/javascript.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 24 | [JScript](languages/jscript.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 25 | [Julia](languages/julia.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 26 | [Kotlin](languages/kotlin.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 27 | [Lua](languages/lua.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 28 | [Nim](languages/nim.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 29 | [Odin](languages/odin.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 30 | [Pascal](languages/pascal.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 31 | [Perl](languages/perl.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 32 | [PHP](languages/php.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 33 | [PowerShell](languages/powershell.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 34 | [Prolog](languages/prolog.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 35 | [Python](languages/python.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 36 | [R](languages/r.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 37 | [Raku](languages/raku.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 38 | [Ruby](languages/ruby.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 39 | [Rust](languages/rust.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 40 | [Scala](languages/scala.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 41 | [Tcl](languages/tcl.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 42 | [TypeScript](languages/typescript.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 43 | [V](languages/v.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 44 | [VB.NET](languages/vbnet.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 45 | [VBScript](languages/vbscript.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 46 | [Wren](languages/wren.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
-| 47 | [Zig](languages/zig.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 1 | [Ada](languages/ada.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 2 | [AutoHotkey](languages/autohotkey.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 3 | [AutoIt](languages/autoit.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 4 | [C](languages/c.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 5 | [C#](languages/csharp.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 6 | [C++](languages/cpp.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 7 | [Clojure](languages/clojure.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 8 | [COBOL](languages/cobol.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 9 | [CoffeeScript](languages/coffeescript.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 10 | [Crystal](languages/crystal.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 11 | [D](languages/d.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 12 | [Dart](languages/dart.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 13 | [Elixir](languages/elixir.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 14 | [Elm](languages/elm.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 15 | [Erlang](languages/erlang.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 16 | [F#](languages/fsharp.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 17 | [Fennel](languages/fennel.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 18 | [Fortran](languages/fortran.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 19 | [FreeBASIC](languages/freebasic.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 20 | [Gleam](languages/gleam.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 21 | [Go](languages/go.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 22 | [Groovy](languages/groovy.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 23 | [Haxe](languages/haxe.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 24 | [Hy](languages/hy.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 25 | [J](languages/j.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 26 | [Janet](languages/janet.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 27 | [Java](languages/java.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 28 | [JavaScript](languages/javascript.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 29 | [JScript](languages/jscript.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 30 | [Julia](languages/julia.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 31 | [Kotlin](languages/kotlin.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 32 | [LiveScript](languages/livescript.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 33 | [Lua](languages/lua.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 34 | [Neko](languages/neko.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 35 | [Nim](languages/nim.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 36 | [Odin](languages/odin.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 37 | [Pascal](languages/pascal.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 38 | [Perl](languages/perl.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 39 | [PHP](languages/php.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 40 | [PowerShell](languages/powershell.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 41 | [Prolog](languages/prolog.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 42 | [PureScript](languages/purescript.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 43 | [Python](languages/python.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 44 | [R](languages/r.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 45 | [Racket](languages/racket.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 46 | [Raku](languages/raku.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 47 | [ReScript](languages/rescript.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 48 | [Ruby](languages/ruby.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 49 | [Rust](languages/rust.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 50 | [Scala](languages/scala.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 51 | [Tcl](languages/tcl.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 52 | [TypeScript](languages/typescript.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 53 | [V](languages/v.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 54 | [VB.NET](languages/vbnet.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 55 | [VBScript](languages/vbscript.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 56 | [Wren](languages/wren.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
+| 57 | [Zig](languages/zig.md) | 100.0% | 9/9 | arithmetic, precedence, implicit, postfix, functions, trigonometry, constants, errors, ans |  | 30/35 |
 
 ## Other languages (not ranked)
 
@@ -72,16 +82,20 @@ _No rows._
 
 | Language | arithmetic | precedence | implicit | postfix | functions | trigonometry | constants | errors | ans |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Ada](languages/ada.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [AutoHotkey](languages/autohotkey.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [AutoIt](languages/autoit.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [C](languages/c.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [C#](languages/csharp.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [C++](languages/cpp.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Clojure](languages/clojure.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [COBOL](languages/cobol.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [CoffeeScript](languages/coffeescript.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [Crystal](languages/crystal.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [D](languages/d.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Dart](languages/dart.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Elixir](languages/elixir.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [Elm](languages/elm.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Erlang](languages/erlang.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [F#](languages/fsharp.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Fennel](languages/fennel.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -91,6 +105,7 @@ _No rows._
 | [Go](languages/go.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Groovy](languages/groovy.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Haxe](languages/haxe.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [Hy](languages/hy.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [J](languages/j.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Janet](languages/janet.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Java](languages/java.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -98,7 +113,9 @@ _No rows._
 | [JScript](languages/jscript.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Julia](languages/julia.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Kotlin](languages/kotlin.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [LiveScript](languages/livescript.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Lua](languages/lua.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [Neko](languages/neko.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Nim](languages/nim.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Odin](languages/odin.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Pascal](languages/pascal.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -106,9 +123,12 @@ _No rows._
 | [PHP](languages/php.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [PowerShell](languages/powershell.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Prolog](languages/prolog.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [PureScript](languages/purescript.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Python](languages/python.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [R](languages/r.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [Racket](languages/racket.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Raku](languages/raku.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [ReScript](languages/rescript.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Ruby](languages/ruby.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Rust](languages/rust.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Scala](languages/scala.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
