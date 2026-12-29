@@ -1,0 +1,828 @@
+{
+  "schema_version": "1.0.0",
+  "engine_version": "1.0.0",
+  "generated_at": "2026-12-29T07:55:18Z",
+  "git_commit": "5732837eae1206304640b3b03669c7f8ed9ca11f",
+  "categories": [
+    "arithmetic",
+    "precedence",
+    "implicit",
+    "postfix",
+    "functions",
+    "trigonometry",
+    "constants",
+    "errors",
+    "ans",
+    "randomized"
+  ],
+  "seed": 20261229,
+  "random_count": 50,
+  "random_error": "",
+  "languages": {
+    "c": {
+      "language": "C",
+      "status": "passed",
+      "runnable": true,
+      "reason": "",
+      "tests_total": 186,
+      "passed": 186,
+      "failed": 0,
+      "skipped": 0,
+      "timeouts": 0,
+      "categories": {
+        "arithmetic": {
+          "supported": true,
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        "precedence": {
+          "supported": true,
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "implicit": {
+          "supported": true,
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        "postfix": {
+          "supported": true,
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "functions": {
+          "supported": true,
+          "total": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0
+        },
+        "trigonometry": {
+          "supported": true,
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        "constants": {
+          "supported": true,
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "errors": {
+          "supported": true,
+          "total": 29,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ans": {
+          "supported": true,
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "randomized": {
+          "supported": true,
+          "total": 50,
+          "passed": 50,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "failures": [],
+      "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\c\\calc.exe",
+      "source": "calc.c",
+      "implementation_version": "1.0.0",
+      "feature_coverage": 1.0
+    },
+    "cpp": {
+      "language": "C++",
+      "status": "passed",
+      "runnable": true,
+      "reason": "",
+      "tests_total": 186,
+      "passed": 186,
+      "failed": 0,
+      "skipped": 0,
+      "timeouts": 0,
+      "categories": {
+        "arithmetic": {
+          "supported": true,
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        "precedence": {
+          "supported": true,
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "implicit": {
+          "supported": true,
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        "postfix": {
+          "supported": true,
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "functions": {
+          "supported": true,
+          "total": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0
+        },
+        "trigonometry": {
+          "supported": true,
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        "constants": {
+          "supported": true,
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "errors": {
+          "supported": true,
+          "total": 29,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ans": {
+          "supported": true,
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "randomized": {
+          "supported": true,
+          "total": 50,
+          "passed": 50,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "failures": [],
+      "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\cpp\\calc.exe",
+      "source": "calc.cpp",
+      "implementation_version": "1.0.0",
+      "feature_coverage": 1.0
+    },
+    "csharp": {
+      "language": "C#",
+      "status": "passed",
+      "runnable": true,
+      "reason": "",
+      "tests_total": 186,
+      "passed": 186,
+      "failed": 0,
+      "skipped": 0,
+      "timeouts": 0,
+      "categories": {
+        "arithmetic": {
+          "supported": true,
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        "precedence": {
+          "supported": true,
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "implicit": {
+          "supported": true,
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        "postfix": {
+          "supported": true,
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "functions": {
+          "supported": true,
+          "total": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0
+        },
+        "trigonometry": {
+          "supported": true,
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        "constants": {
+          "supported": true,
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "errors": {
+          "supported": true,
+          "total": 29,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ans": {
+          "supported": true,
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "randomized": {
+          "supported": true,
+          "total": 50,
+          "passed": 50,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "failures": [],
+      "command": "dotnet out/calc.dll",
+      "source": "Program.cs",
+      "implementation_version": "1.0.0",
+      "feature_coverage": 1.0
+    },
+    "java": {
+      "language": "Java",
+      "status": "passed",
+      "runnable": true,
+      "reason": "",
+      "tests_total": 186,
+      "passed": 186,
+      "failed": 0,
+      "skipped": 0,
+      "timeouts": 0,
+      "categories": {
+        "arithmetic": {
+          "supported": true,
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        "precedence": {
+          "supported": true,
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "implicit": {
+          "supported": true,
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        "postfix": {
+          "supported": true,
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "functions": {
+          "supported": true,
+          "total": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0
+        },
+        "trigonometry": {
+          "supported": true,
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        "constants": {
+          "supported": true,
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "errors": {
+          "supported": true,
+          "total": 29,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ans": {
+          "supported": true,
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "randomized": {
+          "supported": true,
+          "total": 50,
+          "passed": 50,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "failures": [],
+      "command": "java -cp . Calc",
+      "source": "Calc.java",
+      "implementation_version": "1.0.0",
+      "feature_coverage": 1.0
+    },
+    "javascript": {
+      "language": "JavaScript",
+      "status": "passed",
+      "runnable": true,
+      "reason": "",
+      "tests_total": 186,
+      "passed": 186,
+      "failed": 0,
+      "skipped": 0,
+      "timeouts": 0,
+      "categories": {
+        "arithmetic": {
+          "supported": true,
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        "precedence": {
+          "supported": true,
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "implicit": {
+          "supported": true,
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        "postfix": {
+          "supported": true,
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "functions": {
+          "supported": true,
+          "total": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0
+        },
+        "trigonometry": {
+          "supported": true,
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        "constants": {
+          "supported": true,
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "errors": {
+          "supported": true,
+          "total": 29,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ans": {
+          "supported": true,
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "randomized": {
+          "supported": true,
+          "total": 50,
+          "passed": 50,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "failures": [],
+      "command": "node calc.js",
+      "source": "calc.js",
+      "implementation_version": "1.0.0",
+      "feature_coverage": 1.0
+    },
+    "powershell": {
+      "language": "PowerShell",
+      "status": "passed",
+      "runnable": true,
+      "reason": "",
+      "tests_total": 186,
+      "passed": 186,
+      "failed": 0,
+      "skipped": 0,
+      "timeouts": 0,
+      "categories": {
+        "arithmetic": {
+          "supported": true,
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        "precedence": {
+          "supported": true,
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "implicit": {
+          "supported": true,
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        "postfix": {
+          "supported": true,
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "functions": {
+          "supported": true,
+          "total": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0
+        },
+        "trigonometry": {
+          "supported": true,
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        "constants": {
+          "supported": true,
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "errors": {
+          "supported": true,
+          "total": 29,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ans": {
+          "supported": true,
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "randomized": {
+          "supported": true,
+          "total": 50,
+          "passed": 50,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "failures": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File calc.ps1",
+      "source": "calc.ps1",
+      "implementation_version": "1.0.0",
+      "feature_coverage": 1.0
+    },
+    "python": {
+      "language": "Python",
+      "status": "passed",
+      "runnable": true,
+      "reason": "",
+      "tests_total": 186,
+      "passed": 186,
+      "failed": 0,
+      "skipped": 0,
+      "timeouts": 0,
+      "categories": {
+        "arithmetic": {
+          "supported": true,
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        "precedence": {
+          "supported": true,
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "implicit": {
+          "supported": true,
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        "postfix": {
+          "supported": true,
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "functions": {
+          "supported": true,
+          "total": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0
+        },
+        "trigonometry": {
+          "supported": true,
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        "constants": {
+          "supported": true,
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "errors": {
+          "supported": true,
+          "total": 29,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ans": {
+          "supported": true,
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "randomized": {
+          "supported": true,
+          "total": 50,
+          "passed": 50,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "failures": [],
+      "command": "py -3 calc.py",
+      "source": "calc.py",
+      "implementation_version": "1.0.0",
+      "feature_coverage": 1.0
+    },
+    "rust": {
+      "language": "Rust",
+      "status": "passed",
+      "runnable": true,
+      "reason": "",
+      "tests_total": 186,
+      "passed": 186,
+      "failed": 0,
+      "skipped": 0,
+      "timeouts": 0,
+      "categories": {
+        "arithmetic": {
+          "supported": true,
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        "precedence": {
+          "supported": true,
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "implicit": {
+          "supported": true,
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        "postfix": {
+          "supported": true,
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "functions": {
+          "supported": true,
+          "total": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0
+        },
+        "trigonometry": {
+          "supported": true,
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        "constants": {
+          "supported": true,
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "errors": {
+          "supported": true,
+          "total": 29,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ans": {
+          "supported": true,
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "randomized": {
+          "supported": true,
+          "total": 50,
+          "passed": 50,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "failures": [],
+      "command": "C:\\Users\\LENOVO\\Documents\\Default Project\\implementations\\rust\\calc.exe",
+      "source": "calc.rs",
+      "implementation_version": "1.0.0",
+      "feature_coverage": 1.0
+    },
+    "typescript": {
+      "language": "TypeScript",
+      "status": "passed",
+      "runnable": true,
+      "reason": "",
+      "tests_total": 186,
+      "passed": 186,
+      "failed": 0,
+      "skipped": 0,
+      "timeouts": 0,
+      "categories": {
+        "arithmetic": {
+          "supported": true,
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        "precedence": {
+          "supported": true,
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "implicit": {
+          "supported": true,
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        "postfix": {
+          "supported": true,
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "functions": {
+          "supported": true,
+          "total": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0
+        },
+        "trigonometry": {
+          "supported": true,
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        "constants": {
+          "supported": true,
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "errors": {
+          "supported": true,
+          "total": 29,
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ans": {
+          "supported": true,
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "randomized": {
+          "supported": true,
+          "total": 50,
+          "passed": 50,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "failures": [],
+      "command": "node calc.ts",
+      "source": "calc.ts",
+      "implementation_version": "1.0.0",
+      "feature_coverage": 1.0
+    }
+  },
+  "summary": {
+    "languages_total": 9,
+    "runnable": 9,
+    "passed_languages": 9,
+    "failed_languages": 0,
+    "unavailable": 0,
+    "not_implemented": 0,
+    "tests_total": 1674,
+    "passed": 1674,
+    "failed": 0,
+    "skipped": 0,
+    "timeouts": 0
+  }
+}

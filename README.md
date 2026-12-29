@@ -1,71 +1,166 @@
-# calc — x86-64 assembly calculator (Windows console)
+# Polycalc / Calculator1500 — an engineering calculator in every programming language
 
-A small interactive calculator written entirely in NASM assembly for Windows
-x86-64. No C runtime, no high-level language: it talks to `kernel32.dll`
-directly (`GetStdHandle`, `ReadFile`, `WriteFile`, `ExitProcess`).
+Polycalc is an engineering/scientific calculator implemented independently in
+as many programming languages as possible, added incrementally over time in one
+repository. The long-term goal is **1,500 distinct programming languages** plus
+a reproducible, open-source programming-language benchmark platform.
 
-## Build
+> **[📊 Benchmarks & rankings →](benchmarks/README.md)** · **[🏗 Architecture →](docs/ARCHITECTURE.md)** ·
+> **[📐 Calculator spec →](spec/SPEC.md)** · **[📋 Language registry →](registry/README.md)**
+
+The original x86-64 assembly calculator (`calc.asm`, `build.ps1`, `test.ps1`)
+still lives at the repository root and is left untouched for now. It can later
+be registered as one more language under `implementations/`.
+
+## The shared calculator spec
+
+Every implementation targets the contract in [`spec/SPEC.md`](spec/SPEC.md);
+the shared static test vectors in [`tests/vectors/`](tests/vectors/) are
+normative alongside it.
+
+- **Expression language:** decimal numbers with exponent, `+ - * / mod ^`,
+  unary `+ -`, postfix `!` (factorial) and `%` (percent), implicit
+  multiplication, parentheses, right-associative `^`.
+- **Constants:** `pi`, `e`, `tau`, `phi`.
+- **Functions:** `sqrt`, `cbrt`, `abs`, `ln`, `log` (base 10), `log2`, `exp`,
+  `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `tanh`,
+  `asinh`, `acosh`, `atanh`, `floor`, `ceil`, `round`.
+- **Modes and state:** RAD by default, DEG mode (`--deg`), `ans` (`--ans`).
+- **Errors:** `Error: syntax`, `Error: division by zero`, `Error: domain`,
+  `Error: overflow` (stderr + exit 1 in single-shot mode).
+- **CLI + stdin protocol:** `<run> "<expr>"`, flags before/after, and stdin
+  mode with `#deg` / `#rad` / `#ans <n>` directives used by the web playground
+  and benchmark engine.
+- **Feature tiers:** mandatory core features vs optional advanced features
+  (complex numbers, matrix/unit/symbolic/arbitrary-precision are declared
+  unsupported where not implemented — never falsely reported).
+
+## Repository layout
+
+```
+implementations/<slug>/   # independent calculator implementations + meta.json manifest
+spec/                     # SPEC.md, manifest.schema.json, execution protocol
+tests/                    # universal correctness engine + vectors/
+benchmarks/
+  runner/                 # benchmark engine, reference evaluator, report generator
+  workloads/              # deterministic versioned workloads
+  results/                # raw benchmark + correctness results (JSON/CSV)
+  reports/                # generated rankings, comparisons, per-language reports
+  README.md               # generated benchmark overview
+registry/                 # language registry, classification policy, progress.json
+runtimes/                 # runtime isolation policy and container configuration
+website/                  # static playground (calculator UI + live source/output)
+scripts/                  # validation, progress and CI automation utilities
+docs/                     # architecture, decisions, methodology, limitations, security
+.github/workflows/        # automated validation, tests, benchmarks, reports
+tools/run_tests.py        # thin wrapper around tests/engine.py
+calc.asm, build.ps1, test.ps1   # original x86-64 assembly calculator
+```
+
+## Languages implemented so far
+
+Each language lives in `implementations/<slug>/` with its source and a
+versioned `meta.json` manifest (schema v1.0.0, validated by
+`scripts/validate_manifests.py`). All implementations below pass every static
+vector (135/135) plus deterministic randomized tests.
+
+| Language | Folder | Entry point |
+|----------|--------|-------------|
+| Python | `implementations/python/` | `calc.py` |
+| Rust | `implementations/rust/` | `calc.rs` |
+| C | `implementations/c/` | `calc.c` (+ `build.cmd`) |
+| C++ | `implementations/cpp/` | `calc.cpp` (+ `build.cmd`) |
+| C# | `implementations/csharp/` | `Program.cs` (`calc.csproj`) |
+| Java | `implementations/java/` | `Calc.java` |
+| JavaScript | `implementations/javascript/` | `calc.js` |
+| TypeScript | `implementations/typescript/` | `calc.ts` |
+| PowerShell | `implementations/powershell/` | `calc.ps1` |
+
+Progress toward 1,500 languages is tracked in
+[`registry/progress.json`](registry/progress.json) (discovered, implemented,
+executable, test-verified, benchmarked, failed, awaiting runtime).
+
+## Running correctness tests
+
+The centralized test engine is Python 3 (stdlib only; `py` on Windows,
+`python3` elsewhere). It runs the static vectors in supported categories plus
+deterministic randomized tests validated against an independent high-precision
+`decimal` reference implementation, and writes a structured report to
+`benchmarks/results/correctness.json`.
 
 ```powershell
-.\build.ps1
+py tests/engine.py                    # all languages, 50 random cases
+py tests/engine.py --lang python      # one language (repeatable)
+py tests/engine.py --random 200 --seed 20261229
+py tests/engine.py --no-gallery --no-report
+py tools/run_tests.py                 # compatibility wrapper
 ```
 
-If NASM and GoLink are not on `PATH`, the script downloads portable copies into
-`.tools\` (requires internet on first run). Output is `calc.exe`.
+Statuses: `passed`, `failed`, `unavailable` (missing toolchain/build failure),
+`not_implemented`. Compilation alone is never enough — every implementation
+must execute and pass its correctness tests.
 
-Manual build:
+## Benchmarks
+
+The centralized benchmark engine discovers implementations from the registry /
+manifests, builds them, verifies outputs against the reference, and measures
+cold startup, warm single-expression end-to-end latency, batch throughput,
+percentiles (p50/p95/p99), build time, peak memory, artifact/source size, LOC,
+accuracy, coverage and test pass rate. Raw samples are stored alongside
+aggregates; unavailable metrics are explicit statuses, never zero. In-process
+computation and parsing latency are marked unavailable for CLI implementations
+because they cannot be separated from process overhead.
 
 ```powershell
-nasm -f win64 calc.asm -o calc.obj
-GoLink /console /entry main calc.obj kernel32.dll
+py benchmarks/runner/bench.py --mode dev --quick
+py benchmarks/runner/bench.py --lang python --mode dev
+py benchmarks/runner/report.py
+py scripts/update_progress.py
 ```
 
-## Run
+See [`benchmarks/README.md`](benchmarks/README.md) for the latest generated
+tables and [`docs/BENCHMARK_METHODOLOGY.md`](docs/BENCHMARK_METHODOLOGY.md) for
+methodology. Dev measurements are indicative; official rankings require
+controlled hardware and `--mode official`.
 
-```powershell
-.\calc.exe
-> 2 + 3 * 4
-14
-> (1 + 2) * (3 + 4)
-21
-> -7 / 2
--3
-```
+## Adding a new language
 
-- One expression per line; the result is printed on the next line.
-- An empty line (or EOF / Ctrl+Z, Ctrl+C) exits.
-- Pressing Enter on an empty prompt exits too.
+1. Create `implementations/<slug>/` and implement the calculator there (no
+   delegation to another language or shared engine).
+2. Add `implementations/<slug>/meta.json` following
+   [`spec/manifest.schema.json`](spec/manifest.schema.json) (see
+   [`docs/MANIFEST.md`](docs/MANIFEST.md) and `spec/SPEC.md` for the full
+   schema). Existing `meta.json` files are the reference examples.
+3. Run `py scripts/validate_manifests.py` and
+   `py tests/engine.py --lang <slug>`; then register the language in
+   `registry/languages.json` (see [`registry/POLICY.md`](registry/POLICY.md)).
+4. Run `py scripts/update_progress.py` to refresh progress tracking.
 
-## Expression syntax
+## Web playground
 
-```
-expr   := term (('+' | '-') term)*
-term   := factor (('*' | '/') factor)*
-factor := ('-' | '+') factor | number | '(' expr ')'
-```
+`website/` is a static site with no build step and no dependencies. Open
+`website/index.html` directly or serve the folder with any static host.
 
-- 64-bit signed integers (range `-9223372036854775808` .. `9223372036854775807`).
-- Operators: `+ - * /`, unary `+`/`-`, parentheses, spaces and tabs ignored.
-- `/` is truncating integer division (`-7/2` is `-3`).
-- Errors: `Error: syntax`, `Error: division by zero`, `Error: overflow`
-  (checked on `+`, `-`, `*`, unary minus, and `INT64_MIN / -1`).
+- **Left:** engineering calculator UI — display, expression input, keypad,
+  DEG/RAD toggle, engineering-notation toggle, `ans`, and history.
+- **Right:** the real source code of the selected language's implementation
+  (not a reimplementation) plus a live output log showing each expression sent
+  and the raw result returned by that language's code.
+- **Execution adapters (`website/runner.js`):** `piston` (public instance
+  currently whitelist-only; point `pistonBase` at a self-hosted Piston),
+  `tio` (live fallback), `local` (future own server: `POST <apiBase>/run`),
+  `browser` (WASM/Pyodide where available). No shared JS fallback pretends to
+  run another language.
+- **Security:** the public playground and benchmark execution are kept
+  separate; do not expose an unrestricted public execution API. See
+  [`docs/SECURITY.md`](docs/SECURITY.md) and [`runtimes/`](runtimes/README.md).
 
-## Files
+## More documentation
 
-| File        | Purpose                                              |
-|-------------|------------------------------------------------------|
-| `calc.asm`  | The calculator: parser, evaluator, I/O, int printing |
-| `build.ps1` | Assembles and links `calc.exe`                       |
-| `test.ps1`  | Runs the expression test cases against `calc.exe`    |
-
-## How it works (quick tour of `calc.asm`)
-
-- `fill` / `getc` / `read_line` — buffered stdin reader built on `ReadFile`.
-- `write_str` — `WriteFile` wrapper.
-- `skip_ws`, `parse_expr`, `parse_term`, `parse_factor` — recursive-descent
-  parser that evaluates as it parses; result in `rax`, status in `err`.
-- `print_int` — converts a signed 64-bit integer to decimal without libc.
-- `main` — prompt/read/evaluate/print loop.
-
-All Win64 ABI rules are followed (16-byte stack alignment, 32-byte shadow
-space, callee-saved `rbx`/`r12` preserved).
+- [Architecture](docs/ARCHITECTURE.md)
+- [Architectural decisions](docs/DECISIONS.md)
+- [Benchmark methodology](docs/BENCHMARK_METHODOLOGY.md)
+- [Manifest reference](docs/MANIFEST.md)
+- [Limitations](docs/LIMITATIONS.md)
+- [Security & runtime isolation](docs/SECURITY.md)
+- [Future AI benchmark compatibility](docs/AI_BENCHMARK.md)
