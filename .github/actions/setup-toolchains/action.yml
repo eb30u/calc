@@ -51,17 +51,41 @@ runs:
         fi
         pwsh --version
 
-    - name: Install apt toolchains (Go, Ruby, Lua, PHP, Groovy)
+    - name: Install apt toolchains (Go, Ruby, Lua, PHP, Groovy, Julia, Pascal, Fortran, Elixir)
       shell: bash
       run: |
         sudo apt-get update
-        sudo apt-get install -y --no-install-recommends golang-go ruby lua5.4 php-cli groovy perl
+        sudo apt-get install -y --no-install-recommends golang-go ruby lua5.4 php-cli groovy perl julia fp-compiler gfortran elixir erlang
         go version
         ruby --version
         lua5.4 -v || lua -v || true
         php --version | head -n 1
         groovy --version | head -n 1 || true
         perl --version | head -n 2
+        julia --version || true
+        fpc -iV || true
+        gfortran --version | head -n 1 || true
+        elixir --version | tail -n 1 || true
+
+    - name: Install extra toolchains (Dart, Scala CLI, Gleam, Babashka, Kotlin)
+      shell: bash
+      run: |
+        set +e
+        # Dart SDK
+        curl -fsSL -o /tmp/dart.zip https://storage.googleapis.com/dart-archive/channels/stable/release/latest/sdk/dartsdk-linux-x64-release.zip && sudo unzip -q /tmp/dart.zip -d /opt && echo "/opt/dart-sdk/bin" >> "$GITHUB_PATH"
+        # Scala CLI
+        curl -fsSL https://scala-cli.virtuslab.org/get | sh && echo "$HOME/.local/share/scala-cli/bin" >> "$GITHUB_PATH"
+        # Gleam
+        curl -fsSL https://gleam.run/install.sh | sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        # Babashka
+        curl -fsSL -o /tmp/bb-install https://raw.githubusercontent.com/babashka/babashka/master/install && chmod +x /tmp/bb-install && sudo /tmp/bb-install --dir /usr/local/bin
+        # Kotlin compiler (latest release zip)
+        KOTLIN_URL=$(curl -fsSL https://api.github.com/repos/JetBrains/kotlin/releases/latest | grep -o 'https://[^"]*kotlin-compiler-[0-9.]*\.zip' | head -n 1)
+        if [ -n "$KOTLIN_URL" ]; then curl -fsSL -o /tmp/kotlin.zip "$KOTLIN_URL" && sudo unzip -q /tmp/kotlin.zip -d /opt && echo "/opt/kotlinc/bin" >> "$GITHUB_PATH"; fi
+        # Zig (download index)
+        ZIG_URL=$(curl -fsSL https://ziglang.org/download/index.json | python3 -c "import json,sys; d=json.load(sys.stdin); k=[x for x in d if x and x[0].isdigit()][0]; print(d[k]['x86_64-linux']['tarball'])")
+        if [ -n "$ZIG_URL" ]; then curl -fsSL -o /tmp/zig.tar.xz "$ZIG_URL" && mkdir -p /opt/zig && tar -xJf /tmp/zig.tar.xz -C /opt/zig --strip-components=1 && echo "/opt/zig" >> "$GITHUB_PATH"; fi
+        echo "Extra toolchain installation attempted (missing tools are reported as unavailable by the test engine)."
 
     - name: Show toolchain versions
       shell: bash

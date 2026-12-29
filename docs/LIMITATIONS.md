@@ -5,8 +5,10 @@ blunt: the project prefers explicit gaps over misleading numbers.
 
 ## Language coverage
 
-- Only nine languages are implemented: Python, Rust, C, C++, C#, Java,
-  JavaScript, TypeScript, PowerShell. The 1,500-language goal is long-term.
+- 27 languages are implemented (Python, Rust, C, C++, C#, Java, JavaScript,
+  TypeScript, PowerShell, Go, Ruby, Lua, PHP, Perl, Groovy, F#, VB.NET, Julia,
+  Dart, Scala, Pascal, Fortran, Elixir, Gleam, Clojure/Babashka, Kotlin, Zig).
+  The 1,500-language goal is long-term.
 - Coverage is only the v1 spec subset. Complex numbers, arbitrary precision,
   matrices, units, variables/user-defined functions, hexadecimal/octal input,
   and multi-argument functions are not part of the spec or any implementation.
@@ -16,8 +18,11 @@ blunt: the project prefers explicit gaps over misleading numbers.
   differences can be sensitive.
 - `%` is percent postfix and `mod` is remainder, pinned by tests; calculators
   expecting `%` as modulo will differ.
-- C, C++, and Rust build via Windows `build.cmd`/MSVC conventions. Linux build
-  commands are not yet provided in manifests for all compiled languages.
+- C, C++, and Rust build via Windows `build.cmd`/MSVC conventions with Linux
+  `gcc`/`g++`/`rustc` alternatives in manifests; some other toolchains
+  (Groovy, Elixir, Kotlin) need launchers on Windows to avoid batch-argument
+  mangling. CI installs extra toolchains on a best-effort basis; missing
+  runtimes are reported as `unavailable` rather than failures.
 
 ## Measurement limitations
 
