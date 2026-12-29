@@ -33,38 +33,81 @@ recorded alongside timings.
 
 ## Metrics
 
-- **Cold startup**: first invocation of a fresh process, including interpreter
-  or runtime startup. Reported per-sample and aggregated.
+- **Cold startup**: first invocation of a fresh process after the build step
+  (`2 + 3 * 4`), including interpreter or runtime startup. Reported per-sample
+  and aggregated; OS caches are not forcibly flushed.
 - **Warm single-expression end-to-end**: spawning the implementation with a
-  single expression (or stdin session) after warm-up, measuring wall-clock time
-  from spawn to exit.
-- **Batch throughput**: one process evaluates a batch of expressions via the
-  stdin protocol; throughput is expressions per second, amortizing startup.
+  single expression in a fresh process after the cold launch, measuring
+  wall-clock time from spawn to exit. `warm_e2e_ms` is over the `--samples`
+  warm samples of `2 + 3 * 4`.
+- **Single-expression workloads** (`single_expression_workloads`): the same
+  separate-process measurement for a small representative set:
+  `simple` (`2 + 3 * 4` = 14), `trig` (`sin(pi/2) + log(100)` = 3),
+  `nested` (`((2 + 3) * (4 - 1)) ^ 2 / 3` = 75) as the core set, plus
+  `precision` (`sqrt(2) + 0.1 + 0.2`) and `error` (`1 / 0`, expecting exit
+  code 1 and `Error: division by zero` on stderr) with
+  `--single-expressions all` (default in official mode). Expected values are
+  cross-checked against the reference at engine import time.
+- **Startup sequence** (`startup_sequence_ms`): wall durations of the first up
+  to 5 process launches after build, including the cold launch, so warm-up is
+  visible.
+- **CPU time** (`cpu_time_ms`, `cpu_user_ms`, `cpu_system_ms`): process-tree
+  user+system CPU time sampled with `psutil` during execution (~5 ms polling).
+  It is a lower bound when the process exits between polls; utilization
+  (`cpu_utilization_percent`) is CPU time / wall time * 100 and may exceed
+  100% on multi-core/multi-thread runs. `peak_threads` and (where the platform
+  supports it) `peak_open_files` are also recorded per process run.
+- **Batch throughput**: each workload is evaluated through the stdin protocol
+  in a separate process, repeated sequentially `--repeats` times (default:
+  quick 1, dev 2, official 5). Every repeat's outputs are verified. Throughput
+  is `count / wall_seconds`, amortizing startup; per-workload aggregates carry
+  full statistics over repeat samples and per-repeat summaries (duration,
+  throughput, verified outputs, peak RSS, CPU time, exit code, status).
 - **Build time**: wall-clock time around the manifest `build` command, when
   present. `null`/not applicable for interpreted languages.
 - **Memory**: peak RSS sampled with `psutil` while the process runs. Polling
   cannot catch peaks between samples, so values are lower bounds; metrics are
   `unavailable` when they cannot be sampled reliably (see
-  `docs/LIMITATIONS.md`).
+  `docs/LIMITATIONS.md`). Workload peak memory is the max across repeats and
+  repeat-level stats are stored.
 - **Artifact and source metrics**: built artifact size (where applicable),
-  source file bytes and lines of code.
+  source file bytes, per-file LOC/comments/blanks/total lines and SHA-256, plus
+  aggregate totals.
 - **Accuracy/coverage**: pass rate over verified cases and supported category
-  coverage from correctness data.
+  coverage from correctness data. Each workload verification also records
+  numeric/error case counts, max/mean absolute and relative error, and RMSE
+  against the reference; language summaries report the max across workloads.
+  Shared-test results from `correctness.json` are included as a summary.
+- **Runtime/toolchain versions**: best-effort version probes (`--version`,
+  `-version`, `version`; special cases for `py`, `dotnet`, `java`,
+  `pwsh`/`powershell`) with a 5 s timeout in the sanitized run environment,
+  recorded per executable with command, status and failure reason.
+- **Measurement context**: each language records mode, sample/repeat counts,
+  timeout, output cap, env policy, working directory, concurrency, clock and
+  sampling notes.
 
-In-process parsing and computation latency cannot be isolated for CLI
-implementations and is reported as `unavailable`.
+In-process parsing and computation latency, startup-only latency and IPC
+overhead cannot be isolated for CLI implementations and are reported as
+explicit `unavailable` metrics with reasons.
 
 ## Timing and statistics
 
-- Wall-clock timing uses a monotonic high-resolution clock.
-- Each metric records raw samples and aggregates (count, min, median, mean,
-  p95/p99 as produced by the engine). Percentiles are computed from the raw
-  samples; with small dev sample counts percentiles are coarse and should be
-  read as indicative.
+- Wall-clock timing uses a monotonic high-resolution clock
+  (`time.perf_counter`); its resolution is recorded in hardware metadata.
+- Each metric records raw samples and a `stats` block with: `n`, `mean`,
+  `median`, `min`, `max`, `stdev`, `variance`, `sem`, `ci95_low`,
+  `ci95_high`, `p25`, `p50`, `p75`, `p90`, `p95`, `p99`, `iqr` and
+  `cv_percent`. Percentiles use linear interpolation between closest ranks.
+  For `n=1`, dispersion fields (stdev, variance, sem, CI95, CV%) are `null`.
+  The 95% confidence interval is `mean ± t(0.975, n-1) * sem` for
+  `2 <= n <= 31` and `mean ± 1.96 * sem` above that; small-sample intervals
+  are wide and should be read as indicative.
 - Warm-up runs are discarded before timed samples.
 - Timed execution includes process spawn and I/O; that is the point of
   end-to-end measurement, and it means interpreter startup dominates
   single-expression numbers for slow-starting runtimes.
+- Benchmarks run sequentially: one benchmark subprocess at a time (batch
+  repeats are never concurrent).
 
 ## Execution environment and hygiene
 
@@ -79,14 +122,23 @@ implementations and is reported as `unavailable`.
   temporary directory where the engine requires isolation); no network access
   is intended by policy, but OS-level network isolation is not enforced on
   Windows by default (see `docs/SECURITY.md`).
-- Results record environment metadata (OS, architecture, Python version,
-  toolchain versions where available, timestamp, workload version, mode,
-  sample counts). Hardware identification is limited to what the machine
-  reports; shared runners may hide or vary hardware.
+- Results record environment metadata (OS/build, CPU model and frequency,
+  logical/physical cores, RAM/swap/disk, locale/timezone, Python/psutil
+  versions, perf_counter resolution, timestamp, workload version, workload
+  file SHA-256 checksums and manifest SHA-256, mode, sample/repeat counts,
+  git branch/commit read from `.git` without invoking git, and runtime
+  version probes). Hardware identification is limited to what the machine
+  reports; shared runners may hide or vary hardware. Measurement uncertainty
+  notes are recorded alongside the results.
 - Timeouts produce status `timed_out` with no fabricated timing value.
 - Failed runs produce `failed`; missing implementations produce
   `not_implemented`; inapplicable metrics produce `unsupported` or
-  `unavailable`.
+  `unavailable`. Per-language `metric_status_summary` counts each status.
+- Result schema is backward compatible: engine 1.1.0 adds fields/metrics and
+  appends CSV columns to schema 1.0.0 without removing existing keys or CLI
+  flags (`--lang`, `--all`, `--mode`, `--quick`, `--workloads`, `--samples`,
+  `--output`, `--latest/--no-latest`, `--no-report`, `--timeout`, plus new
+  `--repeats` and `--single-expressions core|all`).
 
 ## Statuses
 
@@ -97,12 +149,18 @@ drop non-passed statuses; reports show them explicitly.
 ## Modes and sample counts
 
 - **dev** (default for local work and CI smoke): small sample counts, intended
-  for correctness/regression feedback. Clearly labeled dev and excluded from
-  official rankings.
+  for correctness/regression feedback. Defaults: 5 warm samples per
+  single-expression workload, 2 sequential batch repeats per workload, core
+  single-expression set (simple, trig, nested). Clearly labeled dev and
+  excluded from official rankings.
 - **official**: larger, fixed sample counts on a dedicated, quiet machine with
-  documented environment metadata. Only official-mode runs on approved
+  documented environment metadata. Defaults: 7 samples, 5 repeats, all five
+  single-expression workloads. Only official-mode runs on approved
   environments may be called official records.
-- `--quick` reduces samples further for fast smoke checks.
+- `--quick` reduces samples/repeats further for fast smoke checks (3 samples,
+  1 repeat, core expressions).
+- `--samples`, `--repeats` and `--single-expressions core|all` override the
+  defaults explicitly.
 
 ## CI numbers
 

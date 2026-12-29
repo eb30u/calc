@@ -55,7 +55,8 @@ runs:
       shell: bash
       run: |
         sudo apt-get update
-        sudo apt-get install -y --no-install-recommends golang-go ruby lua5.4 php-cli groovy perl julia fp-compiler gfortran elixir erlang
+        sudo apt-get install -y --no-install-recommends golang-go ruby lua5.4 php-cli groovy perl julia fp-compiler gfortran elixir erlang nim swi-prolog r-base rakudo
+        npm install -g coffeescript || true
         go version
         ruby --version
         lua5.4 -v || lua -v || true

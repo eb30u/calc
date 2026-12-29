@@ -93,6 +93,16 @@ vector (135/135) plus deterministic randomized tests.
 | Clojure | `implementations/clojure/` | `calc.clj` |
 | Kotlin | `implementations/kotlin/` | `Calc.kt` |
 | Zig | `implementations/zig/` | `calc.zig` |
+| Odin | `implementations/odin/` | `calc.odin` |
+| CoffeeScript | `implementations/coffeescript/` | `calc.coffee` |
+| Erlang | `implementations/erlang/` | `calc.escript` |
+| VBScript | `implementations/vbscript/` | `calc.vbs` |
+| Nim | `implementations/nim/` | `calc.nim` |
+| V | `implementations/v/` | `calc.v` |
+| Prolog | `implementations/prolog/` | `calc.pl` |
+| R | `implementations/r/` | `calc.R` |
+| Raku | `implementations/raku/` | `calc.raku` |
+| D | `implementations/d/` | `calc.d` |
 
 Progress toward 1,500 languages is tracked in
 [`registry/progress.json`](registry/progress.json) (discovered, implemented,

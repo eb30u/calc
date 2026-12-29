@@ -17,6 +17,14 @@ writes:
 Only verified results (overall status ``passed`` and metric status ``passed``)
 enter rankings. Dev-mode runs are clearly labeled as indicative/development
 and never presented as official records.
+
+Engine 1.1.0 reports surface full statistics (n, mean, median, min, max,
+stdev, variance, sem, CI95, percentiles, IQR, CV%), CPU time, startup launch
+sequence, per-expression single-expression latency, batch repeats with
+per-repeat verification and accuracy error statistics, runtime version probes,
+measurement context, hardware/environment detail, and explicit unavailable
+metrics with reasons. Older result files remain readable (missing fields show
+as ``—``).
 """
 from __future__ import annotations
 
@@ -34,6 +42,8 @@ DEFAULT_OUT_DIR = ROOT / "benchmarks"
 
 METRIC_ORDER = [
     "build_time_ms", "cold_startup_ms", "warm_e2e_ms",
+    "cpu_time_ms", "cpu_user_ms", "cpu_system_ms",
+    "startup_only_ms", "ipc_overhead_ms",
     "in_process_computation_ms", "parsing_ms",
     "batch_throughput_expr_per_sec", "peak_memory_mb",
     "artifact_size_bytes", "source_size_bytes", "loc",
@@ -43,6 +53,11 @@ METRIC_LABELS = {
     "build_time_ms": "Build time (ms)",
     "cold_startup_ms": "Cold startup (ms)",
     "warm_e2e_ms": "Warm e2e single (ms)",
+    "cpu_time_ms": "CPU time, total (ms)",
+    "cpu_user_ms": "CPU time, user (ms)",
+    "cpu_system_ms": "CPU time, system (ms)",
+    "startup_only_ms": "Startup only (ms)",
+    "ipc_overhead_ms": "IPC overhead (ms)",
     "in_process_computation_ms": "In-process computation (ms)",
     "parsing_ms": "Parsing (ms)",
     "batch_throughput_expr_per_sec": "Batch throughput (expr/s)",
@@ -58,6 +73,11 @@ METRIC_UNITS = {
     "build_time_ms": "ms",
     "cold_startup_ms": "ms",
     "warm_e2e_ms": "ms",
+    "cpu_time_ms": "ms",
+    "cpu_user_ms": "ms",
+    "cpu_system_ms": "ms",
+    "startup_only_ms": "ms",
+    "ipc_overhead_ms": "ms",
     "in_process_computation_ms": "ms",
     "parsing_ms": "ms",
     "batch_throughput_expr_per_sec": "expr/s",
@@ -352,6 +372,9 @@ def summary_rows(result: dict, corr_idx: dict[str, dict]) -> list[dict]:
         thr = metric_passed(lang, "batch_throughput_expr_per_sec")
         mem = metric_passed(lang, "peak_memory_mb")
         loc = metric_passed(lang, "loc")
+        cpu = metric_passed(lang, "cpu_time_ms")
+        warm_stats = (warm.get("stats") or {}) if warm else {}
+        ctx = lang.get("measurement_context") or {}
         rate, _ = tests_rate_for(slug, lang, corr_idx)
         cov, _ = coverage_for(slug, lang, corr_idx)
         rows.append({
@@ -360,12 +383,28 @@ def summary_rows(result: dict, corr_idx: dict[str, dict]) -> list[dict]:
             "status": lang.get("status", "unavailable"),
             "error": lang.get("error"),
             "cold": cold.get("value") if cold else None,
-            "warm_p50": (warm.get("stats") or {}).get("p50") if warm else None,
-            "warm_p95": (warm.get("stats") or {}).get("p95") if warm else None,
-            "warm_p99": (warm.get("stats") or {}).get("p99") if warm else None,
-            "warm_n": (warm.get("stats") or {}).get("n") if warm else None,
+            "warm_p50": warm_stats.get("p50"),
+            "warm_p25": warm_stats.get("p25"),
+            "warm_p75": warm_stats.get("p75"),
+            "warm_p95": warm_stats.get("p95"),
+            "warm_p99": warm_stats.get("p99"),
+            "warm_n": warm_stats.get("n"),
+            "warm_mean": warm_stats.get("mean"),
+            "warm_stdev": warm_stats.get("stdev"),
+            "warm_ci95_low": warm_stats.get("ci95_low"),
+            "warm_ci95_high": warm_stats.get("ci95_high"),
+            "warm_min": warm_stats.get("min"),
+            "warm_max": warm_stats.get("max"),
+            "warm_iqr": warm_stats.get("iqr"),
+            "warm_cv_percent": warm_stats.get("cv_percent"),
+            "cpu_time": cpu.get("value") if cpu else None,
+            "repeats": ctx.get("repeats_requested"),
+            "samples_requested": ctx.get("samples_requested"),
             "throughput": thr.get("value") if thr else None,
             "throughput_workload": thr.get("workload") if thr else None,
+            "throughput_ci95_low": ((thr.get("stats") or {}).get("ci95_low") if thr else None),
+            "throughput_ci95_high": ((thr.get("stats") or {}).get("ci95_high") if thr else None),
+            "throughput_repeats": (thr.get("repeats_completed") if thr else None),
             "memory": mem.get("value") if mem else None,
             "memory_workload": mem.get("workload") if mem else None,
             "loc": loc.get("value") if loc else None,
@@ -381,14 +420,38 @@ def hardware_rows(result: dict) -> list[list]:
     return [
         ["Platform", hw.get("platform")],
         ["OS version", hw.get("os_version")],
+        ["OS build", hw.get("os_build")],
         ["Machine", hw.get("machine")],
+        ["Architecture", hw.get("architecture")],
+        ["CPU model", hw.get("cpu_model")],
         ["Processor", hw.get("processor")],
         ["CPU count (logical)", hw.get("cpu_count")],
         ["CPU count (physical)", hw.get("cpu_count_physical")],
-        ["CPU max frequency (MHz)", hw.get("cpu_freq_max_mhz")],
+        ["CPU frequency current (MHz)", hw.get("cpu_freq_current_mhz")],
+        ["CPU frequency min (MHz)", hw.get("cpu_freq_min_mhz")],
+        ["CPU frequency max (MHz)", hw.get("cpu_freq_max_mhz")],
         ["Total RAM (GB)", hw.get("total_ram_gb")],
-        ["Python", env.get("python_version")],
-        ["psutil", env.get("psutil_version")],
+        ["Available RAM (GB)", hw.get("available_ram_gb")],
+        ["Swap total / used (GB)",
+         f"{hw.get('swap_total_gb')} / {hw.get('swap_used_gb')}"
+         if hw.get("swap_total_gb") is not None else None],
+        ["Disk free / total (GB)",
+         f"{hw.get('disk_free_gb')} / {hw.get('disk_total_gb')} ({hw.get('disk_path')})"
+         if hw.get("disk_total_gb") is not None else None],
+        ["Locale", hw.get("locale") or env.get("locale")],
+        ["Timezone", hw.get("timezone") or env.get("timezone")],
+        ["perf_counter resolution (ns)",
+         hw.get("perf_counter_resolution_ns") or env.get("perf_counter_resolution_ns")],
+        ["Benchmark concurrency",
+         hw.get("benchmark_concurrency") or env.get("benchmark_concurrency")],
+        ["Python", env.get("python_version") or hw.get("python_version")],
+        ["Python implementation",
+         env.get("python_implementation") or hw.get("python_implementation")],
+        ["Python compiler",
+         env.get("python_compiler") or hw.get("python_compiler")],
+        ["psutil", env.get("psutil_version") or hw.get("psutil_version")],
+        ["Measurement uncertainty notes",
+         hw.get("measurement_uncertainty_notes") or env.get("measurement_uncertainty_notes")],
     ]
 
 
@@ -423,8 +486,11 @@ def build_latency_report(result: dict, out_dir: Path, results_path: Path,
             i,
             f"[{r['language']}](languages/{r['slug']}.md)",
             fmt_ms(r["warm_p50"]),
+            fmt_ms(r["warm_ci95_low"]),
+            fmt_ms(r["warm_ci95_high"]),
             fmt_ms(r["warm_p95"]),
             fmt_ms(r["warm_p99"]),
+            fmt_ms(r["warm_iqr"]),
             fmt_ms(cold.get("value")) if cold else "—",
             fmt_int(r["warm_n"]),
         ])
@@ -437,6 +503,8 @@ def build_latency_report(result: dict, out_dir: Path, results_path: Path,
             f"[{r['language']}](languages/{r['slug']}.md)",
             fmt_ms(r["cold"]),
             fmt_ms(r["warm_p50"]),
+            fmt_ms(r["warm_ci95_low"]),
+            fmt_ms(r["warm_ci95_high"]),
         ])
     excluded = [r for r in rows if r["status"] != "passed" or r["warm_p50"] is None]
     excluded_rows = []
@@ -464,18 +532,25 @@ def build_latency_report(result: dict, out_dir: Path, results_path: Path,
         "build step (one sample). Includes runtime startup; OS caches are not forcibly flushed.",
         "- **Warm e2e single (ms):** subsequent separate process launches + evaluation of "
         "`2 + 3 * 4`. Headline aggregate is p50; p95/p99 come from the raw samples (linear "
-        "interpolation).",
+        "interpolation). CI95 is mean ± t(0.975, n-1)·SEM for small samples (1.96 normal "
+        "approximation above n=31; undefined for n=1), so small dev intervals are wide "
+        "and indicative only.",
         "- Neither metric is pure computation: both include process spawn, runtime startup, and I/O.",
+        "- Per-expression single-expression latency (simple/trig/nested plus optional "
+        "precision/error) is shown in each language report; startup warm-up is shown as "
+        "`startup_sequence_ms` there.",
         "- Only languages with overall status `passed` and a `passed` metric are ranked. "
         + mode_rank_note(result),
         "",
         "## Warm single-expression end-to-end latency (p50, lower is better)",
         "",
-        md_table(["Rank", "Language", "Warm p50 (ms)", "p95 (ms)", "p99 (ms)",
-                  "Cold startup (ms)", "Samples (warm)"], ranked_rows),
+        md_table(["Rank", "Language", "Warm p50 (ms)", "CI95 low (ms)", "CI95 high (ms)",
+                  "p95 (ms)", "p99 (ms)", "IQR (ms)", "Cold startup (ms)",
+                  "Samples (warm)"], ranked_rows),
         "## Cold startup latency (ms, lower is better)",
         "",
-        md_table(["Rank", "Language", "Cold startup (ms)", "Warm p50 (ms)"], cold_rows),
+        md_table(["Rank", "Language", "Cold startup (ms)", "Warm p50 (ms)",
+                  "Warm CI95 low (ms)", "Warm CI95 high (ms)"], cold_rows),
         "## Excluded from latency ranking",
         "",
         md_table(["Language", "Status", "Reason"], excluded_rows),
@@ -483,7 +558,10 @@ def build_latency_report(result: dict, out_dir: Path, results_path: Path,
         "",
         "- Single-shot timings are dominated by interpreter/runtime startup for several "
         "languages; batch throughput is the metric that amortizes startup.",
-        "- Dev-mode sample counts are small; percentiles are coarse and indicative only.",
+        "- Dev-mode sample counts are small; percentiles and confidence intervals are coarse "
+        "and indicative only.",
+        "- CPU time is a lower bound sampled from the psutil process tree (~5 ms polling); "
+        "it is reported per language in the detailed reports.",
         "",
     ]
     return "\n".join(lines)
@@ -508,10 +586,14 @@ def build_throughput_report(result: dict, out_dir: Path, results_path: Path,
             i,
             f"[{r['language']}](languages/{r['slug']}.md)",
             fmt_throughput(r["throughput"]),
+            fmt_throughput(r["throughput_ci95_low"]),
+            fmt_throughput(r["throughput_ci95_high"]),
             wid or "—",
             fmt_int(wl.get("count") if isinstance(wl, dict) else None),
             fmt_ms(bt_val),
             verified,
+            f"{wl.get('repeats_completed', '—')}/{wl.get('repeats_requested', '—')}"
+            if isinstance(wl, dict) else "—",
         ])
 
     # Per-workload throughput table for every passed workload.
@@ -521,11 +603,17 @@ def build_throughput_report(result: dict, out_dir: Path, results_path: Path,
         for wid, wl in (lang.get("workloads") or {}).items():
             tm = wl.get("throughput_expr_per_sec") or {}
             corr = wl.get("correctness") or {}
+            cpu_m = wl.get("cpu_time_ms") or {}
             workload_rows.append([
                 f"[{language}](languages/{slug}.md)", wid, wl.get("status"),
                 fmt_throughput(tm.get("value")) if tm.get("status") == "passed" else "—",
+                fmt_throughput((tm.get("stats") or {}).get("ci95_low")) if tm.get("status") == "passed" else "—",
+                fmt_throughput((tm.get("stats") or {}).get("ci95_high")) if tm.get("status") == "passed" else "—",
                 fmt_int(wl.get("count")),
                 f"{corr.get('verified_outputs', '—')}/{corr.get('total', '—')}",
+                f"{wl.get('repeats_completed', '—')}/{wl.get('repeats_requested', '—')}",
+                fmt_ms(cpu_m.get("value")) if cpu_m.get("status") == "passed" else "—",
+                corr.get("max_rel_error") if corr.get("max_rel_error") is not None else "—",
                 tm.get("reason") if tm.get("status") != "passed" else "",
             ])
     workload_rows.sort(key=lambda row: (str(row[1]), str(row[0]).casefold()))
@@ -554,7 +642,12 @@ def build_throughput_report(result: dict, out_dir: Path, results_path: Path,
         "",
         "- **Batch throughput (expr/s):** one process evaluates a whole workload through the "
         "stdin protocol; throughput is `count / wall_seconds` and includes process startup "
-        "and I/O (amortized over the batch).",
+        "and I/O (amortized over the batch). Each workload is repeated sequentially "
+        "(`--repeats`; default quick 1 / dev 2 / official 5) and **every repeat is "
+        "verified**. Headline value is the p50 across completed repeats; CI95 is shown "
+        "where repeat count > 1 (t-distribution, small-sample caveat).",
+        "- CPU time is the psutil process-tree user+system time sampled every ~5 ms "
+        "(lower bound) and may exceed 100% utilization on multi-core runs.",
         "- The representative workload is `mixed_1000` when present, otherwise the largest "
         "verified workload.",
         "- Only languages with overall status `passed` and verified batch output are ranked; "
@@ -562,12 +655,14 @@ def build_throughput_report(result: dict, out_dir: Path, results_path: Path,
         "",
         "## Representative batch throughput (expr/s, higher is better)",
         "",
-        md_table(["Rank", "Language", "Throughput (expr/s)", "Workload", "Expressions",
-                  "Batch time (ms)", "Verified"], ranked),
+        md_table(["Rank", "Language", "Throughput (expr/s)", "CI95 low", "CI95 high",
+                  "Workload", "Expressions", "Batch time (ms)", "Verified", "Repeats"],
+                 ranked),
         "## Per-workload throughput",
         "",
-        md_table(["Language", "Workload", "Status", "Throughput (expr/s)", "Expressions",
-                  "Verified", "Failure reason"], workload_rows),
+        md_table(["Language", "Workload", "Status", "Throughput (expr/s)", "CI95 low",
+                  "CI95 high", "Expressions", "Verified", "Repeats", "CPU (ms)",
+                  "Max rel error", "Failure reason"], workload_rows),
         "## Excluded from throughput ranking",
         "",
         md_table(["Language", "Status", "Reason"], excluded_rows),
@@ -577,6 +672,9 @@ def build_throughput_report(result: dict, out_dir: Path, results_path: Path,
         "languages and treat the representative workload as a summary only.",
         "- Batch throughput still includes one process startup per workload, so startup-heavy "
         "runtimes are penalized more on small workloads than on large ones.",
+        "- Repeats are sequential (never concurrent). Raw repeat summaries (duration, "
+        "throughput, verified outputs, peak RSS, CPU time, exit code, status) are stored "
+        "per workload in the JSON and per-language reports.",
         "",
     ]
     return "\n".join(lines)
@@ -607,11 +705,16 @@ def build_memory_report(result: dict, out_dir: Path, results_path: Path,
         language = lang.get("language", slug)
         for wid, wl in (lang.get("workloads") or {}).items():
             mem = wl.get("memory") or {}
+            mem_stats = mem.get("stats") if isinstance(mem.get("stats"), dict) else {}
             by_workload_rows.append([
                 f"[{language}](languages/{slug}.md)", wid, wl.get("status"),
                 fmt_mb(mem.get("peak_memory_mb")),
+                fmt_mb(mem_stats.get("min")),
+                fmt_mb(mem_stats.get("max")),
+                fmt_mb(mem_stats.get("mean")),
+                mem.get("repeats", "—"),
                 fmt_int(mem.get("polls")),
-                mem.get("reason") if mem.get("status") != "passed" else "psutil process-tree RSS (~5 ms polling)",
+                mem.get("reason") if mem.get("status") != "passed" else "psutil process-tree RSS (~5 ms polling); peak is max across repeats",
             ])
     by_workload_rows.sort(key=lambda row: (str(row[1]), str(row[0]).casefold()))
 
@@ -653,7 +756,9 @@ def build_memory_report(result: dict, out_dir: Path, results_path: Path,
         "## How to read",
         "",
         "- **Peak memory (MB):** peak resident set size of the process tree (including child "
-        "processes), sampled with `psutil` every ~5 ms during each batch workload run.",
+        "processes), sampled with `psutil` every ~5 ms during each batch workload run. "
+        "Each workload is repeated sequentially; `peak_memory_mb` is the maximum across "
+        "repeats and the per-workload stats describe repeat-level peaks.",
         "- Values are **lower bounds**: short-lived peaks between polls can be missed, and "
         "very short single-shot processes are too fast to sample reliably. The reported "
         "representative value is the peak of the representative batch workload "
@@ -668,7 +773,8 @@ def build_memory_report(result: dict, out_dir: Path, results_path: Path,
                  ranked),
         "## Memory by workload",
         "",
-        md_table(["Language", "Workload", "Status", "Peak RAM (MB)", "Polls", "Notes"],
+        md_table(["Language", "Workload", "Status", "Peak RAM (MB)", "Repeat min (MB)",
+                  "Repeat max (MB)", "Repeat mean (MB)", "Repeats", "Polls", "Notes"],
                  by_workload_rows),
         "## Source and artifact size",
         "",
@@ -712,6 +818,8 @@ def build_accuracy_report(result: dict, corr_data, corr_err: str | None, out_dir
             f"{cold.get('verified', '—')}/{cold.get('total', '—')}",
             f"{warm.get('verified', '—')}/{warm.get('total', '—')}",
             fmt_rate(tests_rate),
+            (corr.get("accuracy_errors") or {}).get("max_abs_error", "—"),
+            (corr.get("accuracy_errors") or {}).get("max_rel_error", "—"),
             (lang.get("error") or corr.get("reason") or ""),
         ]
         if status == "passed" and corr.get("status") == "passed":
@@ -720,6 +828,23 @@ def build_accuracy_report(result: dict, corr_data, corr_err: str | None, out_dir
             other_rows.append(row)
     verified_rows.sort(key=lambda item: (-item[0], item[1]))
     ranked = [[i] + item[2] for i, item in enumerate(verified_rows, 1)]
+
+    error_rows = []
+    for slug, lang in (result.get("languages") or {}).items():
+        language = lang.get("language", slug)
+        for wid, wl in (lang.get("workloads") or {}).items():
+            corr = wl.get("correctness") or {}
+            error_rows.append([
+                f"[{language}](languages/{slug}.md)", wid, corr.get("status"),
+                corr.get("verified_outputs"), corr.get("total"),
+                corr.get("numeric_cases"), corr.get("error_cases"),
+                corr.get("numeric_compared"),
+                corr.get("max_abs_error"), corr.get("max_rel_error"),
+                corr.get("mean_abs_error"), corr.get("mean_rel_error"),
+                corr.get("rmse"),
+                f"{wl.get('repeats_completed', '—')}/{wl.get('repeats_requested', '—')}",
+            ])
+    error_rows.sort(key=lambda row: (str(row[0]).casefold(), str(row[1])))
 
     shared_rows = []
     for slug, entry in sorted(corr_idx.items(), key=lambda kv: str(kv[1].get("language", kv[0])).casefold()):
@@ -748,7 +873,14 @@ def build_accuracy_report(result: dict, corr_data, corr_err: str | None, out_dir
         "- **Benchmark verification:** every benchmark workload output is compared to the "
         "high-precision reference with tolerance `1e-9` "
         "(`abs(actual - expected) <= 1e-9 * max(1, abs(expected))`); error cases must print "
-        "exactly `Error: <kind>`. Stdin mode must exit 0 and print one line per expression.",
+        "exactly `Error: <kind>`. Stdin mode must exit 0 and print one line per expression. "
+        "Every sequential repeat is verified; per-workload details come from the best repeat "
+        "and aggregate counts sum all repeats.",
+        "- **Numeric error statistics:** for each finite parsed numeric output, "
+        "`abs_error = |actual - expected|`, `rel_error = abs_error / |expected|` when "
+        "`|expected| >= 1e-12` (otherwise `abs_error`, a near-zero guard), and "
+        "`rmse = sqrt(mean(abs_error^2))`. The language summary shows the maximum "
+        "across workloads.",
         "- A language with wrong benchmark outputs gets overall status `failed` and is "
         "excluded from latency/throughput rankings.",
         "- **Shared tests pass rate** comes from `benchmarks/results/correctness.json` "
@@ -757,11 +889,18 @@ def build_accuracy_report(result: dict, corr_data, corr_err: str | None, out_dir
         "## Verified benchmark accuracy ranking",
         "",
         md_table(["Rank", "Language", "Status", "Workload outputs verified", "Pass rate",
-                  "Cold single", "Warm single", "Shared tests pass rate", "Error"], ranked),
+                  "Cold single", "Warm single", "Shared tests pass rate", "Max abs error",
+                  "Max rel error", "Error"], ranked),
         "## Languages not ranked (failed or unverified)",
         "",
         md_table(["Language", "Status", "Workload outputs verified", "Pass rate",
-                  "Cold single", "Warm single", "Shared tests pass rate", "Reason"], other_rows),
+                  "Cold single", "Warm single", "Shared tests pass rate", "Max abs error",
+                  "Max rel error", "Reason"], other_rows),
+        "## Workload numeric error statistics",
+        "",
+        md_table(["Language", "Workload", "Status", "Verified", "Total", "Numeric cases",
+                  "Error cases", "Numeric compared", "Max abs error", "Max rel error",
+                  "Mean abs error", "Mean rel error", "RMSE", "Repeats"], error_rows),
         "## Shared correctness tests",
         "",
     ]
@@ -1027,7 +1166,9 @@ def build_language_report(slug: str, lang: dict, result: dict, out_dir: Path,
         f"- **Manifest status:** `{runtime.get('manifest_status') or '—'}` · manifest schema "
         f"`{runtime.get('manifest_schema_version') or '—'}`",
         f"- **Run command:** `{runtime.get('run_command') or lang.get('run_command') or '—'}`",
+        f"- **Run flags:** {esc(json.dumps(runtime.get('run_flags'), ensure_ascii=False)) if runtime.get('run_flags') is not None else '—'}",
         f"- **Build command:** `{runtime.get('build_command') or lang.get('build_command') or '—'}`",
+        f"- **Build flags:** {esc(json.dumps(runtime.get('build_flags'), ensure_ascii=False)) if runtime.get('build_flags') is not None else '—'}",
         f"- **Toolchain:** {', '.join(str(x) for x in (runtime.get('toolchain') or [])) or '—'}",
     ]
     compiler = runtime.get("compiler")
@@ -1040,6 +1181,118 @@ def build_language_report(slug: str, lang: dict, result: dict, out_dir: Path,
         lines.append(f"- **Dependencies:** {', '.join(str(d) for d in deps) if deps else 'none (stdlib only)'}")
     lines.append(f"- **Manifest notes:** {esc(lang.get('notes') or runtime.get('manifest_notes') or '—')}")
     lines.append("")
+
+    # Runtime / compiler versions.
+    rv = runtime.get("runtime_versions") or {}
+    rvd = runtime.get("runtime_version_details") or {}
+    if rv or rvd:
+        exe_names = sorted(set(rv) | set(rvd))
+        version_rows = []
+        for exe in exe_names:
+            detail = rvd.get(exe) if isinstance(rvd.get(exe), dict) else {}
+            version = detail.get("version") if detail else rv.get(exe)
+            vstatus = detail.get("status") or ("passed" if version else "unavailable")
+            cmd = detail.get("command_display") or "—"
+            reason = detail.get("reason") or ""
+            version_rows.append([exe, version or "—", vstatus, cmd, reason])
+        probe = runtime.get("runtime_version_probe") or {}
+        lines += [
+            "### Runtime / compiler versions",
+            "",
+            f"- Probe timeout: {esc(probe.get('timeout_seconds', '—'))} s · env: "
+            f"{esc(probe.get('env', '—'))}",
+            "",
+            md_table(["Executable", "Version", "Status", "Command", "Reason"], version_rows),
+        ]
+    else:
+        lines += [
+            "### Runtime / compiler versions",
+            "",
+            "_Runtime version probing was not recorded in this result file (engine < 1.1.0)._",
+            "",
+        ]
+
+    # Measurement context.
+    ctx = lang.get("measurement_context") or {}
+    if ctx:
+        ctx_rows = [
+            ["Mode", ctx.get("mode")],
+            ["Quick mode", ctx.get("quick")],
+            ["Samples requested (per expression)", ctx.get("samples_requested")],
+            ["Single-expression mode", ctx.get("single_expressions_mode")],
+            ["Single expressions", ", ".join(ctx.get("single_expressions") or [])],
+            ["Batch repeats requested", ctx.get("repeats_requested")],
+            ["Per-process timeout (s)", ctx.get("timeout_seconds")],
+            ["Build timeout (s)", ctx.get("build_timeout_seconds")],
+            ["Output cap (bytes)", ctx.get("max_output_bytes")],
+            ["Verification tolerance", ctx.get("tolerance")],
+            ["Env policy", ctx.get("env_policy")],
+            ["Working directory", ctx.get("working_dir")],
+            ["Concurrency", ctx.get("benchmark_concurrency")],
+            ["Clock", ctx.get("clock")],
+            ["Memory sampling", ctx.get("memory_sampling")],
+            ["CPU sampling", ctx.get("cpu_sampling")],
+            ["Statistics", json.dumps(ctx.get("statistics"), ensure_ascii=False)
+             if isinstance(ctx.get("statistics"), dict) else ctx.get("statistics")],
+            ["Workloads", ", ".join(ctx.get("workloads") or [])],
+        ]
+        lines += [
+            "## Measurement context",
+            "",
+            md_table(["Field", "Value"], ctx_rows),
+        ]
+    else:
+        lines += [
+            "## Measurement context",
+            "",
+            "_Measurement context was not recorded in this result file (engine < 1.1.0)._",
+            "",
+        ]
+
+    # Environment summary for this language report.
+    hw = result.get("hardware") or {}
+    env = result.get("environment") or {}
+    env_rows = [
+        ["Run timestamp (UTC)", result.get("timestamp_utc")],
+        ["Mode", result.get("mode")],
+        ["Engine / schema / workloads",
+         f"{result.get('engine_version', '—')} / {result.get('schema_version', '—')} / "
+         f"{result.get('workload_version', '—')}"],
+        ["Git commit", result.get("git_commit") or env.get("git_commit") or "unavailable"],
+        ["Git branch", result.get("git_branch") or env.get("git_branch") or "unavailable"],
+        ["Platform", hw.get("platform")],
+        ["OS build", hw.get("os_build") or env.get("os_build")],
+        ["CPU model", hw.get("cpu_model")],
+        ["CPU logical / physical",
+         f"{hw.get('cpu_count', '—')} / {hw.get('cpu_count_physical', '—')}"],
+        ["CPU freq current / max (MHz)",
+         f"{hw.get('cpu_freq_current_mhz', '—')} / {hw.get('cpu_freq_max_mhz', '—')}"],
+        ["Total / available RAM (GB)",
+         f"{hw.get('total_ram_gb', '—')} / {hw.get('available_ram_gb', '—')}"],
+        ["Swap total / used (GB)",
+         f"{hw.get('swap_total_gb', '—')} / {hw.get('swap_used_gb', '—')}"],
+        ["Disk free / total (GB)",
+         f"{hw.get('disk_free_gb', '—')} / {hw.get('disk_total_gb', '—')} "
+         f"({hw.get('disk_path', '—')})"],
+        ["Locale / timezone",
+         f"{hw.get('locale') or env.get('locale') or '—'} / "
+         f"{hw.get('timezone') or env.get('timezone') or '—'}"],
+        ["perf_counter resolution (ns)",
+         hw.get("perf_counter_resolution_ns") or env.get("perf_counter_resolution_ns")],
+        ["Python / psutil",
+         f"{env.get('python_version') or hw.get('python_version') or '—'} / "
+         f"{env.get('psutil_version') or hw.get('psutil_version') or '—'}"],
+        ["Python compiler", env.get("python_compiler") or hw.get("python_compiler")],
+        ["Benchmark concurrency",
+         hw.get("benchmark_concurrency") or env.get("benchmark_concurrency")],
+        ["Measurement uncertainty notes",
+         hw.get("measurement_uncertainty_notes") or env.get("measurement_uncertainty_notes")],
+    ]
+    lines += [
+        "## Environment",
+        "",
+        md_table(["Field", "Value"], env_rows),
+    ]
 
     # Metrics table.
     metric_rows = []
@@ -1056,23 +1309,27 @@ def build_language_report(slug: str, lang: dict, result: dict, out_dir: Path,
             extra_bits.append(f"artifact: {m['artifact']}")
         if m.get("source"):
             extra_bits.append(f"source: {m['source']}")
+        if m.get("repeats_completed") is not None:
+            extra_bits.append(f"repeats: {m.get('repeats_completed')}/"
+                              f"{m.get('repeats_requested', '—')}")
         if extra_bits:
             note = (note + "; " if note else "") + "; ".join(extra_bits)
         metric_rows.append([
             METRIC_LABELS.get(name, name), m.get("status", "unavailable"),
             fmt_metric_value(m), m.get("unit", METRIC_UNITS.get(name, "—")),
-            stats.get("p50"), stats.get("p95"), stats.get("p99"),
-            stats.get("n"), note,
+            stats.get("p50"), stats.get("ci95_low"), stats.get("ci95_high"),
+            stats.get("p95"), stats.get("p99"), stats.get("n"), note,
         ])
     lines += [
         "## Metrics",
         "",
-        md_table(["Metric", "Status", "Value", "Unit", "p50", "p95", "p99", "n",
-                  "Notes / reason"], metric_rows),
+        md_table(["Metric", "Status", "Value", "Unit", "p50", "CI95 low", "CI95 high",
+                  "p95", "p99", "n", "Notes / reason"], metric_rows),
         "## Raw samples and aggregates",
         "",
     ]
     raw_rows = []
+    dist_rows = []
     for name in METRIC_ORDER:
         m = get_metric(lang, name)
         if not m:
@@ -1089,13 +1346,114 @@ def build_language_report(slug: str, lang: dict, result: dict, out_dir: Path,
         raw_rows.append([
             name, m.get("status"), stats.get("n", "—"), stats.get("mean", "—"),
             stats.get("median", "—"), stats.get("min", "—"), stats.get("max", "—"),
-            stats.get("stdev", "—"), stats.get("p50", "—"), stats.get("p95", "—"),
+            stats.get("stdev", "—"), stats.get("variance", "—"),
+            stats.get("p50", "—"), stats.get("p95", "—"),
             stats.get("p99", "—"), samples_text,
+        ])
+        dist_rows.append([
+            name, stats.get("p25", "—"), stats.get("p50", "—"), stats.get("p75", "—"),
+            stats.get("p90", "—"), stats.get("p95", "—"), stats.get("p99", "—"),
+            stats.get("iqr", "—"), stats.get("cv_percent", "—"),
+            stats.get("sem", "—"), stats.get("ci95_low", "—"),
+            stats.get("ci95_high", "—"), stats.get("ci95_method", "—"),
         ])
     lines += [
         md_table(["Metric", "Status", "n", "mean", "median", "min", "max", "stdev",
-                  "p50", "p95", "p99", "Samples"], raw_rows),
+                  "variance", "p50", "p95", "p99", "Samples"], raw_rows),
+        "### Distribution and uncertainty",
+        "",
+        md_table(["Metric", "p25", "p50", "p75", "p90", "p95", "p99", "IQR",
+                  "CV%", "SEM", "CI95 low", "CI95 high", "CI95 method"], dist_rows),
     ]
+
+    # Explicit unavailable / non-passed metrics.
+    non_passed_rows = []
+    seen_metrics = set()
+    for name in METRIC_ORDER:
+        m = get_metric(lang, name)
+        if not m:
+            continue
+        seen_metrics.add(name)
+        if m.get("status") != "passed":
+            non_passed_rows.append([
+                METRIC_LABELS.get(name, name), name, m.get("status", "unavailable"),
+                m.get("reason") or m.get("notes") or "—",
+            ])
+    for name, m in (lang.get("metrics") or {}).items():
+        if name in seen_metrics or not isinstance(m, dict):
+            continue
+        if m.get("status") != "passed":
+            non_passed_rows.append([
+                METRIC_LABELS.get(name, name), name, m.get("status", "unavailable"),
+                m.get("reason") or m.get("notes") or "—",
+            ])
+    lines += [
+        "## Unavailable / non-passed metrics",
+        "",
+        md_table(["Metric", "Key", "Status", "Reason"], non_passed_rows),
+    ]
+
+    # Startup sequence.
+    seq = lang.get("startup_sequence_ms") or []
+    seq_details = lang.get("startup_sequence_details") or []
+    lines += [
+        "## Startup sequence (first launches after build)",
+        "",
+    ]
+    if seq:
+        lines.append(f"- Durations (ms): {', '.join(str(x) for x in seq)}")
+        lines.append("")
+        if seq_details:
+            srows = [[d.get("launch_index"), d.get("expression_id"), d.get("phase"),
+                      fmt_ms(d.get("duration_ms")), d.get("status"),
+                      d.get("returncode"), fmt_ms(d.get("cpu_total_ms"))]
+                     for d in seq_details]
+            lines.append(md_table(["#", "Expression", "Phase", "Duration (ms)", "Status",
+                                   "Exit", "CPU total (ms)"], srows))
+    else:
+        lines.append("_Startup sequence not recorded in this result file (engine < 1.1.0)._")
+        lines.append("")
+
+    # Per-expression single-expression latency.
+    single = lang.get("single_expression_workloads") or {}
+    lines += [
+        "## Single-expression latency (separate processes)",
+        "",
+    ]
+    if single:
+        srows = []
+        for sid, obj in single.items():
+            stats = obj.get("stats") if isinstance(obj.get("stats"), dict) else {}
+            cpu = ((obj.get("cpu_time_ms") or {}).get("stats")
+                   if isinstance(obj.get("cpu_time_ms"), dict) else None) or {}
+            expected = obj.get("expected")
+            if obj.get("kind") == "error":
+                expected_text = f"Error: {obj.get('expected_error')} (exit 1, stderr)"
+            else:
+                expected_text = expected
+            errors = obj.get("errors") or []
+            reason = obj.get("reason") or (errors[0] if errors else "")
+            srows.append([
+                sid, obj.get("expr"), obj.get("kind"), obj.get("status"),
+                obj.get("n"), fmt_ms(stats.get("p50")),
+                fmt_ms(stats.get("ci95_low")), fmt_ms(stats.get("ci95_high")),
+                fmt_ms(stats.get("p95")), fmt_ms(stats.get("min")),
+                fmt_ms(stats.get("max")), fmt_ms(cpu.get("p50")),
+                f"{obj.get('verified', '—')}/{obj.get('total', '—')}",
+                expected_text, reason,
+            ])
+        lines += [
+            "Each expression is launched in separate processes; timings include process "
+            "spawn, runtime startup and I/O (not pure computation). The `simple` expression "
+            "reuses the warm samples; its cold launch is listed under `startup_sequence_ms` "
+            "and `cold_startup_ms`.",
+            "",
+            md_table(["ID", "Expression", "Kind", "Status", "n", "p50 (ms)", "CI95 low",
+                      "CI95 high", "p95 (ms)", "min (ms)", "max (ms)", "CPU p50 (ms)",
+                      "Verified", "Expected", "Reason / errors"], srows),
+        ]
+    else:
+        lines += ["_Single-expression workloads not recorded in this result file._", ""]
 
     # Workloads.
     wl_rows = []
@@ -1104,6 +1462,7 @@ def build_language_report(slug: str, lang: dict, result: dict, out_dir: Path,
         tm = wl.get("throughput_expr_per_sec") or {}
         bt = wl.get("batch_time_ms") or {}
         mem = wl.get("memory") or {}
+        cpu_m = wl.get("cpu_time_ms") or {}
         wl_rows.append([
             wid, wl.get("kind"), wl.get("count"), wl.get("status"),
             f"{corr.get('verified_outputs', '—')}/{corr.get('total', '—')}",
@@ -1111,13 +1470,18 @@ def build_language_report(slug: str, lang: dict, result: dict, out_dir: Path,
             fmt_ms(bt.get("value")) if bt.get("status") == "passed" else "—",
             fmt_throughput(tm.get("value")) if tm.get("status") == "passed" else "—",
             fmt_mb(mem.get("peak_memory_mb")),
+            f"{wl.get('repeats_completed', '—')}/{wl.get('repeats_requested', '—')}",
+            fmt_ms(cpu_m.get("value")) if cpu_m.get("status") == "passed" else "—",
+            corr.get("max_abs_error") if corr.get("max_abs_error") is not None else "—",
+            corr.get("max_rel_error") if corr.get("max_rel_error") is not None else "—",
             wl.get("error") or "",
         ])
     lines += [
         "## Workloads",
         "",
         md_table(["Workload", "Kind", "Count", "Status", "Verified", "Pass rate",
-                  "Batch time (ms)", "Throughput (expr/s)", "Peak RAM (MB)", "Error"], wl_rows),
+                  "Batch time (ms)", "Throughput (expr/s)", "Peak RAM (MB)", "Repeats",
+                  "CPU (ms)", "Max abs err", "Max rel err", "Error"], wl_rows),
     ]
     mismatch_sections = []
     for wid, wl in (lang.get("workloads") or {}).items():
@@ -1130,11 +1494,47 @@ def build_language_report(slug: str, lang: dict, result: dict, out_dir: Path,
             mrows = [[m.get("case_id"), m.get("expr"), m.get("expected"), m.get("actual"),
                       m.get("reason")] for m in mismatches]
             mismatch_sections.append(md_table(["Case", "Expression", "Expected", "Actual", "Reason"], mrows))
+        if any(k in corr for k in ("max_abs_error", "max_rel_error", "rmse")):
+            mismatch_sections.append(
+                f"- **{wid} accuracy errors:** numeric cases {corr.get('numeric_cases', '—')} "
+                f"(compared {corr.get('numeric_compared', '—')}), error cases "
+                f"{corr.get('error_cases', '—')} · max abs {corr.get('max_abs_error', '—')} · "
+                f"max rel {corr.get('max_rel_error', '—')} · mean abs "
+                f"{corr.get('mean_abs_error', '—')} · mean rel {corr.get('mean_rel_error', '—')} · "
+                f"RMSE {corr.get('rmse', '—')} · aggregate verified "
+                f"{corr.get('aggregate_verified_outputs', '—')}/{corr.get('aggregate_total', '—')}"
+            )
+        repeats = wl.get("repeats") or []
+        if repeats:
+            rrows = []
+            for rep in repeats:
+                rrows.append([
+                    rep.get("repeat"), rep.get("status"), fmt_ms(rep.get("duration_ms")),
+                    fmt_throughput(rep.get("throughput_expr_per_sec")),
+                    f"{rep.get('verified_outputs', '—')}/{rep.get('total', '—')}",
+                    fmt_rate(rep.get("pass_rate")),
+                    fmt_mb(rep.get("peak_rss_mb")), fmt_ms(rep.get("cpu_total_ms")),
+                    rep.get("cpu_utilization_percent"), rep.get("exit_code"),
+                    rep.get("correctness_status"),
+                    rep.get("max_abs_error"), rep.get("max_rel_error"),
+                    rep.get("error") or "",
+                ])
+            mismatch_sections.append("")
+            mismatch_sections.append(f"#### {wid} repeats ({wl.get('repeats_completed', '—')} "
+                                     f"completed of {wl.get('repeats_requested', '—')} requested)")
+            mismatch_sections.append("")
+            mismatch_sections.append(md_table(
+                ["Repeat", "Status", "Duration (ms)", "Throughput (expr/s)", "Verified",
+                 "Pass rate", "Peak RSS (MB)", "CPU total (ms)", "CPU util %", "Exit",
+                 "Correctness", "Max abs err", "Max rel err", "Error"], rrows))
         mem = wl.get("memory") or {}
         if mem:
+            mem_stats = mem.get("stats") if isinstance(mem.get("stats"), dict) else {}
             mismatch_sections.append(
                 f"- **{wid} memory:** {fmt_mb(mem.get('peak_memory_mb'))} MB · status "
-                f"`{mem.get('status')}` · polls {mem.get('polls', '—')} · "
+                f"`{mem.get('status')}` · polls {mem.get('polls', '—')} · repeats "
+                f"{mem.get('repeats', '—')} · repeat min/max/mean "
+                f"{mem_stats.get('min', '—')}/{mem_stats.get('max', '—')}/{mem_stats.get('mean', '—')} MB · "
                 f"{mem.get('method') or 'method unavailable'}"
                 + (f" · {mem.get('reason')}" if mem.get("reason") else "")
             )
@@ -1151,6 +1551,12 @@ def build_language_report(slug: str, lang: dict, result: dict, out_dir: Path,
         f"{corr.get('workload_total_outputs', '—')} "
         f"(pass rate {fmt_rate(corr.get('workload_pass_rate'))})",
     ]
+    if corr.get("aggregate_workload_total_outputs") is not None:
+        lines.append(
+            f"- Aggregate across repeats: {corr.get('aggregate_workload_verified_outputs', '—')}/"
+            f"{corr.get('aggregate_workload_total_outputs', '—')} "
+            f"(pass rate {fmt_rate(corr.get('aggregate_workload_pass_rate'))})"
+        )
     cold = corr.get("cold_single") or {}
     warm = corr.get("warm_single") or {}
     lines.append(f"- Cold single (`2 + 3 * 4`): status `{cold.get('status', '—')}`, verified "
@@ -1160,11 +1566,40 @@ def build_language_report(slug: str, lang: dict, result: dict, out_dir: Path,
                  f"{warm.get('verified', '—')}/{warm.get('total', '—')}")
     if warm.get("errors"):
         lines.append(f"- Warm single errors: {esc('; '.join(str(e) for e in warm['errors']))}")
+    single_corr = corr.get("single_expressions") or {}
+    if single_corr:
+        bits = [f"{sid}: {entry.get('status')} ({entry.get('verified')}/{entry.get('total')})"
+                for sid, entry in single_corr.items()]
+        lines.append("- Single-expression workloads: " + "; ".join(bits))
+    acc_errors = corr.get("accuracy_errors")
+    if isinstance(acc_errors, dict):
+        lines.append(
+            f"- Accuracy error summary (max across workloads): max abs "
+            f"{acc_errors.get('max_abs_error', '—')} · max rel "
+            f"{acc_errors.get('max_rel_error', '—')} · max RMSE "
+            f"{acc_errors.get('max_rmse', '—')} · numeric cases "
+            f"{acc_errors.get('numeric_cases', '—')} (compared "
+            f"{acc_errors.get('numeric_compared', '—')}) · error cases "
+            f"{acc_errors.get('error_cases', '—')}"
+        )
     if corr.get("reason"):
         lines.append(f"- Reason: {esc(corr.get('reason'))}")
     if corr.get("notes"):
         lines.append(f"- Notes: {esc(corr.get('notes'))}")
-    if cs:
+    shared = corr.get("shared_tests") if isinstance(corr.get("shared_tests"), dict) else None
+    if shared:
+        lines += [
+            "",
+            "### Shared test vectors (from correctness.json)",
+            "",
+            f"- Status: `{shared.get('status', '—')}` · passed {shared.get('passed', '—')}/"
+            f"{shared.get('total', '—')} · pass rate {fmt_rate(shared.get('pass_rate'))} · "
+            f"failed {shared.get('failed', '—')} · skipped {shared.get('skipped', '—')} · "
+            f"timeouts {shared.get('timeouts', '—')} · categories "
+            f"{shared.get('categories_supported', '—')}/{shared.get('categories_total', '—')}"
+            + (f" · reason: {esc(shared.get('reason'))}" if shared.get("reason") else ""),
+        ]
+    elif cs:
         lines += [
             "",
             "### Shared test vectors (from correctness.json)",
@@ -1182,16 +1617,23 @@ def build_language_report(slug: str, lang: dict, result: dict, out_dir: Path,
         "",
         f"- Coverage: {fmt_rate(fc.get('value'))} ({len(fc.get('covered') or [])}/"
         f"{fc.get('total_categories', len(CATEGORIES))} spec categories)",
+        f"- Category counts: covered {fc.get('categories_covered', len(fc.get('covered') or []))} · "
+        f"missing {fc.get('categories_missing', len(fc.get('missing') or []))} · total "
+        f"{fc.get('categories_total', fc.get('total_categories', len(CATEGORIES)))}",
         f"- Supported (manifest): {', '.join(fc.get('supported') or []) or '—'}",
         f"- Covered: {', '.join(fc.get('covered') or []) or '—'}",
         f"- Missing: {', '.join(fc.get('missing') or []) or 'none'}",
     ]
     if fc.get("features_total"):
         lines.append(f"- Features declared true: {fc.get('features_true', 0)}/{fc.get('features_total')}"
+                     + (f" · false: {fc.get('features_false', fc.get('features_total', 0) - fc.get('features_true', 0))}"
+                        if fc.get("features_false") is not None or fc.get("features_total") else "")
                      + (f" · mandatory tier {fc.get('mandatory_total')}"
                         if fc.get("mandatory_total") is not None else "")
                      + (f" · optional tier {fc.get('optional_total')}"
                         if fc.get("optional_total") is not None else ""))
+    if fc.get("features_false_list"):
+        lines.append(f"- Features declared false: {', '.join(fc.get('features_false_list') or [])}")
     if fc.get("reason"):
         lines.append(f"- Reason: {esc(fc.get('reason'))}")
     lines.append("")
@@ -1202,13 +1644,20 @@ def build_language_report(slug: str, lang: dict, result: dict, out_dir: Path,
         "## Source and artifact",
         "",
         f"- Source total: {fmt_bytes(src.get('source_size_bytes'))} · "
-        f"{fmt_int(src.get('loc'))} non-empty/non-comment-ish lines",
+        f"{fmt_int(src.get('loc'))} non-empty/non-comment-ish lines · "
+        f"{fmt_int(src.get('comments'))} comment-ish lines · "
+        f"{fmt_int(src.get('blanks'))} blank lines · "
+        f"{fmt_int(src.get('total_lines'))} total lines",
     ]
     src_files = src.get("files") or []
     if src_files:
         lines.append("")
-        lines.append(md_table(["Source file", "Bytes", "LOC"],
-                              [[f.get("path"), f.get("bytes"), f.get("loc")] for f in src_files]))
+        lines.append(md_table(
+            ["Source file", "Bytes", "LOC", "Comments", "Blanks", "Total lines", "SHA-256"],
+            [[f.get("path"), f.get("bytes"), f.get("loc"), f.get("comments", "—"),
+              f.get("blanks", "—"), f.get("total_lines", "—"),
+              (f.get("sha256") or "—")[:16] + ("…" if f.get("sha256") else "")]
+             for f in src_files]))
     art = get_metric(lang, "artifact_size_bytes")
     if art.get("status") == "passed":
         lines += [
@@ -1229,9 +1678,14 @@ def build_language_report(slug: str, lang: dict, result: dict, out_dir: Path,
         "",
         "- Timings are end-to-end process wall times (spawn + runtime startup + I/O + "
         "evaluation); they are not pure computation latency.",
-        "- In-process parsing and computation latency is not separately measurable across "
-        "the CLI process boundary (`unavailable`).",
-        "- Peak memory is a lower bound from ~5 ms psutil polling of the process tree.",
+        "- `startup_only_ms`, `ipc_overhead_ms`, in-process parsing and computation latency "
+        "are not separately measurable across the CLI process boundary (`unavailable`).",
+        "- CPU time is a lower bound from ~5 ms psutil process-tree polling; utilization is "
+        "summed across threads/processes and may exceed 100%.",
+        "- Peak memory is a lower bound from ~5 ms psutil polling of the process tree; "
+        "workload peaks are the max across sequential repeats.",
+        "- Percentiles use linear interpolation; CI95 uses t(df=n-1) for 2<=n<=31 and 1.96 "
+        "above that (small-sample intervals are wide/indicative).",
         "- Dev-mode results are indicative only and are not official records.",
         f"- See [docs/LIMITATIONS.md]({rel_link(ROOT / 'docs' / 'LIMITATIONS.md', lang_reports_dir)}) "
         f"and [docs/BENCHMARK_METHODOLOGY.md]({rel_link(ROOT / 'docs' / 'BENCHMARK_METHODOLOGY.md', lang_reports_dir)}).",
@@ -1288,6 +1742,9 @@ def build_readme(result: dict, corr_data, corr_err: str | None, corr_path: Path,
             f"`{r['status']}`",
             fmt_ms(r["cold"]),
             fmt_ms(r["warm_p50"]),
+            f"{fmt_ms(r['warm_ci95_low'])} – {fmt_ms(r['warm_ci95_high'])}"
+            if r["warm_ci95_low"] is not None or r["warm_ci95_high"] is not None else "—",
+            fmt_ms(r["cpu_time"]),
             fmt_throughput(r["throughput"]),
             fmt_mb(r["memory"]),
             fmt_int(r["loc"]),
@@ -1296,15 +1753,26 @@ def build_readme(result: dict, corr_data, corr_err: str | None, corr_path: Path,
         ])
     hw_rows = hardware_rows(result)
     env = result.get("environment") or {}
+    manifest = env.get("workload_manifest") if isinstance(env.get("workload_manifest"), dict) else {}
+    checksums = env.get("workload_checksums") if isinstance(env.get("workload_checksums"), dict) else {}
     env_rows = [
         ["Timestamp (UTC)", result.get("timestamp_utc")],
         ["Mode", result.get("mode")],
         ["Engine version", result.get("engine_version")],
         ["Schema version", result.get("schema_version")],
         ["Workload version", result.get("workload_version")],
+        ["Workload manifest version", manifest.get("version") or env.get("workload_version")],
+        ["Workload manifest SHA-256", manifest.get("sha256") or "unavailable"],
+        ["Workload checksums recorded",
+         f"{len(checksums)} file(s)" if checksums else "unavailable"],
         ["Git commit", result.get("git_commit") or "unavailable"],
+        ["Git branch", result.get("git_branch") or env.get("git_branch") or "unavailable"],
         ["Quick mode", env.get("quick")],
-        ["Warm samples requested", env.get("samples_requested")],
+        ["Warm samples requested (per expression)", env.get("samples_requested")],
+        ["Batch repeats requested", env.get("repeats_requested")],
+        ["Single-expression set", env.get("single_expressions_mode")],
+        ["Single expressions", ", ".join(env.get("single_expressions") or []) or "—"],
+        ["Benchmark concurrency", env.get("benchmark_concurrency")],
         ["Per-process timeout (s)", env.get("timeout_seconds")],
         ["Build timeout (s)", env.get("build_timeout_seconds")],
         ["Output cap (bytes)", env.get("max_output_bytes")],
@@ -1364,18 +1832,37 @@ def build_readme(result: dict, corr_data, corr_err: str | None, corr_path: Path,
         "- **Cold startup (ms):** first process launch + evaluation of `2 + 3 * 4` after the "
         "build step (one sample). Includes runtime startup; OS caches are not forcibly flushed.",
         "- **Warm e2e p50 (ms):** subsequent separate process launches + evaluation of "
-        "`2 + 3 * 4`; the headline aggregate is the p50 of the warm samples.",
-        "- **Batch throughput (expr/s):** one process evaluates a whole workload through the "
-        "stdin protocol; includes process startup and I/O. The representative workload is "
-        "`mixed_1000` when present, else `mixed_100`, else the largest verified workload.",
+        "`2 + 3 * 4`; the headline aggregate is the p50 of the warm samples. Full statistics "
+        "(mean, median, min/max, stdev, variance, SEM, CI95, p25/p50/p75/p90/p95/p99, IQR, "
+        "CV%) are stored in JSON and per-language reports. CI95 uses t(df=n-1) for small "
+        "samples and 1.96 above n=31 (n=1 dispersion fields are null).",
+        "- **Single-expression workloads:** separate-process end-to-end latency for "
+        "`simple`, `trig`, `nested` (core) plus `precision` and an `error` case when "
+        "`--single-expressions all` (default in official mode). Error cases expect exit 1 "
+        "and `Error: <kind>` on stderr.",
+        "- **Startup sequence (ms):** durations of the first up to 5 launches after build "
+        "(including the cold launch) so warm-up is visible.",
+        "- **CPU time (ms):** psutil process-tree user+system CPU time sampled every ~5 ms "
+        "(lower bound; final exit time between polls may be missed). Utilization may exceed "
+        "100% on multi-core runs.",
+        "- **Batch throughput (expr/s):** each workload is evaluated through the stdin "
+        "protocol by sequential repeated processes (`--repeats`; default quick 1 / dev 2 / "
+        "official 5); every repeat is verified. Includes process startup and I/O. The "
+        "representative workload is `mixed_1000` when present, else `mixed_100`, else the "
+        "largest verified workload; headline value is p50 across repeats.",
         "- **Peak RAM (MB):** peak process-tree RSS sampled with `psutil` every ~5 ms during "
-        "batch runs; a lower bound, not an exact peak. The representative value is the peak "
-        "of the representative batch workload (`mixed_1000`, else `mixed_100`, else the "
-        "largest workload).",
+        "batch runs; a lower bound, not an exact peak. Workload values are the max across "
+        "repeats (repeat-level stats stored); the representative value is the peak of the "
+        "representative batch workload (`mixed_1000`, else `mixed_100`, else the largest "
+        "workload).",
+        "- **Accuracy errors:** every verified workload records numeric/error case counts, "
+        "max/mean absolute and relative error, and RMSE against the high-precision reference.",
         "- **Source LOC:** non-empty, non-comment-ish lines of manifest source files "
-        "(heuristic). **Coverage:** fraction of the 9 spec categories declared supported.",
-        "- **In-process computation / parsing latency:** not separately measurable across "
-        "the CLI process boundary; reported as `unavailable` in per-language reports.",
+        "(heuristic; per-file bytes/LOC/comments/blanks/total lines and SHA-256 are stored). "
+        "**Coverage:** fraction of the 9 spec categories declared supported.",
+        "- **In-process computation / parsing / startup-only / IPC latency:** not separately "
+        "measurable across the CLI process boundary; reported as `unavailable` with reasons "
+        "in per-language reports.",
         "",
         "## Hardware and environment",
         "",
@@ -1403,12 +1890,17 @@ def build_readme(result: dict, corr_data, corr_err: str | None, corr_path: Path,
         ]
     lines += [
         md_table(["Language", "Status", "Cold startup (ms)", "Warm e2e p50 (ms)",
-                  "Batch throughput (expr/s)", "Peak RAM (MB)", "Source LOC",
-                  "Tests pass rate", "Coverage"], summary_table_rows),
+                  "Warm 95% CI (ms)", "CPU time (ms)", "Batch throughput (expr/s)",
+                  "Peak RAM (MB)", "Source LOC", "Tests pass rate", "Coverage"],
+                 summary_table_rows),
         "`—` means unavailable or not passed; check the per-language report for the status "
-        "and reason. Tests pass rate prefers `benchmarks/results/correctness.json` and falls "
-        "back to the benchmark run snapshot. Coverage comes from the manifest `supported` "
-        "categories (or correctness data as fallback).",
+        "and reason. Warm p50 is over `samples_requested` separate process launches; CPU "
+        "time is the p50 of warm single-expression process-tree CPU samples (lower bound); "
+        "batch throughput is the p50 across `repeats_requested` sequential verified repeats "
+        "(see environment rows above). Tests pass rate prefers "
+        "`benchmarks/results/correctness.json` and falls back to the benchmark run snapshot. "
+        "Coverage comes from the manifest `supported` categories (or correctness data as "
+        "fallback).",
         "",
         "## Rankings and detailed reports",
         "",
@@ -1467,9 +1959,15 @@ def build_readme(result: dict, corr_data, corr_err: str | None, corr_path: Path,
         "- Single-expression numbers include process spawn/runtime startup and are dominated "
         "by interpreter startup for several languages; use batch throughput to compare "
         "amortized evaluation speed.",
-        "- Peak memory is a sampled lower bound; short-lived peaks may be missed.",
-        "- Dev-mode sample counts are small; percentiles are coarse and indicative only. "
-        "CI runners are shared and noisy and never produce official records.",
+        "- Peak memory is a sampled lower bound; short-lived peaks may be missed. CPU time "
+        "is likewise a lower bound sampled from the process tree (~5 ms polling).",
+        "- Confidence intervals and percentiles from small dev/quick sample counts are coarse "
+        "and indicative only. CI95 uses the t distribution for 2<=n<=31 (1.96 above that); "
+        "n=1 dispersion fields are null.",
+        "- Batch repeats are sequential (never concurrent); every repeat's outputs are "
+        "verified against the reference.",
+        "- Dev-mode sample counts are small; dev results are indicative only and are never "
+        "official records. CI runners are shared and noisy and never produce official records.",
         "- Subprocesses run with a sanitized environment and timeouts/output caps, but no "
         "OS-level filesystem or network sandbox on Windows.",
         f"- Full list: [docs/LIMITATIONS.md]({rel_link(ROOT / 'docs' / 'LIMITATIONS.md', out_dir)}).",

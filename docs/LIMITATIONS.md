@@ -5,10 +5,11 @@ blunt: the project prefers explicit gaps over misleading numbers.
 
 ## Language coverage
 
-- 27 languages are implemented (Python, Rust, C, C++, C#, Java, JavaScript,
+- 37 languages are implemented (Python, Rust, C, C++, C#, Java, JavaScript,
   TypeScript, PowerShell, Go, Ruby, Lua, PHP, Perl, Groovy, F#, VB.NET, Julia,
-  Dart, Scala, Pascal, Fortran, Elixir, Gleam, Clojure/Babashka, Kotlin, Zig).
-  The 1,500-language goal is long-term.
+  Dart, Scala, Pascal, Fortran, Elixir, Gleam, Clojure/Babashka, Kotlin, Zig,
+  Odin, CoffeeScript, Erlang, VBScript, Nim, V, Prolog, R, Raku, D). The
+  1,500-language goal is long-term.
 - Coverage is only the v1 spec subset. Complex numbers, arbitrary precision,
   matrices, units, variables/user-defined functions, hexadecimal/octal input,
   and multi-argument functions are not part of the spec or any implementation.
