@@ -1,12 +1,18 @@
-# Polycalc / Calculator1500 — an engineering calculator in every programming language
+# Polycalc · Calculator1500
 
-Polycalc is an engineering/scientific calculator implemented independently in
-as many programming languages as possible, added incrementally over time in one
-repository. The long-term goal is **1,500 distinct programming languages** plus
-a reproducible, open-source programming-language benchmark platform.
+One engineering calculator, many independent implementations. Choose a language, run an expression and compare the code behind the result. The long-term goal is **1,500 distinct programming languages** tested against the same specification.
 
-> **[📊 Benchmarks & rankings →](benchmarks/README.md)** · **[🏗 Architecture →](docs/ARCHITECTURE.md)** ·
-> **[📐 Calculator spec →](spec/SPEC.md)** · **[📋 Language registry →](registry/README.md)**
+[Web playground](#web-playground) · [Shared tests](tests/vectors/) · [Calculator spec](spec/SPEC.md) · [Language registry](registry/README.md) · [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](benchmarks/README.md)
+
+<img src="docs/images/python-playground.png" width="100%" alt="Python playground showing sqrt(3^2 + 4^2) evaluated to 5 alongside the implementation">
+
+## Try the same expression in two languages
+
+1. Open [website/index.html](website/index.html) in a browser and select **Python**.
+2. Enter `sqrt(3^2 + 4^2)` and choose **Evaluate**. The result is **5**.
+3. Pick a second runnable language. Compare the implementation on the right and run the expression again.
+
+The example above ran with a local test adapter connected to the Python implementation. Evaluation requires a working execution service. See [Web playground](#web-playground) for runtime options and availability.
 
 The original x86-64 assembly calculator (`calc.asm`, `build.ps1`, `test.ps1`)
 still lives at the repository root and is left untouched for now. It can later
